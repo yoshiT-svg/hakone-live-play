@@ -179,7 +179,7 @@ function projGraph(){
  var pad=(hi-lo)*0.04+30;lo-=pad;hi+=pad;
  function X(v){return LB+(v-lo)/(hi-lo)*(W-LB-RB)}
  var h1=top+a.length*rh+34,g='';
- for(var tv=Math.ceil(lo/120)*120;tv<hi;tv+=120){g+='<line class="grid" x1="'+X(tv)+'" y1="'+(top-14)+'" x2="'+X(tv)+'" y2="'+(top+a.length*rh+4)+'"/><text class="muted" x="'+X(tv)+'" y="'+(h1-8)+'" font-size="21" text-anchor="middle">'+tlab(tv)+'</text>'}
+ var steps=[120,240,300,600,900,1800],step=1800;for(var si=0;si<steps.length;si++){if((steps[si]/(hi-lo))*(W-LB-RB)>=105){step=steps[si];break}}for(var tv=Math.ceil(lo/step)*step;tv<hi;tv+=step){g+='<line class="grid" x1="'+X(tv)+'" y1="'+(top-14)+'" x2="'+X(tv)+'" y2="'+(top+a.length*rh+4)+'"/><text class="muted" x="'+X(tv)+'" y="'+(h1-8)+'" font-size="21" text-anchor="middle">'+tlab(tv)+'</text>'}
  var bars=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b';
   return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700">'+t.rank+'</text>'
   +'<rect x="52" y="'+(y-11)+'" width="12" height="22" rx="3" fill="'+c+'" stroke="rgba(127,127,127,.45)"/>'
