@@ -60,7 +60,7 @@ h2{font-size:18px;margin:0;line-height:1.4}
 .chips [aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine);box-shadow:inset 0 -4px var(--gold)}
 .chips :disabled{background:none;color:var(--sub);opacity:.6;font-weight:400;border-style:dashed;cursor:default}
 .empty{background:var(--sheet);border:1px solid var(--line);padding:20px 16px;margin:0}
-.foot{font-size:12px;color:var(--sub);margin-top:16px}.chip{display:inline-block;width:11px;height:24px;border-radius:3px;margin-right:8px;vertical-align:-6px;border:1px solid rgba(127,127,127,.45)}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
+.foot{font-size:12px;color:var(--sub);margin-top:16px}.pvt{display:flex;gap:8px;margin:0 0 12px}.pvt button{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:14px;font-weight:600;min-height:40px}.pvt button[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}.chart{width:100%;height:auto;display:block;background:var(--sheet);border:1px solid var(--line);border-radius:10px;margin:0 0 18px}.chart text{fill:var(--ink)}.chart .muted{fill:var(--sub)}.chart .grid{stroke:var(--line);stroke-width:1}..chip{display:inline-block;width:11px;height:24px;border-radius:3px;margin-right:8px;vertical-align:-6px;border:1px solid rgba(127,127,127,.45)}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:720px;max-height:92vh;max-height:92dvh;background:var(--sheet);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(8,20,16,.6)}
 @media(min-width:760px){dialog{margin:auto}}
@@ -168,10 +168,44 @@ function standings(){
   return li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.cumulative_time))+'<span class="gap">'+(o||t.is_ranked===false?'—':t.gap_leader_sec===0?'トップ':or(t.gap_leader))+'</span></span>'+
    (l?'<span class="sub"><span class="who">'+esc(l.leg_num)+'区　'+or(l.athlete_name)+'</span>'+(bad(b)?'<span>'+esc(word(b.status))+'</span>':'<span>'+or(l.leg_time)+'</span>'+diff(l.diff_sec))+'</span>':''))}).join('')+'</ol>';
 }
+
+function psec(t,k){var v=t[k+'_sec'];if(num(v))return v;var s2=t[k+'_time'];if(!s2)return null;var p=(''+s2).split(':');return (+p[0])*3600+(+p[1])*60+(+p[2])}
+function tlab(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+':'+('0'+m).slice(-2)}
+function projGraph(){
+ var a=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});
+ if(!a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
+ var W=1000,LB=238,RB=30,top=44,rh=37;
+ var lo=Math.min.apply(null,a.map(function(t){return psec(t,'p10')})),hi=Math.max.apply(null,a.map(function(t){return psec(t,'p90')}));
+ var pad=(hi-lo)*0.04+30;lo-=pad;hi+=pad;
+ function X(v){return LB+(v-lo)/(hi-lo)*(W-LB-RB)}
+ var h1=top+a.length*rh+34,g='';
+ for(var tv=Math.ceil(lo/120)*120;tv<hi;tv+=120){g+='<line class="grid" x1="'+X(tv)+'" y1="'+(top-14)+'" x2="'+X(tv)+'" y2="'+(top+a.length*rh+4)+'"/><text class="muted" x="'+X(tv)+'" y="'+(h1-8)+'" font-size="21" text-anchor="middle">'+tlab(tv)+'</text>'}
+ var bars=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b';
+  return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700">'+t.rank+'</text>'
+  +'<rect x="52" y="'+(y-11)+'" width="12" height="22" rx="3" fill="'+c+'" stroke="rgba(127,127,127,.45)"/>'
+  +'<text x="74" y="'+(y+8)+'" font-size="23">'+esc(t.team_name)+'</text>'
+  +'<rect x="'+X(psec(t,'p10'))+'" y="'+(y-6)+'" width="'+Math.max(3,X(psec(t,'p90'))-X(psec(t,'p10')))+'" height="12" rx="6" fill="'+c+'" opacity="0.45"/>'
+  +'<circle cx="'+X(t.expected_total_sec)+'" cy="'+y+'" r="7" fill="'+c+'" stroke="var(--sheet)" stroke-width="2"/>'}).join('');
+ var chartA='<h3>予想タイムと80%予測区間</h3><p class="lead">丸が予想タイム、帯が80%予測区間（p10〜p90）です。</p><svg class="chart" viewBox="0 0 '+W+' '+h1+'" role="img" aria-label="予想タイムの範囲グラフ">'+g+bars+'</svg>';
+ var lo2=1,hi2=20;
+ function X2(v){return LB+(v-lo2)/(hi2-lo2)*(W-LB-RB)}
+ var g2='';for(var rv=1;rv<=20;rv+=1){if(rv===1||rv===5||rv===10||rv===15||rv===20)g2+='<line class="grid" x1="'+X2(rv)+'" y1="'+(top-14)+'" x2="'+X2(rv)+'" y2="'+(top+a.length*rh+4)+'"/><text class="muted" x="'+X2(rv)+'" y="'+(h1-8)+'" font-size="21" text-anchor="middle">'+rv+'位</text>'}
+ g2+='<line x1="'+X2(10.5)+'" y1="'+(top-14)+'" x2="'+X2(10.5)+'" y2="'+(top+a.length*rh+4)+'" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 5"/>';
+ var dots=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b';
+  return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700">'+t.rank+'</text>'
+  +'<rect x="52" y="'+(y-11)+'" width="12" height="22" rx="3" fill="'+c+'" stroke="rgba(127,127,127,.45)"/>'
+  +'<text x="74" y="'+(y+8)+'" font-size="23">'+esc(t.team_name)+'</text>'
+  +'<circle cx="'+X2(Math.min(20,Math.max(1,t.exp_rank||t.rank)))+'" cy="'+y+'" r="8" fill="'+c+'" stroke="var(--sheet)" stroke-width="2"/>'
+  +'<text class="muted" x="'+(X2(Math.min(20,Math.max(1,t.exp_rank||t.rank)))+14)+'" y="'+(y+7)+'" font-size="21">'+(num(t.exp_rank)?t.exp_rank.toFixed(1)+'位':'')+'</text>'}).join('');
+ var chartB='<h3>予測順位（期待値）</h3><p class="lead">丸の位置が予測順位の期待値です。赤い破線がシード権の境界（10位）です。</p><svg class="chart" viewBox="0 0 '+W+' '+h1+'" role="img" aria-label="予測順位のグラフ">'+g2+dots+'</svg>';
+ return chartA+chartB+'<p class="small">関東学生連合は順位の対象外のため、グラフに入れていません。</p>';
+}
 function projection(){
  var a=list('projection'),fin=done()===10,cut=false;
  if(!a.length)return head(fin?'最終結果':'予想最終順位','')+'<p class="empty">予想データがまだ届いていません。</p>';
- return head(fin?'最終結果':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。行を押すと80%予測区間が見られます。')+'<ol class="list">'+a.map(function(t){
+ var tog='<div class="pvt" role="group" aria-label="表示方法"><button data-pview="list" aria-pressed="'+(S.pview!=='graph')+'">一覧</button><button data-pview="graph" aria-pressed="'+(S.pview==='graph')+'">グラフ</button></div>';
+ if(S.pview==='graph')return head(fin?'最終結果':'予想最終順位','独自モデルによる予想です。')+tog+projGraph();
+ return head(fin?'最終結果':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。行を押すと80%予測区間が見られます。')+tog+'<ol class="list">'+a.map(function(t){
   var s='';if(!cut&&t.is_ranked!==false&&num(t.rank)&&t.rank>10){cut=true;s='<li class="seed">シード権は10位まで</li>'}
   var o=outOf(t),nr=t.is_ranked===false;
   return s+li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)))}).join('')+'</ol>';
@@ -242,6 +276,7 @@ $('dlg').addEventListener('close',function(){document.body.style.overflow='';S.t
 window.addEventListener('popstate',function(){S.pushed=false;if($('dlg').open)$('dlg').close()});
 $('dlg').addEventListener('click',function(e){if(e.target===this||e.target.id==='dlgClose')closeTeam()});
 $('panel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pview){S.pview=b.dataset.pview;render();return}
  if(b.dataset.team)openTeam(b.dataset.team);
  else if(b.dataset.leg){S.leg=Number(b.dataset.leg);S.follow=S.leg===done();render();var f=document.querySelector('[data-leg="'+S.leg+'"]');if(f)f.focus({preventScroll:true})}});
 document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;render();window.scrollTo(0,0)});

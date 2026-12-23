@@ -500,7 +500,9 @@
    "exp_rank": 1.68,
    "actual_so_far_sec": 19131,
    "carry_shift_sec": -23.3,
-   "color": "#0E7A66"
+   "color": "#0E7A66",
+   "p10_sec": 38189,
+   "p90_sec": 38647
   },
   {
    "rank": 2,
@@ -518,7 +520,9 @@
    "actual_so_far_sec": 19092,
    "carry_shift_sec": -24.5,
    "color": "#FFFFFF",
-   "color2": "#D22630"
+   "color2": "#D22630",
+   "p10_sec": 38271,
+   "p90_sec": 38719
   },
   {
    "rank": 3,
@@ -536,7 +540,9 @@
    "actual_so_far_sec": 19346,
    "carry_shift_sec": 43.8,
    "color": "#B01E28",
-   "color2": "#1A1A1A"
+   "color2": "#1A1A1A",
+   "p10_sec": 38526,
+   "p90_sec": 38971
   },
   {
    "rank": 4,
@@ -554,7 +560,9 @@
    "actual_so_far_sec": 19349,
    "carry_shift_sec": 26.6,
    "color": "#FFFFFF",
-   "color2": "#7B5EA7"
+   "color2": "#7B5EA7",
+   "p10_sec": 38544,
+   "p90_sec": 38987
   },
   {
    "rank": 5,
@@ -571,7 +579,9 @@
    "exp_rank": 5.13,
    "actual_so_far_sec": 19259,
    "carry_shift_sec": 23.5,
-   "color": "#7A1E2B"
+   "color": "#7A1E2B",
+   "p10_sec": 38579,
+   "p90_sec": 39024
   },
   {
    "rank": 6,
@@ -589,7 +599,9 @@
    "actual_so_far_sec": 19357,
    "carry_shift_sec": -0.5,
    "color": "#191C2E",
-   "color2": "#C8102E"
+   "color2": "#C8102E",
+   "p10_sec": 38656,
+   "p90_sec": 39109
   },
   {
    "rank": 7,
@@ -606,7 +618,9 @@
    "exp_rank": 6.19,
    "actual_so_far_sec": 19326,
    "carry_shift_sec": -22.9,
-   "color": "#E03A31"
+   "color": "#E03A31",
+   "p10_sec": 38664,
+   "p90_sec": 39110
   },
   {
    "rank": 8,
@@ -623,7 +637,9 @@
    "exp_rank": 7.53,
    "actual_so_far_sec": 19446,
    "carry_shift_sec": 2.4,
-   "color": "#453B66"
+   "color": "#453B66",
+   "p10_sec": 38766,
+   "p90_sec": 39223
   },
   {
    "rank": 9,
@@ -640,7 +656,9 @@
    "exp_rank": 8.63,
    "actual_so_far_sec": 19481,
    "carry_shift_sec": -9.8,
-   "color": "#E4572E"
+   "color": "#E4572E",
+   "p10_sec": 38859,
+   "p90_sec": 39305
   },
   {
    "rank": 10,
@@ -657,7 +675,9 @@
    "exp_rank": 11.51,
    "actual_so_far_sec": 19549,
    "carry_shift_sec": -20.4,
-   "color": "#8CC63F"
+   "color": "#8CC63F",
+   "p10_sec": 39069,
+   "p90_sec": 39510
   },
   {
    "rank": 11,
@@ -674,7 +694,9 @@
    "exp_rank": 12.16,
    "actual_so_far_sec": 19595,
    "carry_shift_sec": 7.2,
-   "color": "#0078C8"
+   "color": "#0078C8",
+   "p10_sec": 39114,
+   "p90_sec": 39553
   },
   {
    "rank": 12,
@@ -692,7 +714,9 @@
    "actual_so_far_sec": 19576,
    "carry_shift_sec": -72.4,
    "color": "#FFFFFF",
-   "color2": "#005BAC"
+   "color2": "#005BAC",
+   "p10_sec": 39150,
+   "p90_sec": 39597
   },
   {
    "rank": 13,
@@ -710,7 +734,9 @@
    "actual_so_far_sec": 19633,
    "carry_shift_sec": -22.7,
    "color": "#F2C500",
-   "color2": "#22304A"
+   "color2": "#22304A",
+   "p10_sec": 39207,
+   "p90_sec": 39647
   },
   {
    "rank": 14,
@@ -728,7 +754,9 @@
    "actual_so_far_sec": 19665,
    "carry_shift_sec": -17.6,
    "color": "#004B93",
-   "color2": "#FFFFFF"
+   "color2": "#FFFFFF",
+   "p10_sec": 39209,
+   "p90_sec": 39654
   },
   {
    "rank": 15,
@@ -745,7 +773,9 @@
    "exp_rank": 13.76,
    "actual_so_far_sec": 19733,
    "carry_shift_sec": 18.6,
-   "color": "#1F2A44"
+   "color": "#1F2A44",
+   "p10_sec": 39208,
+   "p90_sec": 39659
   },
   {
    "rank": 16,
@@ -763,7 +793,9 @@
    "actual_so_far_sec": 19755,
    "carry_shift_sec": 18.6,
    "color": "#FFFFFF",
-   "color2": "#007A4D"
+   "color2": "#007A4D",
+   "p10_sec": 39379,
+   "p90_sec": 39823
   },
   {
    "rank": 17,
@@ -780,7 +812,9 @@
    "exp_rank": 16.41,
    "actual_so_far_sec": 19766,
    "carry_shift_sec": 8.0,
-   "color": "#1D2A52"
+   "color": "#1D2A52",
+   "p10_sec": 39385,
+   "p90_sec": 39830
   },
   {
    "rank": 18,
@@ -797,7 +831,9 @@
    "exp_rank": 16.74,
    "actual_so_far_sec": 19695,
    "carry_shift_sec": -15.7,
-   "color": "#1E5631"
+   "color": "#1E5631",
+   "p10_sec": 39407,
+   "p90_sec": 39851
   },
   {
    "rank": 19,
@@ -815,7 +851,9 @@
    "actual_so_far_sec": 19817,
    "carry_shift_sec": 34.1,
    "color": "#003E7E",
-   "color2": "#F26A21"
+   "color2": "#F26A21",
+   "p10_sec": 39446,
+   "p90_sec": 39887
   },
   {
    "rank": 20,
@@ -832,7 +870,9 @@
    "exp_rank": 19.03,
    "actual_so_far_sec": 19868,
    "carry_shift_sec": 46.9,
-   "color": "#5FB4D9"
+   "color": "#5FB4D9",
+   "p10_sec": 39614,
+   "p90_sec": 40064
   },
   {
    "rank": null,
@@ -849,7 +889,9 @@
    "exp_rank": null,
    "actual_so_far_sec": 19643,
    "carry_shift_sec": -18.7,
-   "color": "#9AA0A6"
+   "color": "#9AA0A6",
+   "p10_sec": 39225,
+   "p90_sec": 39670
   }
  ],
  "legs": [
