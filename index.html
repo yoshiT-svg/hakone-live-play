@@ -175,6 +175,7 @@ function pal(){var cs=getComputedStyle(document.documentElement);function g(n,d)
 function chartPos(){var a=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});var pos={};a.forEach(function(t,i){pos[t.team_id]={p10:psec(t,'p10'),p90:psec(t,'p90'),exp:t.expected_total_sec,rk:num(t.exp_rank)?t.exp_rank:t.rank,row:i}});return{a:a,pos:pos}}
 function lerpPos(from,to,e){if(!from)return to;var o={};for(var k in to){var f=from[k],t=to[k];o[k]=f?{p10:f.p10+(t.p10-f.p10)*e,p90:f.p90+(t.p90-f.p90)*e,exp:f.exp+(t.exp-f.exp)*e,rk:f.rk+(t.rk-f.rk)*e,row:(f.row!=null?f.row+(t.row-f.row)*e:t.row)}:t}return o}
 function rowCells(a,pos,P,y){return ''}
+function stageIn(){var m=(S.data&&S.data.meta)||{};return m.legs_done===10?'最終結果':(m.legs_done===0||m.legs_done==null?'レース前':(m.legs_done+'区終了時点'))}
 function svgA(W,P,pos){
  var cp=chartPos(),a=cp.a;if(!a.length)return '';
  var LB=238,RB=30,top=44,rh=37,H=top+a.length*rh+34;
@@ -189,7 +190,7 @@ function svgA(W,P,pos){
   +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
   +'<rect x="'+X(p.p10)+'" y="'+(y-6)+'" width="'+Math.max(3,X(p.p90)-X(p.p10))+'" height="12" rx="6" fill="'+c+'" opacity="0.45"/>'
   +'<circle cx="'+X(p.exp)+'" cy="'+y+'" r="7" fill="'+c+'" stroke="'+P.sheet+'" stroke-width="2"/>'}).join('');
- return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予想タイムの範囲グラフ">'+g+bars+'</svg>';
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予想タイムの範囲グラフ">'+g+bars+'<text x="'+(W-30)+'" y="30" font-size="26" font-weight="800" text-anchor="end" fill="'+P.ink+'">'+stageIn()+'</text></svg>';
 }
 function svgB(W,P,pos){
  var cp=chartPos(),a=cp.a;if(!a.length)return '';
@@ -203,7 +204,7 @@ function svgB(W,P,pos){
   +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
   +'<circle cx="'+X2(rx)+'" cy="'+y+'" r="8" fill="'+c+'" stroke="'+P.sheet+'" stroke-width="2"/>'
   +'<text x="'+(X2(rx)+14)+'" y="'+(y+7)+'" font-size="21" fill="'+P.sub+'">'+p.rk.toFixed(1)+'位</text>'}).join('');
- return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予測順位のグラフ">'+g2+dots+'</svg>';
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予測順位のグラフ">'+g2+dots+'<text x="'+(W-30)+'" y="30" font-size="26" font-weight="800" text-anchor="end" fill="'+P.ink+'">'+stageIn()+'</text></svg>';
 }
 function buildCharts(W,P,pos){
  if(!chartPos().a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
