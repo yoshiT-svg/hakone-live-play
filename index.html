@@ -146,7 +146,7 @@ function header(){
  $('title').textContent=m.title||'箱根駅伝 実況ライブ';
  $('now').textContent=n===0?'レース前':n===10?'全区間終了':n+'区終了時点';
  $('upd').textContent=c?c.d+' '+c.t+' 更新'+(S.mode==='sample'||m.sample_note||!age(c)?'':'（'+age(c)+'）'):'更新時刻なし';
- $('src').innerHTML='<b>実況</b>　<a href="https://x.com/kobenohashiriya" target="_blank" rel="noopener" style="color:var(--gold)">神戸の走り屋 @kobenohashiriya</a><br>'+esc(m.source_note||'速報値');
+ $('src').innerHTML='<b>実況</b>　<a href="https://x.com/kobenohashiriya" target="_blank" rel="noopener" style="color:var(--gold)">神戸の走り屋 @kobenohashiriya</a><br>'+esc(m.source_note||'速報値')+'・独自モデルによる予想';
  var note=$('note'),t='',cl='';
  if(S.mode==='stale'){cl='stale';t='更新が止まっています（'+(m.sample_note?'サンプル、':'')+(c?c.d+' '+c.t+'の':'直前の')+'データ）'}
  else if(S.mode==='sample'||m.sample_note){cl='sample';t='サンプルデータ表示中（タイムは架空です）'}
@@ -169,7 +169,7 @@ function standings(){
 function projection(){
  var a=list('projection'),fin=done()===10,cut=false;
  if(!a.length)return head(fin?'最終結果':'予想最終順位','')+'<p class="empty">予想データがまだ届いていません。</p>';
- return head(fin?'最終結果':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'モデルの計算による予想で、確定した結果ではありません。行を押すと80%予測区間が見られます。')+'<ol class="list">'+a.map(function(t){
+ return head(fin?'最終結果':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。行を押すと80%予測区間が見られます。')+'<ol class="list">'+a.map(function(t){
   var s='';if(!cut&&t.is_ranked!==false&&num(t.rank)&&t.rank>10){cut=true;s='<li class="seed">シード権は10位まで</li>'}
   var o=outOf(t),nr=t.is_ranked===false;
   return s+li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)))}).join('')+'</ol>';
@@ -192,7 +192,7 @@ function detail(){
  p=by(list('projection'));s=by(list('standings'));var any=p||s;for(var i=1;i<=10&&!any;i++)any=by(results(i));
  if(!any)return null;name=any.team_name;key=any;
  var o=outOf(any),nr=any.is_ranked===false||isUnion(any),h='<div class="dh"><h2 id="dlgName">'+esc(name)+'</h2><button id="dlgClose">閉じる</button></div><div class="db">';
- h+='<h3>'+(fin?'最終結果':'モデルの予想')+'</h3>';
+ h+='<h3>'+(fin?'最終結果':'独自モデルの予想')+'</h3>';
  if(o)h+='<p class="small"><span class="tag out" style="margin:0">'+(o.leg?o.leg+'区で':'')+esc(o.text)+'</span>　順位と確率の対象から外れています。</p>';
  else if(p){
   h+='<dl><dt>'+(fin?'総合順位':'予想順位')+'</dt><dd>'+(rank(p)==='—'?'—（'+(isUnion(p)?'オープン参加':'順位対象外')+'）':rank(p)+'位')+'</dd><dt>'+(fin?'総合タイム':'予想総合タイム')+'</dt><dd>'+or(p.expected_total_time)+'</dd>';
@@ -229,7 +229,7 @@ function render(){
  $('panel').setAttribute('aria-labelledby','t-'+S.tab);
  $('panel').innerHTML={standings:standings,projection:projection,legs:legs}[S.tab]();
  share();
- $('foot').innerHTML='<p>予想との差は「実績−予想」です。<span class="fast">マイナスの青は予想より速く</span>、<span class="slow">プラスの赤は予想より遅い</span>ことを示します。</p>'+(n===10?'':'<p>予想順位・予想タイム・確率はモデルの計算です。公式の結果ではありません。</p>');
+ $('foot').innerHTML='<p>予想との差は「実績−予想」です。<span class="fast">マイナスの青は予想より速く</span>、<span class="slow">プラスの赤は予想より遅い</span>ことを示します。</p>'+(n===10?'':'<p>予想順位・予想タイム・確率は独自モデルによる予想です。公式の結果ではありません。</p>');
  if(S.team&&$('dlg').open){var y=$('dlg').scrollTop,h=detail();if(h){$('dlg').innerHTML=h;$('dlg').scrollTop=y}}
 }
 
