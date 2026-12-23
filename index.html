@@ -23,6 +23,9 @@ h1{font-size:15px;font-weight:600;margin:0}
 .upd{font-size:13px;text-align:right}
 .course{display:block;width:100%;height:34px;margin-top:2px}
 .src{font-size:12px;line-height:1.45;color:var(--pine-soft);padding:5px 0 4px;overflow-wrap:anywhere}
+.acc{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:8px 0 0;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.acc .chev{margin-left:auto;color:var(--sub);font-weight:400}
+.dayh{font-size:13px;color:var(--sub);margin:16px 2px 2px;font-weight:700}
 .beta{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#B7791F;color:#fff;font-size:12px;font-weight:700;vertical-align:middle;letter-spacing:.06em}
 .src b{color:#fff;font-weight:600}
 .note{display:none;font-size:13px;font-weight:600;padding:7px 0}
@@ -394,20 +397,24 @@ function roster(){
  var html=head('区間・選手一覧','出走選手と自己ベスト（PB）です。選手名を押すと特徴が見られます。')+tog;
  if(S.rview==='team'){
   var order=R.legs[0].entries.map(function(e){return e.team_id});
+  if(S.ropen==null)S.ropen='team'+order[0];
   return html+order.map(function(tid){
    var rows=R.legs.map(function(L){var e=L.entries.filter(function(x){return x.team_id===tid})[0];return e?{L:L,e:e}:null}).filter(Boolean);
    var a0=ath[rows[0].e.athlete_id]||{},c=cmap[tid]||{};
-   return '<h3>'+chip(c)+esc(a0.team_name||'')+'</h3><ol class="list">'+rows.map(function(r){
+   var key='team'+tid,open=S.ropen===key;
+   return '<button class="acc" data-acc="'+key+'" aria-expanded="'+open+'">'+chip(c)+esc(a0.team_name||'')+'<span class="chev">'+(open?'▾':'▸')+'</span></button>'+(open?'<ol class="list">'+rows.map(function(r){
     var a=ath[r.e.athlete_id]||{},pb=a.pb||{};
     return '<li><button class="row" data-athlete="'+esc(r.e.athlete_id)+'"><span class="rk">'+r.L.leg_num+'区</span><span class="tm">'+esc(a.name||'')+'</span><span class="tt">'+(pb.m10000?esc(pb.m10000.time):'')+'</span><span class="sub"><span class="who">'+(pb.half?'ハーフ '+esc(pb.half.time):'ハーフ 記録なし')+(pb.m5000?' ・ 5000m '+esc(pb.m5000.time):'')+'</span>'+((a.features&&a.features[0])?'<span>'+esc(a.features[0])+'</span>':'')+'</span></button></li>';
-   }).join('')+'</ol>';
+   }).join('')+'</ol>':'');
   }).join('');
  }
+ if(S.ropen==null)S.ropen='leg1';
  ['往路','復路'].forEach(function(day){
   var legs=R.legs.filter(function(L){return L.day_label===day});
   if(!legs.length)return;
-  html+='<h3>'+day+'</h3>'+legs.map(function(L){
-   return '<p class="lead" style="margin-top:14px"><strong>'+L.leg_num+'区</strong>　'+L.distance_km+'km　'+esc(short(L.from))+' → '+esc(short(L.to))+'</p><ol class="list">'+L.entries.map(prow).join('')+'</ol>';
+  html+='<div class="dayh">'+day+'</div>'+legs.map(function(L){
+   var key='leg'+L.leg_num,open=S.ropen===key;
+   return '<button class="acc" data-acc="'+key+'" aria-expanded="'+open+'"><span><strong>'+L.leg_num+'区</strong>　'+L.distance_km+'km　'+esc(short(L.from))+' → '+esc(short(L.to))+'</span><span class="chev">'+(open?'▾':'▸')+'</span></button>'+(open?'<ol class="list">'+L.entries.map(prow).join('')+'</ol>':'');
   }).join('');
  });
  return html;
@@ -436,7 +443,8 @@ $('dlg').addEventListener('click',function(e){if(e.target===this||e.target.id===
 $('panel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.pview){S.pview=b.dataset.pview;render();return}
  if(b.dataset.replay){replayChart(b.dataset.replay);return}
- if(b.dataset.rview){S.rview=b.dataset.rview;render();return}
+ if(b.dataset.rview){S.rview=b.dataset.rview;S.ropen=null;render();return}
+ if(b.dataset.acc){S.ropen=(S.ropen===b.dataset.acc)?'':b.dataset.acc;render();return}
  if(b.dataset.athlete){openAthlete(b.dataset.athlete);return}
  if(b.dataset.team)openTeam(b.dataset.team);
  else if(b.dataset.leg){S.leg=Number(b.dataset.leg);S.follow=S.leg===done();render();var f=document.querySelector('[data-leg="'+S.leg+'"]');if(f)f.focus({preventScroll:true})}});
