@@ -165,7 +165,7 @@ function standings(){
  for(var k=1;k<=n;k++)results(k).forEach(function(r){if(bad(r)&&!find(a,r))a.push({team_id:r.team_id,team_name:r.team_name,is_ranked:false,rank:null})});
  return head((n===10?'総合順位':'現在順位'),n+'区までの合計タイム。下の段は直近の区間で、色つきの数字は予想との差です。')+'<ol class="list">'+a.map(function(t){
   var l=t.last_leg,o=outOf(t),b=l&&find(results(l.leg_num),t);
-  return li(t,'<span class="rk">'+rank(t)+'</span>'+chip(t)+'<span class="tm">'+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.cumulative_time))+'<span class="gap">'+(o||t.is_ranked===false?'—':t.gap_leader_sec===0?'トップ':or(t.gap_leader))+'</span></span>'+
+  return li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.cumulative_time))+'<span class="gap">'+(o||t.is_ranked===false?'—':t.gap_leader_sec===0?'トップ':or(t.gap_leader))+'</span></span>'+
    (l?'<span class="sub"><span class="who">'+esc(l.leg_num)+'区　'+or(l.athlete_name)+'</span>'+(bad(b)?'<span>'+esc(word(b.status))+'</span>':'<span>'+or(l.leg_time)+'</span>'+diff(l.diff_sec))+'</span>':''))}).join('')+'</ol>';
 }
 function projection(){
@@ -174,7 +174,7 @@ function projection(){
  return head(fin?'最終結果':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。行を押すと80%予測区間が見られます。')+'<ol class="list">'+a.map(function(t){
   var s='';if(!cut&&t.is_ranked!==false&&num(t.rank)&&t.rank>10){cut=true;s='<li class="seed">シード権は10位まで</li>'}
   var o=outOf(t),nr=t.is_ranked===false;
-  return s+li(t,'<span class="rk">'+rank(t)+'</span>'+chip(t)+'<span class="tm">'+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)))}).join('')+'</ol>';
+  return s+li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)))}).join('')+'</ol>';
 }
 function legs(){
  var n=done(),c='<div class="chips" role="group" aria-label="区間を選ぶ">';
@@ -185,7 +185,7 @@ function legs(){
  var a=results(S.leg).slice();
  return c+head(S.leg+'区の結果','左の数字は区間順位。累計は'+S.leg+'区までの合計タイムです。')+(a.length?'<ol class="list">'+a.map(function(r){
   var b=bad(r),u=isUnion(r),t={team_id:r.team_id,team_name:r.team_name,is_ranked:!(b||u)};
-  return li(t,'<span class="rk">'+(b||u?'—':or(r.leg_rank))+'</span>'+chip(r)+'<span class="tm">'+esc(r.team_name)+(b?'<span class="tag out">'+esc(word(r.status))+'</span>':u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">'+(b?'—':or(r.leg_time))+'<span class="gap">'+(b?'':diff(r.diff_sec))+'</span></span>'+
+  return li(t,'<span class="rk">'+(b||u?'—':or(r.leg_rank))+'</span><span class="tm">'+chip(r)+esc(r.team_name)+(b?'<span class="tag out">'+esc(word(r.status))+'</span>':u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">'+(b?'—':or(r.leg_time))+'<span class="gap">'+(b?'':diff(r.diff_sec))+'</span></span>'+
    '<span class="sub"><span class="who">'+or(r.athlete_name)+'</span><span>予想 '+or(r.pred_time)+'</span><span>累計 '+(b?'—':or(r.cumulative_time))+'</span></span>')}).join('')+'</ol>':'<p class="empty">この区間の結果がデータに入っていません。</p>');
 }
 function detail(){
