@@ -172,8 +172,8 @@ function standings(){
 function psec(t,k){var v=t[k+'_sec'];if(num(v))return v;var s2=t[k+'_time'];if(!s2)return null;var p=(''+s2).split(':');return (+p[0])*3600+(+p[1])*60+(+p[2])}
 function tlab(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+':'+('0'+m).slice(-2)}
 function pal(){var cs=getComputedStyle(document.documentElement);function g(n,d){var v=(cs.getPropertyValue(n)||'').trim();return v||d}return{ink:g('--ink','#15221d'),sub:g('--sub','#55645d'),line:g('--line','#d5ded8'),sheet:g('--sheet','#ffffff'),pine:g('--pine','#1d3b34'),gold:g('--gold','#e9b83f')}}
-function chartPos(){var a=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});var pos={};a.forEach(function(t){pos[t.team_id]={p10:psec(t,'p10'),p90:psec(t,'p90'),exp:t.expected_total_sec,rk:num(t.exp_rank)?t.exp_rank:t.rank}});return{a:a,pos:pos}}
-function lerpPos(from,to,e){if(!from)return to;var o={};for(var k in to){var f=from[k],t=to[k];o[k]=f?{p10:f.p10+(t.p10-f.p10)*e,p90:f.p90+(t.p90-f.p90)*e,exp:f.exp+(t.exp-f.exp)*e,rk:f.rk+(t.rk-f.rk)*e}:t}return o}
+function chartPos(){var a=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});var pos={};a.forEach(function(t,i){pos[t.team_id]={p10:psec(t,'p10'),p90:psec(t,'p90'),exp:t.expected_total_sec,rk:num(t.exp_rank)?t.exp_rank:t.rank,row:i}});return{a:a,pos:pos}}
+function lerpPos(from,to,e){if(!from)return to;var o={};for(var k in to){var f=from[k],t=to[k];o[k]=f?{p10:f.p10+(t.p10-f.p10)*e,p90:f.p90+(t.p90-f.p90)*e,exp:f.exp+(t.exp-f.exp)*e,rk:f.rk+(t.rk-f.rk)*e,row:(f.row!=null?f.row+(t.row-f.row)*e:t.row)}:t}return o}
 function buildCharts(W,P,pos){
  var cp=chartPos(),a=cp.a;if(!a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
  var LB=238,RB=30,top=44,rh=37,H=top+a.length*rh+34;
@@ -182,7 +182,7 @@ function buildCharts(W,P,pos){
  function X(v){return LB+(v-lo)/(hi-lo)*(W-LB-RB)}
  var steps=[120,240,300,600,900,1800],step=1800;for(var si=0;si<steps.length;si++){if((steps[si]/(hi-lo))*(W-LB-RB)>=105){step=steps[si];break}}
  var g='';for(var tv=Math.ceil(lo/step)*step;tv<hi;tv+=step){g+='<line x1="'+X(tv)+'" y1="'+(top-14)+'" x2="'+X(tv)+'" y2="'+(top+a.length*rh+4)+'" stroke="'+P.line+'"/><text x="'+X(tv)+'" y="'+(H-8)+'" font-size="21" text-anchor="middle" fill="'+P.sub+'">'+tlab(tv)+'</text>'}
- var bars=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b',p=pos[t.team_id];
+ var bars=a.map(function(t,i){var p=pos[t.team_id];var y=top+(p.row!=null?p.row:i)*rh+rh/2,c=t.color||'#2f6b5b';
   return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700" fill="'+P.ink+'">'+t.rank+'</text>'
   +'<rect x="52" y="'+(y-11)+'" width="12" height="22" rx="3" fill="'+c+'" stroke="rgba(127,127,127,.45)"/>'
   +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
@@ -192,7 +192,7 @@ function buildCharts(W,P,pos){
  function X2(v){return LB+(v-1)/19*(W-LB-RB)}
  var g2='';[1,5,10,15,20].forEach(function(rv){g2+='<line x1="'+X2(rv)+'" y1="'+(top-14)+'" x2="'+X2(rv)+'" y2="'+(top+a.length*rh+4)+'" stroke="'+P.line+'"/><text x="'+X2(rv)+'" y="'+(H-8)+'" font-size="21" text-anchor="middle" fill="'+P.sub+'">'+rv+'位</text>'});
  g2+='<line x1="'+X2(10.5)+'" y1="'+(top-14)+'" x2="'+X2(10.5)+'" y2="'+(top+a.length*rh+4)+'" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 5"/>';
- var dots=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b',p=pos[t.team_id],rx=Math.min(20,Math.max(1,p.rk));
+ var dots=a.map(function(t,i){var p=pos[t.team_id];var y=top+(p.row!=null?p.row:i)*rh+rh/2,c=t.color||'#2f6b5b',rx=Math.min(20,Math.max(1,p.rk));
   return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700" fill="'+P.ink+'">'+t.rank+'</text>'
   +'<rect x="52" y="'+(y-11)+'" width="12" height="22" rx="3" fill="'+c+'" stroke="rgba(127,127,127,.45)"/>'
   +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
@@ -218,7 +218,7 @@ function animateCharts(){
 function projGraph(){
  var html='<div id="graphWrap">'+buildCharts(1000,pal(),chartPos().pos)+'</div>'
  +'<div class="gbtns"><button class="gbtn" id="shareGraphBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>グラフ画像を共有・投稿</button><button class="gbtn sub" id="replayGraphBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>アニメーション再生</button><span class="small" id="shareGraphMsg">画像を作って、SNS投稿や保存ができます。</span></div>';
- setTimeout(function(){animateCharts();var b=document.getElementById('shareGraphBtn');if(b)b.addEventListener('click',shareGraphImage);var r=document.getElementById('replayGraphBtn');if(r)r.addEventListener('click',function(){var cp=chartPos(),col={};cp.a.forEach(function(t){col[t.team_id]={p10:cp.pos[t.team_id].exp,p90:cp.pos[t.team_id].exp,exp:cp.pos[t.team_id].exp,rk:t.rank}});chartAnim.prev=col;chartAnim.prevKey='';animateCharts()})},0);
+ setTimeout(function(){animateCharts();var b=document.getElementById('shareGraphBtn');if(b)b.addEventListener('click',shareGraphImage);var r=document.getElementById('replayGraphBtn');if(r)r.addEventListener('click',function(){var cp=chartPos(),col={};cp.a.forEach(function(t){col[t.team_id]={p10:cp.pos[t.team_id].exp,p90:cp.pos[t.team_id].exp,exp:cp.pos[t.team_id].exp,rk:t.rank,row:cp.pos[t.team_id].row}});chartAnim.prev=col;chartAnim.prevKey='';animateCharts()})},0);
  return html;
 }
 function exportSVG(){
