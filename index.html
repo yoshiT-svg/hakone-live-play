@@ -60,7 +60,7 @@ h2{font-size:18px;margin:0;line-height:1.4}
 .chips [aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine);box-shadow:inset 0 -4px var(--gold)}
 .chips :disabled{background:none;color:var(--sub);opacity:.6;font-weight:400;border-style:dashed;cursor:default}
 .empty{background:var(--sheet);border:1px solid var(--line);padding:20px 16px;margin:0}
-.foot{font-size:12px;color:var(--sub);margin-top:16px}.pvt{display:flex;gap:8px;margin:0 0 12px}.pvt button{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:14px;font-weight:600;min-height:40px}.pvt button[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}.gbtns{display:flex;flex-direction:column;gap:10px;margin-top:16px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;font-size:16px;font-weight:700;border:1px solid var(--pine);background:var(--pine);color:#fff}.gbtn.sub{background:var(--sheet);color:var(--ink);border-color:var(--sub)}.gbtn svg{flex:0 0 auto}.chart{width:100%;height:auto;display:block;background:var(--sheet);border:1px solid var(--line);border-radius:10px;margin:0 0 18px}.chart text{fill:var(--ink)}.chart .muted{fill:var(--sub)}.chart .grid{stroke:var(--line);stroke-width:1}..chip{display:inline-block;width:11px;height:24px;border-radius:3px;margin-right:8px;vertical-align:-6px;border:1px solid rgba(127,127,127,.45)}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
+.foot{font-size:12px;color:var(--sub);margin-top:16px}.pvt{display:flex;gap:8px;margin:0 0 12px}.pvt button{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:14px;font-weight:600;min-height:40px}.pvt button[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 2px}.chead .ctitle{font-size:17px;font-weight:700}.rbtn{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--sub);background:var(--sheet);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}..gbtns{display:flex;flex-direction:column;gap:10px;margin-top:16px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;font-size:16px;font-weight:700;border:1px solid var(--pine);background:var(--pine);color:#fff}.gbtn.sub{background:var(--sheet);color:var(--ink);border-color:var(--sub)}.gbtn svg{flex:0 0 auto}.chart{width:100%;height:auto;display:block;background:var(--sheet);border:1px solid var(--line);border-radius:10px;margin:0 0 18px}.chart text{fill:var(--ink)}.chart .muted{fill:var(--sub)}.chart .grid{stroke:var(--line);stroke-width:1}..chip{display:inline-block;width:11px;height:24px;border-radius:3px;margin-right:8px;vertical-align:-6px;border:1px solid rgba(127,127,127,.45)}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:720px;max-height:92vh;max-height:92dvh;background:var(--sheet);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(8,20,16,.6)}
 @media(min-width:760px){dialog{margin:auto}}
@@ -174,8 +174,9 @@ function tlab(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h
 function pal(){var cs=getComputedStyle(document.documentElement);function g(n,d){var v=(cs.getPropertyValue(n)||'').trim();return v||d}return{ink:g('--ink','#15221d'),sub:g('--sub','#55645d'),line:g('--line','#d5ded8'),sheet:g('--sheet','#ffffff'),pine:g('--pine','#1d3b34'),gold:g('--gold','#e9b83f')}}
 function chartPos(){var a=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});var pos={};a.forEach(function(t,i){pos[t.team_id]={p10:psec(t,'p10'),p90:psec(t,'p90'),exp:t.expected_total_sec,rk:num(t.exp_rank)?t.exp_rank:t.rank,row:i}});return{a:a,pos:pos}}
 function lerpPos(from,to,e){if(!from)return to;var o={};for(var k in to){var f=from[k],t=to[k];o[k]=f?{p10:f.p10+(t.p10-f.p10)*e,p90:f.p90+(t.p90-f.p90)*e,exp:f.exp+(t.exp-f.exp)*e,rk:f.rk+(t.rk-f.rk)*e,row:(f.row!=null?f.row+(t.row-f.row)*e:t.row)}:t}return o}
-function buildCharts(W,P,pos){
- var cp=chartPos(),a=cp.a;if(!a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
+function rowCells(a,pos,P,y){return ''}
+function svgA(W,P,pos){
+ var cp=chartPos(),a=cp.a;if(!a.length)return '';
  var LB=238,RB=30,top=44,rh=37,H=top+a.length*rh+34;
  var lo=Math.min.apply(null,a.map(function(t){return pos[t.team_id].p10})),hi=Math.max.apply(null,a.map(function(t){return pos[t.team_id].p90}));
  var pad=(hi-lo)*0.04+30;lo-=pad;hi+=pad;
@@ -188,7 +189,11 @@ function buildCharts(W,P,pos){
   +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
   +'<rect x="'+X(p.p10)+'" y="'+(y-6)+'" width="'+Math.max(3,X(p.p90)-X(p.p10))+'" height="12" rx="6" fill="'+c+'" opacity="0.45"/>'
   +'<circle cx="'+X(p.exp)+'" cy="'+y+'" r="7" fill="'+c+'" stroke="'+P.sheet+'" stroke-width="2"/>'}).join('');
- var chartA='<h3>予想タイムと80%予測区間</h3><p class="lead">丸が予想タイム、帯が80%予測区間（p10〜p90）です。</p><svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予想タイムの範囲グラフ">'+g+bars+'</svg>';
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予想タイムの範囲グラフ">'+g+bars+'</svg>';
+}
+function svgB(W,P,pos){
+ var cp=chartPos(),a=cp.a;if(!a.length)return '';
+ var LB=238,RB=30,top=44,rh=37,H=top+a.length*rh+34;
  function X2(v){return LB+(v-1)/19*(W-LB-RB)}
  var g2='';[1,5,10,15,20].forEach(function(rv){g2+='<line x1="'+X2(rv)+'" y1="'+(top-14)+'" x2="'+X2(rv)+'" y2="'+(top+a.length*rh+4)+'" stroke="'+P.line+'"/><text x="'+X2(rv)+'" y="'+(H-8)+'" font-size="21" text-anchor="middle" fill="'+P.sub+'">'+rv+'位</text>'});
  g2+='<line x1="'+X2(10.5)+'" y1="'+(top-14)+'" x2="'+X2(10.5)+'" y2="'+(top+a.length*rh+4)+'" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 5"/>';
@@ -198,27 +203,55 @@ function buildCharts(W,P,pos){
   +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
   +'<circle cx="'+X2(rx)+'" cy="'+y+'" r="8" fill="'+c+'" stroke="'+P.sheet+'" stroke-width="2"/>'
   +'<text x="'+(X2(rx)+14)+'" y="'+(y+7)+'" font-size="21" fill="'+P.sub+'">'+p.rk.toFixed(1)+'位</text>'}).join('');
- var chartB='<h3>予測順位（期待値）</h3><p class="lead">丸の位置が予測順位の期待値です。赤い破線がシード権の境界（10位）です。</p><svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予測順位のグラフ">'+g2+dots+'</svg>';
- return chartA+chartB+'<p class="small">関東学生連合は順位の対象外のため、グラフに入れていません。</p>';
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予測順位のグラフ">'+g2+dots+'</svg>';
 }
-var chartAnim={id:0,prev:null,prevKey:''};
-function animateCharts(){
- var cp=chartPos();if(!cp.a.length)return;
- var key=JSON.stringify(cp.pos);if(key===chartAnim.prevKey)return;
- var from=chartAnim.prev,my=++chartAnim.id,start=performance.now(),dur=2100;
+function buildCharts(W,P,pos){
+ if(!chartPos().a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
+ return '<h3>予想タイムと80%予測区間</h3><p class="lead">丸が予想タイム、帯が80%予測区間（p10〜p90）です。</p>'+svgA(W,P,pos)
+ +'<h3>予測順位（期待値）</h3><p class="lead">丸の位置が予測順位の期待値です。赤い破線がシード権の境界（10位）です。</p>'+svgB(W,P,pos)
+ +'<p class="small">関東学生連合は順位の対象外のため、グラフに入れていません。</p>';
+}
+var chartAnim={seq:{a:0,b:0},prev:null,prevKey:''};
+function tweenBox(which,fromPos,toPos){
+ var box=document.getElementById(which==='a'?'chartABox':'chartBBox');if(!box)return;
+ var my=++chartAnim.seq[which],start=performance.now(),dur=2100,P=pal();
  function frame(now){
-  if(chartAnim.id!==my)return;
-  var wrap=document.getElementById('graphWrap');if(!wrap){chartAnim.id++;return}
+  if(chartAnim.seq[which]!==my)return;
   var t=Math.min(1,(now-start)/dur),e=1-Math.pow(1-t,3);
-  wrap.innerHTML=buildCharts(1000,pal(),lerpPos(from,cp.pos,e));
-  if(t<1)requestAnimationFrame(frame);else{chartAnim.prev=cp.pos;chartAnim.prevKey=key}
+  var cur=lerpPos(fromPos,toPos,e);
+  box.innerHTML=(which==='a'?svgA:svgB)(1000,P,cur);
+  if(t<1)requestAnimationFrame(frame);
  }
  requestAnimationFrame(frame);
 }
+function collapsedPos(cp,which){
+ var o={};cp.a.forEach(function(t){var p=cp.pos[t.team_id];
+  o[t.team_id]=which==='a'?{p10:p.exp,p90:p.exp,exp:p.exp,rk:p.rk,row:p.row}:{p10:p.p10,p90:p.p90,exp:p.exp,rk:t.rank,row:p.row}});
+ return o;
+}
+function animateCharts(){
+ var cp=chartPos();if(!cp.a.length)return;
+ var key=JSON.stringify(cp.pos);
+ var from=(chartAnim.prev&&chartAnim.prevKey!==key)?chartAnim.prev:null;
+ tweenBox('a',from||collapsedPos(cp,'a'),cp.pos);
+ tweenBox('b',from||collapsedPos(cp,'b'),cp.pos);
+ chartAnim.prev=cp.pos;chartAnim.prevKey=key;
+}
+function replayChart(which){
+ var cp=chartPos();if(!cp.a.length)return;
+ tweenBox(which,collapsedPos(cp,which),cp.pos);
+}
 function projGraph(){
- var html='<div id="graphWrap">'+buildCharts(1000,pal(),chartPos().pos)+'</div>'
- +'<div class="gbtns"><button class="gbtn" id="shareGraphBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>グラフ画像を共有・投稿</button><button class="gbtn sub" id="replayGraphBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>アニメーション再生</button><span class="small" id="shareGraphMsg">画像を作って、SNS投稿や保存ができます。</span></div>';
- setTimeout(function(){animateCharts();var b=document.getElementById('shareGraphBtn');if(b)b.addEventListener('click',shareGraphImage);var r=document.getElementById('replayGraphBtn');if(r)r.addEventListener('click',function(){var cp=chartPos(),col={};cp.a.forEach(function(t){col[t.team_id]={p10:cp.pos[t.team_id].exp,p90:cp.pos[t.team_id].exp,exp:cp.pos[t.team_id].exp,rk:t.rank,row:cp.pos[t.team_id].row}});chartAnim.prev=col;chartAnim.prevKey='';animateCharts()})},0);
+ var cp=chartPos();
+ if(!cp.a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
+ var P=pal();
+ var html='<div class="chead"><span class="ctitle">予想タイムと80%予測区間</span><button class="rbtn" type="button" data-replay="a">▶ アニメーション</button></div>'
+ +'<p class="lead">丸が予想タイム、帯が80%予測区間（p10〜p90）です。</p><div id="chartABox">'+svgA(1000,P,cp.pos)+'</div>'
+ +'<div class="chead"><span class="ctitle">予測順位（期待値）</span><button class="rbtn" type="button" data-replay="b">▶ アニメーション</button></div>'
+ +'<p class="lead">丸の位置が予測順位の期待値です。赤い破線がシード権の境界（10位）です。</p><div id="chartBBox">'+svgB(1000,P,cp.pos)+'</div>'
+ +'<p class="small">関東学生連合は順位の対象外のため、グラフに入れていません。</p>'
+ +'<div class="gbtns"><button class="gbtn" id="shareGraphBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>グラフ画像を共有・投稿</button><span class="small" id="shareGraphMsg">画像を作って、SNS投稿や保存ができます。</span></div>';
+ setTimeout(function(){animateCharts();var b=document.getElementById('shareGraphBtn');if(b)b.addEventListener('click',shareGraphImage)},0);
  return html;
 }
 function exportSVG(){
@@ -345,6 +378,7 @@ window.addEventListener('popstate',function(){S.pushed=false;if($('dlg').open)$(
 $('dlg').addEventListener('click',function(e){if(e.target===this||e.target.id==='dlgClose')closeTeam()});
 $('panel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.pview){S.pview=b.dataset.pview;render();return}
+ if(b.dataset.replay){replayChart(b.dataset.replay);return}
  if(b.dataset.team)openTeam(b.dataset.team);
  else if(b.dataset.leg){S.leg=Number(b.dataset.leg);S.follow=S.leg===done();render();var f=document.querySelector('[data-leg="'+S.leg+'"]');if(f)f.focus({preventScroll:true})}});
 document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;render();window.scrollTo(0,0)});
