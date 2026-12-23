@@ -31,7 +31,9 @@
     "pred_sec": 4264.01,
     "pred_time": "71:04",
     "diff_sec": 11
-   }
+   },
+   "color": "#D22630",
+   "color2": "#FFFFFF"
   },
   {
    "rank": 2,
@@ -52,7 +54,8 @@
     "pred_sec": 4261.63,
     "pred_time": "71:02",
     "diff_sec": -84
-   }
+   },
+   "color": "#35A04B"
   },
   {
    "rank": 3,
@@ -73,7 +76,8 @@
     "pred_sec": 4203.47,
     "pred_time": "70:03",
     "diff_sec": 57
-   }
+   },
+   "color": "#7A1E2B"
   },
   {
    "rank": 4,
@@ -94,7 +98,8 @@
     "pred_sec": 4290.31,
     "pred_time": "71:30",
     "diff_sec": -35
-   }
+   },
+   "color": "#EE4036"
   },
   {
    "rank": 5,
@@ -115,7 +120,8 @@
     "pred_sec": 4222.39,
     "pred_time": "70:22",
     "diff_sec": 37
-   }
+   },
+   "color": "#8E2A6E"
   },
   {
    "rank": 6,
@@ -136,7 +142,8 @@
     "pred_sec": 4257.3,
     "pred_time": "70:57",
     "diff_sec": -52
-   }
+   },
+   "color": "#9B8AC4"
   },
   {
    "rank": 7,
@@ -157,7 +164,9 @@
     "pred_sec": 4322.12,
     "pred_time": "72:02",
     "diff_sec": -36
-   }
+   },
+   "color": "#C8102E",
+   "color2": "#1B4F9C"
   },
   {
    "rank": 8,
@@ -178,7 +187,9 @@
     "pred_sec": 4324.53,
     "pred_time": "72:05",
     "diff_sec": 41
-   }
+   },
+   "color": "#C8102E",
+   "color2": "#FFFFFF"
   },
   {
    "rank": 9,
@@ -199,7 +210,8 @@
     "pred_sec": 4339.12,
     "pred_time": "72:19",
     "diff_sec": -74
-   }
+   },
+   "color": "#F2C500"
   },
   {
    "rank": 10,
@@ -220,7 +232,8 @@
     "pred_sec": 4367.82,
     "pred_time": "72:48",
     "diff_sec": -2
-   }
+   },
+   "color": "#8CC63F"
   },
   {
    "rank": 11,
@@ -241,7 +254,8 @@
     "pred_sec": 4403.52,
     "pred_time": "73:24",
     "diff_sec": -118
-   }
+   },
+   "color": "#FFFFFF"
   },
   {
    "rank": 12,
@@ -262,7 +276,8 @@
     "pred_sec": 4316.24,
     "pred_time": "71:56",
     "diff_sec": -64
-   }
+   },
+   "color": "#0078C8"
   },
   {
    "rank": 13,
@@ -283,7 +298,8 @@
     "pred_sec": 4363.45,
     "pred_time": "72:43",
     "diff_sec": -94
-   }
+   },
+   "color": "#5E2B97"
   },
   {
    "rank": null,
@@ -304,7 +320,8 @@
     "pred_sec": 4381.96,
     "pred_time": "73:02",
     "diff_sec": -16
-   }
+   },
+   "color": "#D8D8D8"
   },
   {
    "rank": 14,
@@ -325,7 +342,8 @@
     "pred_sec": 4371.89,
     "pred_time": "72:52",
     "diff_sec": -19
-   }
+   },
+   "color": "#004B93"
   },
   {
    "rank": 15,
@@ -346,7 +364,8 @@
     "pred_sec": 4404.67,
     "pred_time": "73:25",
     "diff_sec": -65
-   }
+   },
+   "color": "#2F6B3A"
   },
   {
    "rank": 16,
@@ -367,7 +386,8 @@
     "pred_sec": 4361.41,
     "pred_time": "72:41",
     "diff_sec": 71
-   }
+   },
+   "color": "#1F2A44"
   },
   {
    "rank": 17,
@@ -388,7 +408,9 @@
     "pred_sec": 4384.48,
     "pred_time": "73:04",
     "diff_sec": 71
-   }
+   },
+   "color": "#00674F",
+   "color2": "#7A1E2B"
   },
   {
    "rank": 18,
@@ -409,7 +431,8 @@
     "pred_sec": 4357.04,
     "pred_time": "72:37",
     "diff_sec": 0
-   }
+   },
+   "color": "#F19EC2"
   },
   {
    "rank": 19,
@@ -430,7 +453,9 @@
     "pred_sec": 4318.47,
     "pred_time": "71:58",
     "diff_sec": 48
-   }
+   },
+   "color": "#F26A21",
+   "color2": "#003E7E"
   },
   {
    "rank": 20,
@@ -451,7 +476,8 @@
     "pred_sec": 4401.47,
     "pred_time": "73:21",
     "diff_sec": 23
-   }
+   },
+   "color": "#003153"
   }
  ],
  "projection": [
@@ -469,7 +495,8 @@
    "seed_prob_pct": 100.0,
    "exp_rank": 1.68,
    "actual_so_far_sec": 19131,
-   "carry_shift_sec": -23.3
+   "carry_shift_sec": -23.3,
+   "color": "#35A04B"
   },
   {
    "rank": 2,
@@ -485,7 +512,9 @@
    "seed_prob_pct": 100.0,
    "exp_rank": 2.16,
    "actual_so_far_sec": 19092,
-   "carry_shift_sec": -24.5
+   "carry_shift_sec": -24.5,
+   "color": "#D22630",
+   "color2": "#FFFFFF"
   },
   {
    "rank": 3,
@@ -501,7 +530,8 @@
    "seed_prob_pct": 99.22,
    "exp_rank": 4.48,
    "actual_so_far_sec": 19346,
-   "carry_shift_sec": 43.8
+   "carry_shift_sec": 43.8,
+   "color": "#8E2A6E"
   },
   {
    "rank": 4,
@@ -517,7 +547,8 @@
    "seed_prob_pct": 99.12,
    "exp_rank": 4.71,
    "actual_so_far_sec": 19349,
-   "carry_shift_sec": 26.6
+   "carry_shift_sec": 26.6,
+   "color": "#9B8AC4"
   },
   {
    "rank": 5,
@@ -533,7 +564,8 @@
    "seed_prob_pct": 98.6,
    "exp_rank": 5.13,
    "actual_so_far_sec": 19259,
-   "carry_shift_sec": 23.5
+   "carry_shift_sec": 23.5,
+   "color": "#7A1E2B"
   },
   {
    "rank": 6,
@@ -549,7 +581,9 @@
    "seed_prob_pct": 97.0,
    "exp_rank": 6.11,
    "actual_so_far_sec": 19357,
-   "carry_shift_sec": -0.5
+   "carry_shift_sec": -0.5,
+   "color": "#C8102E",
+   "color2": "#1B4F9C"
   },
   {
    "rank": 7,
@@ -565,7 +599,8 @@
    "seed_prob_pct": 97.0,
    "exp_rank": 6.19,
    "actual_so_far_sec": 19326,
-   "carry_shift_sec": -22.9
+   "carry_shift_sec": -22.9,
+   "color": "#EE4036"
   },
   {
    "rank": 8,
@@ -581,7 +616,9 @@
    "seed_prob_pct": 91.84,
    "exp_rank": 7.53,
    "actual_so_far_sec": 19446,
-   "carry_shift_sec": 2.4
+   "carry_shift_sec": 2.4,
+   "color": "#C8102E",
+   "color2": "#FFFFFF"
   },
   {
    "rank": 9,
@@ -597,7 +634,8 @@
    "seed_prob_pct": 83.57,
    "exp_rank": 8.63,
    "actual_so_far_sec": 19481,
-   "carry_shift_sec": -9.8
+   "carry_shift_sec": -9.8,
+   "color": "#F2C500"
   },
   {
    "rank": 10,
@@ -613,7 +651,8 @@
    "seed_prob_pct": 42.74,
    "exp_rank": 11.51,
    "actual_so_far_sec": 19549,
-   "carry_shift_sec": -20.4
+   "carry_shift_sec": -20.4,
+   "color": "#8CC63F"
   },
   {
    "rank": 11,
@@ -629,7 +668,8 @@
    "seed_prob_pct": 31.35,
    "exp_rank": 12.16,
    "actual_so_far_sec": 19595,
-   "carry_shift_sec": 7.2
+   "carry_shift_sec": 7.2,
+   "color": "#0078C8"
   },
   {
    "rank": 12,
@@ -645,7 +685,8 @@
    "seed_prob_pct": 22.37,
    "exp_rank": 12.81,
    "actual_so_far_sec": 19576,
-   "carry_shift_sec": -72.4
+   "carry_shift_sec": -72.4,
+   "color": "#FFFFFF"
   },
   {
    "rank": 13,
@@ -661,7 +702,8 @@
    "seed_prob_pct": 11.88,
    "exp_rank": 13.68,
    "actual_so_far_sec": 19633,
-   "carry_shift_sec": -22.7
+   "carry_shift_sec": -22.7,
+   "color": "#5E2B97"
   },
   {
    "rank": 14,
@@ -677,7 +719,8 @@
    "seed_prob_pct": 11.82,
    "exp_rank": 13.7,
    "actual_so_far_sec": 19665,
-   "carry_shift_sec": -17.6
+   "carry_shift_sec": -17.6,
+   "color": "#004B93"
   },
   {
    "rank": 15,
@@ -693,7 +736,8 @@
    "seed_prob_pct": 11.64,
    "exp_rank": 13.76,
    "actual_so_far_sec": 19733,
-   "carry_shift_sec": 18.6
+   "carry_shift_sec": 18.6,
+   "color": "#1F2A44"
   },
   {
    "rank": 16,
@@ -709,7 +753,9 @@
    "seed_prob_pct": 0.73,
    "exp_rank": 16.35,
    "actual_so_far_sec": 19755,
-   "carry_shift_sec": 18.6
+   "carry_shift_sec": 18.6,
+   "color": "#00674F",
+   "color2": "#7A1E2B"
   },
   {
    "rank": 17,
@@ -725,7 +771,8 @@
    "seed_prob_pct": 0.57,
    "exp_rank": 16.41,
    "actual_so_far_sec": 19766,
-   "carry_shift_sec": 8.0
+   "carry_shift_sec": 8.0,
+   "color": "#F19EC2"
   },
   {
    "rank": 18,
@@ -741,7 +788,8 @@
    "seed_prob_pct": 0.4,
    "exp_rank": 16.74,
    "actual_so_far_sec": 19695,
-   "carry_shift_sec": -15.7
+   "carry_shift_sec": -15.7,
+   "color": "#2F6B3A"
   },
   {
    "rank": 19,
@@ -757,7 +805,9 @@
    "seed_prob_pct": 0.12,
    "exp_rank": 17.24,
    "actual_so_far_sec": 19817,
-   "carry_shift_sec": 34.1
+   "carry_shift_sec": 34.1,
+   "color": "#F26A21",
+   "color2": "#003E7E"
   },
   {
    "rank": 20,
@@ -773,7 +823,8 @@
    "seed_prob_pct": 0.01,
    "exp_rank": 19.03,
    "actual_so_far_sec": 19868,
-   "carry_shift_sec": 46.9
+   "carry_shift_sec": 46.9,
+   "color": "#003153"
   },
   {
    "rank": null,
@@ -789,7 +840,8 @@
    "seed_prob_pct": null,
    "exp_rank": null,
    "actual_so_far_sec": 19643,
-   "carry_shift_sec": -18.7
+   "carry_shift_sec": -18.7,
+   "color": "#D8D8D8"
   }
  ],
  "legs": [
@@ -809,7 +861,8 @@
      "pred_sec": 3693.11,
      "pred_time": "61:33",
      "diff_sec": -116,
-     "status": "OK"
+     "status": "OK",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -824,7 +877,9 @@
      "pred_sec": 3651.75,
      "pred_time": "60:52",
      "diff_sec": -15,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -839,7 +894,8 @@
      "pred_sec": 3715.91,
      "pred_time": "61:56",
      "diff_sec": -76,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -854,7 +910,9 @@
      "pred_sec": 3694.29,
      "pred_time": "61:34",
      "diff_sec": -42,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -869,7 +927,8 @@
      "pred_sec": 3776.83,
      "pred_time": "62:57",
      "diff_sec": -123,
-     "status": "OK"
+     "status": "OK",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -884,7 +943,8 @@
      "pred_sec": 3753.05,
      "pred_time": "62:33",
      "diff_sec": -71,
-     "status": "OK"
+     "status": "OK",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_SELECT_KANTO",
@@ -899,7 +959,8 @@
      "pred_sec": 3742.25,
      "pred_time": "62:22",
      "diff_sec": -59,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -914,7 +975,8 @@
      "pred_sec": 3677.81,
      "pred_time": "61:18",
      "diff_sec": 10,
-     "status": "OK"
+     "status": "OK",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -929,7 +991,9 @@
      "pred_sec": 3694.51,
      "pred_time": "61:35",
      "diff_sec": -3,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -944,7 +1008,8 @@
      "pred_sec": 3676.16,
      "pred_time": "61:16",
      "diff_sec": 19,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -959,7 +1024,8 @@
      "pred_sec": 3667.62,
      "pred_time": "61:08",
      "diff_sec": 34,
-     "status": "OK"
+     "status": "OK",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -974,7 +1040,8 @@
      "pred_sec": 3768.04,
      "pred_time": "62:48",
      "diff_sec": -65,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -989,7 +1056,8 @@
      "pred_sec": 3691.62,
      "pred_time": "61:32",
      "diff_sec": 12,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -1004,7 +1072,8 @@
      "pred_sec": 3712.28,
      "pred_time": "61:52",
      "diff_sec": -2,
-     "status": "OK"
+     "status": "OK",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -1019,7 +1088,8 @@
      "pred_sec": 3741.77,
      "pred_time": "62:22",
      "diff_sec": -17,
-     "status": "OK"
+     "status": "OK",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -1034,7 +1104,8 @@
      "pred_sec": 3743.26,
      "pred_time": "62:23",
      "diff_sec": -4,
-     "status": "OK"
+     "status": "OK",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -1049,7 +1120,8 @@
      "pred_sec": 3743.99,
      "pred_time": "62:24",
      "diff_sec": 32,
-     "status": "OK"
+     "status": "OK",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -1064,7 +1136,8 @@
      "pred_sec": 3749.54,
      "pred_time": "62:30",
      "diff_sec": 40,
-     "status": "OK"
+     "status": "OK",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -1079,7 +1152,9 @@
      "pred_sec": 3747.37,
      "pred_time": "62:27",
      "diff_sec": 82,
-     "status": "OK"
+     "status": "OK",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -1094,7 +1169,9 @@
      "pred_sec": 3752.28,
      "pred_time": "62:32",
      "diff_sec": 88,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -1109,7 +1186,8 @@
      "pred_sec": 3762.93,
      "pred_time": "62:43",
      "diff_sec": 112,
-     "status": "OK"
+     "status": "OK",
+     "color": "#003153"
     }
    ]
   },
@@ -1129,7 +1207,9 @@
      "pred_sec": 3994.69,
      "pred_time": "66:35",
      "diff_sec": -117,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -1144,7 +1224,9 @@
      "pred_sec": 4011.45,
      "pred_time": "66:51",
      "diff_sec": -117,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -1159,7 +1241,8 @@
      "pred_sec": 4006.04,
      "pred_time": "66:46",
      "diff_sec": -77,
-     "status": "OK"
+     "status": "OK",
+     "color": "#003153"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -1174,7 +1257,8 @@
      "pred_sec": 3966.01,
      "pred_time": "66:06",
      "diff_sec": -23,
-     "status": "OK"
+     "status": "OK",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -1189,7 +1273,8 @@
      "pred_sec": 3963.77,
      "pred_time": "66:04",
      "diff_sec": -4,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -1204,7 +1289,9 @@
      "pred_sec": 4035.45,
      "pred_time": "67:15",
      "diff_sec": -55,
-     "status": "OK"
+     "status": "OK",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -1219,7 +1306,8 @@
      "pred_sec": 4013.88,
      "pred_time": "66:54",
      "diff_sec": -30,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -1234,7 +1322,8 @@
      "pred_sec": 4034.4,
      "pred_time": "67:14",
      "diff_sec": -42,
-     "status": "OK"
+     "status": "OK",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -1249,7 +1338,8 @@
      "pred_sec": 4021.92,
      "pred_time": "67:02",
      "diff_sec": -23,
-     "status": "OK"
+     "status": "OK",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -1264,7 +1354,9 @@
      "pred_sec": 4083.77,
      "pred_time": "68:04",
      "diff_sec": -71,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_AOYAMAGAKUIN",
@@ -1279,7 +1371,8 @@
      "pred_sec": 3977.12,
      "pred_time": "66:17",
      "diff_sec": 38,
-     "status": "OK"
+     "status": "OK",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -1294,7 +1387,9 @@
      "pred_sec": 3961.83,
      "pred_time": "66:02",
      "diff_sec": 68,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -1309,7 +1404,8 @@
      "pred_sec": 4056.59,
      "pred_time": "67:37",
      "diff_sec": -26,
-     "status": "OK"
+     "status": "OK",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -1324,7 +1420,8 @@
      "pred_sec": 3980.05,
      "pred_time": "66:20",
      "diff_sec": 59,
-     "status": "OK"
+     "status": "OK",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -1339,7 +1436,8 @@
      "pred_sec": 4087.8,
      "pred_time": "68:08",
      "diff_sec": -35,
-     "status": "OK"
+     "status": "OK",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -1354,7 +1452,8 @@
      "pred_sec": 4080.81,
      "pred_time": "68:01",
      "diff_sec": -26,
-     "status": "OK"
+     "status": "OK",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -1369,7 +1468,8 @@
      "pred_sec": 4067.73,
      "pred_time": "67:48",
      "diff_sec": -1,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_SELECT_KANTO",
@@ -1384,7 +1484,8 @@
      "pred_sec": 4077.28,
      "pred_time": "67:57",
      "diff_sec": 0,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -1399,7 +1500,8 @@
      "pred_sec": 4113.8,
      "pred_time": "68:34",
      "diff_sec": -29,
-     "status": "OK"
+     "status": "OK",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -1414,7 +1516,8 @@
      "pred_sec": 4087.23,
      "pred_time": "68:07",
      "diff_sec": 25,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -1429,7 +1532,8 @@
      "pred_sec": 4050.42,
      "pred_time": "67:30",
      "diff_sec": 85,
-     "status": "OK"
+     "status": "OK",
+     "color": "#0078C8"
     }
    ]
   },
@@ -1449,7 +1553,8 @@
      "pred_sec": 3704.01,
      "pred_time": "61:44",
      "diff_sec": -43,
-     "status": "OK"
+     "status": "OK",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -1464,7 +1569,9 @@
      "pred_sec": 3667.37,
      "pred_time": "61:07",
      "diff_sec": 4,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -1479,7 +1586,9 @@
      "pred_sec": 3773.04,
      "pred_time": "62:53",
      "diff_sec": -97,
-     "status": "OK"
+     "status": "OK",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -1494,7 +1603,8 @@
      "pred_sec": 3764.27,
      "pred_time": "62:44",
      "diff_sec": -87,
-     "status": "OK"
+     "status": "OK",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -1509,7 +1619,9 @@
      "pred_sec": 3712.55,
      "pred_time": "61:53",
      "diff_sec": -28,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -1524,7 +1636,9 @@
      "pred_sec": 3715.55,
      "pred_time": "61:56",
      "diff_sec": -26,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -1539,7 +1653,8 @@
      "pred_sec": 3706.37,
      "pred_time": "61:46",
      "diff_sec": -8,
-     "status": "OK"
+     "status": "OK",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_AOYAMAGAKUIN",
@@ -1554,7 +1669,8 @@
      "pred_sec": 3680.77,
      "pred_time": "61:21",
      "diff_sec": 27,
-     "status": "OK"
+     "status": "OK",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -1569,7 +1685,8 @@
      "pred_sec": 3693.7,
      "pred_time": "61:34",
      "diff_sec": 32,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -1584,7 +1701,8 @@
      "pred_sec": 3784.42,
      "pred_time": "63:04",
      "diff_sec": -52,
-     "status": "OK"
+     "status": "OK",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -1599,7 +1717,8 @@
      "pred_sec": 3775.01,
      "pred_time": "62:55",
      "diff_sec": -43,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -1614,7 +1733,8 @@
      "pred_sec": 3768.24,
      "pred_time": "62:48",
      "diff_sec": -29,
-     "status": "OK"
+     "status": "OK",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -1629,7 +1749,8 @@
      "pred_sec": 3803.96,
      "pred_time": "63:24",
      "diff_sec": -25,
-     "status": "OK"
+     "status": "OK",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -1644,7 +1765,9 @@
      "pred_sec": 3774.9,
      "pred_time": "62:55",
      "diff_sec": 7,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_SELECT_KANTO",
@@ -1659,7 +1782,8 @@
      "pred_sec": 3774.26,
      "pred_time": "62:54",
      "diff_sec": 18,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -1674,7 +1798,8 @@
      "pred_sec": 3772.16,
      "pred_time": "62:52",
      "diff_sec": 23,
-     "status": "OK"
+     "status": "OK",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -1689,7 +1814,8 @@
      "pred_sec": 3806.62,
      "pred_time": "63:27",
      "diff_sec": -2,
-     "status": "OK"
+     "status": "OK",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -1704,7 +1830,8 @@
      "pred_sec": 3760.43,
      "pred_time": "62:40",
      "diff_sec": 53,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -1719,7 +1846,8 @@
      "pred_sec": 3769.74,
      "pred_time": "62:50",
      "diff_sec": 44,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -1734,7 +1862,8 @@
      "pred_sec": 3686.42,
      "pred_time": "61:26",
      "diff_sec": 133,
-     "status": "OK"
+     "status": "OK",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -1749,7 +1878,8 @@
      "pred_sec": 3775.28,
      "pred_time": "62:55",
      "diff_sec": 51,
-     "status": "OK"
+     "status": "OK",
+     "color": "#003153"
     }
    ]
   },
@@ -1769,7 +1899,8 @@
      "pred_sec": 3640.4,
      "pred_time": "60:40",
      "diff_sec": -80,
-     "status": "OK"
+     "status": "OK",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -1784,7 +1915,9 @@
      "pred_sec": 3650.35,
      "pred_time": "60:50",
      "diff_sec": -19,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_AOYAMAGAKUIN",
@@ -1799,7 +1932,8 @@
      "pred_sec": 3649.79,
      "pred_time": "60:50",
      "diff_sec": 3,
-     "status": "OK"
+     "status": "OK",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -1814,7 +1948,8 @@
      "pred_sec": 3687.42,
      "pred_time": "61:27",
      "diff_sec": 7,
-     "status": "OK"
+     "status": "OK",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -1829,7 +1964,8 @@
      "pred_sec": 3727.25,
      "pred_time": "62:07",
      "diff_sec": -26,
-     "status": "OK"
+     "status": "OK",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -1844,7 +1980,9 @@
      "pred_sec": 3703.61,
      "pred_time": "61:44",
      "diff_sec": 0,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -1859,7 +1997,8 @@
      "pred_sec": 3645.09,
      "pred_time": "60:45",
      "diff_sec": 61,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -1874,7 +2013,8 @@
      "pred_sec": 3751.77,
      "pred_time": "62:32",
      "diff_sec": -37,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_SELECT_KANTO",
@@ -1889,7 +2029,8 @@
      "pred_sec": 3779.76,
      "pred_time": "63:00",
      "diff_sec": -55,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -1904,7 +2045,8 @@
      "pred_sec": 3720.34,
      "pred_time": "62:00",
      "diff_sec": 21,
-     "status": "OK"
+     "status": "OK",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -1919,7 +2061,8 @@
      "pred_sec": 3741.8,
      "pred_time": "62:22",
      "diff_sec": 2,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -1934,7 +2077,8 @@
      "pred_sec": 3808.64,
      "pred_time": "63:29",
      "diff_sec": -63,
-     "status": "OK"
+     "status": "OK",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -1949,7 +2093,8 @@
      "pred_sec": 3786.4,
      "pred_time": "63:06",
      "diff_sec": -6,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -1964,7 +2109,8 @@
      "pred_sec": 3795.04,
      "pred_time": "63:15",
      "diff_sec": -15,
-     "status": "OK"
+     "status": "OK",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -1979,7 +2125,9 @@
      "pred_sec": 3725.56,
      "pred_time": "62:06",
      "diff_sec": 78,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -1994,7 +2142,8 @@
      "pred_sec": 3764.11,
      "pred_time": "62:44",
      "diff_sec": 42,
-     "status": "OK"
+     "status": "OK",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -2009,7 +2158,8 @@
      "pred_sec": 3808.09,
      "pred_time": "63:28",
      "diff_sec": 0,
-     "status": "OK"
+     "status": "OK",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -2024,7 +2174,8 @@
      "pred_sec": 3764.62,
      "pred_time": "62:45",
      "diff_sec": 49,
-     "status": "OK"
+     "status": "OK",
+     "color": "#003153"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -2039,7 +2190,9 @@
      "pred_sec": 3773.4,
      "pred_time": "62:53",
      "diff_sec": 42,
-     "status": "OK"
+     "status": "OK",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -2054,7 +2207,9 @@
      "pred_sec": 3782.8,
      "pred_time": "63:03",
      "diff_sec": 33,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -2069,7 +2224,8 @@
      "pred_sec": 3782.8,
      "pred_time": "63:03",
      "diff_sec": 57,
-     "status": "OK"
+     "status": "OK",
+     "color": "#5E2B97"
     }
    ]
   },
@@ -2089,7 +2245,8 @@
      "pred_sec": 4261.63,
      "pred_time": "71:02",
      "diff_sec": -84,
-     "status": "OK"
+     "status": "OK",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -2104,7 +2261,8 @@
      "pred_sec": 4257.3,
      "pred_time": "70:57",
      "diff_sec": -52,
-     "status": "OK"
+     "status": "OK",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -2119,7 +2277,8 @@
      "pred_sec": 4316.24,
      "pred_time": "71:56",
      "diff_sec": -64,
-     "status": "OK"
+     "status": "OK",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -2134,7 +2293,8 @@
      "pred_sec": 4290.31,
      "pred_time": "71:30",
      "diff_sec": -35,
-     "status": "OK"
+     "status": "OK",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -2149,7 +2309,8 @@
      "pred_sec": 4222.39,
      "pred_time": "70:22",
      "diff_sec": 37,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -2164,7 +2325,8 @@
      "pred_sec": 4203.47,
      "pred_time": "70:03",
      "diff_sec": 57,
-     "status": "OK"
+     "status": "OK",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -2179,7 +2341,8 @@
      "pred_sec": 4339.12,
      "pred_time": "72:19",
      "diff_sec": -74,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -2194,7 +2357,8 @@
      "pred_sec": 4363.45,
      "pred_time": "72:43",
      "diff_sec": -94,
-     "status": "OK"
+     "status": "OK",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -2209,7 +2373,9 @@
      "pred_sec": 4264.01,
      "pred_time": "71:04",
      "diff_sec": 11,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -2224,7 +2390,8 @@
      "pred_sec": 4403.52,
      "pred_time": "73:24",
      "diff_sec": -118,
-     "status": "OK"
+     "status": "OK",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -2239,7 +2406,9 @@
      "pred_sec": 4322.12,
      "pred_time": "72:02",
      "diff_sec": -36,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -2254,7 +2423,8 @@
      "pred_sec": 4404.67,
      "pred_time": "73:25",
      "diff_sec": -65,
-     "status": "OK"
+     "status": "OK",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -2269,7 +2439,8 @@
      "pred_sec": 4371.89,
      "pred_time": "72:52",
      "diff_sec": -19,
-     "status": "OK"
+     "status": "OK",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -2284,7 +2455,8 @@
      "pred_sec": 4357.04,
      "pred_time": "72:37",
      "diff_sec": 0,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -2299,7 +2471,9 @@
      "pred_sec": 4324.53,
      "pred_time": "72:05",
      "diff_sec": 41,
-     "status": "OK"
+     "status": "OK",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_SELECT_KANTO",
@@ -2314,7 +2488,8 @@
      "pred_sec": 4381.96,
      "pred_time": "73:02",
      "diff_sec": -16,
-     "status": "OK"
+     "status": "OK",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -2329,7 +2504,9 @@
      "pred_sec": 4318.47,
      "pred_time": "71:58",
      "diff_sec": 48,
-     "status": "OK"
+     "status": "OK",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -2344,7 +2521,8 @@
      "pred_sec": 4367.82,
      "pred_time": "72:48",
      "diff_sec": -2,
-     "status": "OK"
+     "status": "OK",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -2359,7 +2537,8 @@
      "pred_sec": 4401.47,
      "pred_time": "73:21",
      "diff_sec": 23,
-     "status": "OK"
+     "status": "OK",
+     "color": "#003153"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -2374,7 +2553,8 @@
      "pred_sec": 4361.41,
      "pred_time": "72:41",
      "diff_sec": 71,
-     "status": "OK"
+     "status": "OK",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -2389,7 +2569,9 @@
      "pred_sec": 4384.48,
      "pred_time": "73:04",
      "diff_sec": 71,
-     "status": "OK"
+     "status": "OK",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     }
    ]
   },
@@ -2409,7 +2591,8 @@
      "pred_sec": 3560.01,
      "pred_time": "59:20",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_AOYAMAGAKUIN",
@@ -2424,7 +2607,8 @@
      "pred_sec": 3443.26,
      "pred_time": "57:23",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -2439,7 +2623,9 @@
      "pred_sec": 3462.93,
      "pred_time": "57:43",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -2454,7 +2640,8 @@
      "pred_sec": 3588.15,
      "pred_time": "59:48",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -2469,7 +2656,8 @@
      "pred_sec": 3561.06,
      "pred_time": "59:21",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -2484,7 +2672,9 @@
      "pred_sec": 3567.34,
      "pred_time": "59:27",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -2499,7 +2689,8 @@
      "pred_sec": 3525.36,
      "pred_time": "58:45",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -2514,7 +2705,9 @@
      "pred_sec": 3548.8,
      "pred_time": "59:09",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -2529,7 +2722,8 @@
      "pred_sec": 3549.5,
      "pred_time": "59:10",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -2544,7 +2738,8 @@
      "pred_sec": 3500.45,
      "pred_time": "58:20",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -2559,7 +2754,8 @@
      "pred_sec": 3492.56,
      "pred_time": "58:13",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -2574,7 +2770,8 @@
      "pred_sec": 3572.05,
      "pred_time": "59:32",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -2589,7 +2786,8 @@
      "pred_sec": 3589.11,
      "pred_time": "59:49",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -2604,7 +2802,9 @@
      "pred_sec": 3560.64,
      "pred_time": "59:21",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -2619,7 +2819,9 @@
      "pred_sec": 3459.75,
      "pred_time": "57:40",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -2634,7 +2836,8 @@
      "pred_sec": 3511.75,
      "pred_time": "58:32",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -2649,7 +2852,8 @@
      "pred_sec": 3578.07,
      "pred_time": "59:38",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -2664,7 +2868,8 @@
      "pred_sec": 3586.62,
      "pred_time": "59:47",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -2679,7 +2884,8 @@
      "pred_sec": 3539.87,
      "pred_time": "59:00",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -2694,7 +2900,8 @@
      "pred_sec": 3508.07,
      "pred_time": "58:28",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -2709,7 +2916,8 @@
      "pred_sec": 3604.96,
      "pred_time": "60:05",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#003153"
     }
    ]
   },
@@ -2729,7 +2937,8 @@
      "pred_sec": 3851.94,
      "pred_time": "64:12",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_AOYAMAGAKUIN",
@@ -2744,7 +2953,8 @@
      "pred_sec": 3747.86,
      "pred_time": "62:28",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -2759,7 +2969,9 @@
      "pred_sec": 3783.19,
      "pred_time": "63:03",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -2774,7 +2986,8 @@
      "pred_sec": 3856.16,
      "pred_time": "64:16",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -2789,7 +3002,8 @@
      "pred_sec": 3830.62,
      "pred_time": "63:51",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -2804,7 +3018,9 @@
      "pred_sec": 3849.42,
      "pred_time": "64:09",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -2819,7 +3035,8 @@
      "pred_sec": 3813.95,
      "pred_time": "63:34",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -2834,7 +3051,9 @@
      "pred_sec": 3780.57,
      "pred_time": "63:01",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -2849,7 +3068,8 @@
      "pred_sec": 3857.36,
      "pred_time": "64:17",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -2864,7 +3084,8 @@
      "pred_sec": 3756.72,
      "pred_time": "62:37",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -2879,7 +3100,8 @@
      "pred_sec": 3762.1,
      "pred_time": "62:42",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -2894,7 +3116,8 @@
      "pred_sec": 3852.87,
      "pred_time": "64:13",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -2909,7 +3132,8 @@
      "pred_sec": 3869.82,
      "pred_time": "64:30",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -2924,7 +3148,9 @@
      "pred_sec": 3853.33,
      "pred_time": "64:13",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -2939,7 +3165,9 @@
      "pred_sec": 3802.35,
      "pred_time": "63:22",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -2954,7 +3182,8 @@
      "pred_sec": 3815.43,
      "pred_time": "63:35",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -2969,7 +3198,8 @@
      "pred_sec": 3833.27,
      "pred_time": "63:53",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -2984,7 +3214,8 @@
      "pred_sec": 3891.41,
      "pred_time": "64:51",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -2999,7 +3230,8 @@
      "pred_sec": 3825.01,
      "pred_time": "63:45",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -3014,7 +3246,8 @@
      "pred_sec": 3791.21,
      "pred_time": "63:11",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -3029,7 +3262,8 @@
      "pred_sec": 3871.71,
      "pred_time": "64:32",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#003153"
     }
    ]
   },
@@ -3049,7 +3283,8 @@
      "pred_sec": 3956.82,
      "pred_time": "65:57",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_AOYAMAGAKUIN",
@@ -3064,7 +3299,8 @@
      "pred_sec": 3864.25,
      "pred_time": "64:24",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -3079,7 +3315,9 @@
      "pred_sec": 3876.33,
      "pred_time": "64:36",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -3094,7 +3332,8 @@
      "pred_sec": 3947.37,
      "pred_time": "65:47",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -3109,7 +3348,8 @@
      "pred_sec": 3947.32,
      "pred_time": "65:47",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -3124,7 +3364,9 @@
      "pred_sec": 3950.17,
      "pred_time": "65:50",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -3139,7 +3381,8 @@
      "pred_sec": 3914.92,
      "pred_time": "65:15",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -3154,7 +3397,9 @@
      "pred_sec": 3886.93,
      "pred_time": "64:47",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -3169,7 +3414,8 @@
      "pred_sec": 3967.08,
      "pred_time": "66:07",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -3184,7 +3430,8 @@
      "pred_sec": 3844.44,
      "pred_time": "64:04",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -3199,7 +3446,8 @@
      "pred_sec": 3875.64,
      "pred_time": "64:36",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -3214,7 +3462,8 @@
      "pred_sec": 3946.9,
      "pred_time": "65:47",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -3229,7 +3478,8 @@
      "pred_sec": 3971.01,
      "pred_time": "66:11",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -3244,7 +3494,9 @@
      "pred_sec": 3967.17,
      "pred_time": "66:07",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -3259,7 +3511,9 @@
      "pred_sec": 3903.22,
      "pred_time": "65:03",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -3274,7 +3528,8 @@
      "pred_sec": 3900.97,
      "pred_time": "65:01",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -3289,7 +3544,8 @@
      "pred_sec": 3933.1,
      "pred_time": "65:33",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -3304,7 +3560,8 @@
      "pred_sec": 3996.83,
      "pred_time": "66:37",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -3319,7 +3576,8 @@
      "pred_sec": 3950.79,
      "pred_time": "65:51",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -3334,7 +3592,8 @@
      "pred_sec": 3890.94,
      "pred_time": "64:51",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -3349,7 +3608,8 @@
      "pred_sec": 3946.93,
      "pred_time": "65:47",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#003153"
     }
    ]
   },
@@ -3369,7 +3629,8 @@
      "pred_sec": 4201.6,
      "pred_time": "70:02",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_AOYAMAGAKUIN",
@@ -3384,7 +3645,8 @@
      "pred_sec": 4133.53,
      "pred_time": "68:54",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -3399,7 +3661,9 @@
      "pred_sec": 4145.33,
      "pred_time": "69:05",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -3414,7 +3678,8 @@
      "pred_sec": 4193.89,
      "pred_time": "69:54",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -3429,7 +3694,8 @@
      "pred_sec": 4205.71,
      "pred_time": "70:06",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -3444,7 +3710,9 @@
      "pred_sec": 4198.13,
      "pred_time": "69:58",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -3459,7 +3727,8 @@
      "pred_sec": 4181.07,
      "pred_time": "69:41",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -3474,7 +3743,9 @@
      "pred_sec": 4159.82,
      "pred_time": "69:20",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -3489,7 +3760,8 @@
      "pred_sec": 4168.92,
      "pred_time": "69:29",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -3504,7 +3776,8 @@
      "pred_sec": 4107.9,
      "pred_time": "68:28",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -3519,7 +3792,8 @@
      "pred_sec": 4118.79,
      "pred_time": "68:39",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -3534,7 +3808,8 @@
      "pred_sec": 4221.39,
      "pred_time": "70:21",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -3549,7 +3824,8 @@
      "pred_sec": 4198.81,
      "pred_time": "69:59",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -3564,7 +3840,9 @@
      "pred_sec": 4215.13,
      "pred_time": "70:15",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -3579,7 +3857,9 @@
      "pred_sec": 4155.71,
      "pred_time": "69:16",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -3594,7 +3874,8 @@
      "pred_sec": 4175.37,
      "pred_time": "69:35",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -3609,7 +3890,8 @@
      "pred_sec": 4162.58,
      "pred_time": "69:23",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -3624,7 +3906,8 @@
      "pred_sec": 4213.59,
      "pred_time": "70:14",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -3639,7 +3922,8 @@
      "pred_sec": 4189.85,
      "pred_time": "69:50",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -3654,7 +3938,8 @@
      "pred_sec": 4113.66,
      "pred_time": "68:34",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -3669,7 +3954,8 @@
      "pred_sec": 4214.19,
      "pred_time": "70:14",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#003153"
     }
    ]
   },
@@ -3689,7 +3975,8 @@
      "pred_sec": 4228.02,
      "pred_time": "70:28",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D8D8D8"
     },
     {
      "team_id": "HK_UNIV_AOYAMAGAKUIN",
@@ -3704,7 +3991,8 @@
      "pred_sec": 4106.95,
      "pred_time": "68:27",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#35A04B"
     },
     {
      "team_id": "HK_UNIV_CHUO",
@@ -3719,7 +4007,9 @@
      "pred_sec": 4166.51,
      "pred_time": "69:27",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#D22630",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_CHUOGAKUIN",
@@ -3734,7 +4024,8 @@
      "pred_sec": 4220.74,
      "pred_time": "70:21",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#5E2B97"
     },
     {
      "team_id": "HK_UNIV_DAITOBUNKA",
@@ -3749,7 +4040,8 @@
      "pred_sec": 4219.72,
      "pred_time": "70:20",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8CC63F"
     },
     {
      "team_id": "HK_UNIV_HOSEI",
@@ -3764,7 +4056,9 @@
      "pred_sec": 4234.29,
      "pred_time": "70:34",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F26A21",
+     "color2": "#003E7E"
     },
     {
      "team_id": "HK_UNIV_JOSAIDAI",
@@ -3779,7 +4073,8 @@
      "pred_sec": 4170.95,
      "pred_time": "69:31",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F2C500"
     },
     {
      "team_id": "HK_UNIV_JUNTENDO",
@@ -3794,7 +4089,9 @@
      "pred_sec": 4137.9,
      "pred_time": "68:58",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -3809,7 +4106,8 @@
      "pred_sec": 4233.92,
      "pred_time": "70:34",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#004B93"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -3824,7 +4122,8 @@
      "pred_sec": 4140.16,
      "pred_time": "69:00",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#8E2A6E"
     },
     {
      "team_id": "HK_UNIV_KOMAZAWA",
@@ -3839,7 +4138,8 @@
      "pred_sec": 4130.17,
      "pred_time": "68:50",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#9B8AC4"
     },
     {
      "team_id": "HK_UNIV_NIHON",
@@ -3854,7 +4154,8 @@
      "pred_sec": 4207.64,
      "pred_time": "70:08",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#F19EC2"
     },
     {
      "team_id": "HK_UNIV_NSSU",
@@ -3869,7 +4170,8 @@
      "pred_sec": 4252.68,
      "pred_time": "70:53",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#FFFFFF"
     },
     {
      "team_id": "HK_UNIV_SENSHU",
@@ -3884,7 +4186,9 @@
      "pred_sec": 4241.31,
      "pred_time": "70:41",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#00674F",
+     "color2": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_SOUKA",
@@ -3899,7 +4203,9 @@
      "pred_sec": 4179.84,
      "pred_time": "69:40",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#C8102E",
+     "color2": "#1B4F9C"
     },
     {
      "team_id": "HK_UNIV_TEIKYO",
@@ -3914,7 +4220,8 @@
      "pred_sec": 4173.28,
      "pred_time": "69:33",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#EE4036"
     },
     {
      "team_id": "HK_UNIV_TOKAI",
@@ -3929,7 +4236,8 @@
      "pred_sec": 4215.28,
      "pred_time": "70:15",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#0078C8"
     },
     {
      "team_id": "HK_UNIV_TOKYO_NODAI",
@@ -3944,7 +4252,8 @@
      "pred_sec": 4268.11,
      "pred_time": "71:08",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#2F6B3A"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -3959,7 +4268,8 @@
      "pred_sec": 4180.29,
      "pred_time": "69:40",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#1F2A44"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -3974,7 +4284,8 @@
      "pred_sec": 4164.85,
      "pred_time": "69:25",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#7A1E2B"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -3989,7 +4300,8 @@
      "pred_sec": 4269.42,
      "pred_time": "71:09",
      "diff_sec": null,
-     "status": "PRED"
+     "status": "PRED",
+     "color": "#003153"
     }
    ]
   }

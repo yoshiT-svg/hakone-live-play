@@ -60,7 +60,7 @@ h2{font-size:18px;margin:0;line-height:1.4}
 .chips [aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine);box-shadow:inset 0 -4px var(--gold)}
 .chips :disabled{background:none;color:var(--sub);opacity:.6;font-weight:400;border-style:dashed;cursor:default}
 .empty{background:var(--sheet);border:1px solid var(--line);padding:20px 16px;margin:0}
-.foot{font-size:12px;color:var(--sub);margin-top:16px}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
+.foot{font-size:12px;color:var(--sub);margin-top:16px}.chip{display:inline-block;width:11px;height:24px;border-radius:3px;margin-right:8px;vertical-align:-6px;border:1px solid rgba(127,127,127,.45)}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:720px;max-height:92vh;max-height:92dvh;background:var(--sheet);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(8,20,16,.6)}
 @media(min-width:760px){dialog{margin:auto}}
@@ -156,6 +156,8 @@ function header(){
 }
 function head(h,p){return '<h2>'+h+'</h2><p class="lead">'+p+'</p>'}
 
+
+function chip(t){if(!t||!t.color)return '';var bg=t.color2?('linear-gradient(135deg,'+t.color+' 0 50%,'+t.color2+' 50% 100%)'):t.color;return '<span class="chip" style="background:'+bg+'"></span>'}
 function standings(){
  var a=list('standings').slice(),n=done();
  if(!a.length)return head('現在順位','')+'<p class="empty">まだ確定した区間がありません。1区の結果が確定すると、ここに順位が出ます。</p>';
@@ -163,7 +165,7 @@ function standings(){
  for(var k=1;k<=n;k++)results(k).forEach(function(r){if(bad(r)&&!find(a,r))a.push({team_id:r.team_id,team_name:r.team_name,is_ranked:false,rank:null})});
  return head((n===10?'総合順位':'現在順位'),n+'区までの合計タイム。下の段は直近の区間で、色つきの数字は予想との差です。')+'<ol class="list">'+a.map(function(t){
   var l=t.last_leg,o=outOf(t),b=l&&find(results(l.leg_num),t);
-  return li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.cumulative_time))+'<span class="gap">'+(o||t.is_ranked===false?'—':t.gap_leader_sec===0?'トップ':or(t.gap_leader))+'</span></span>'+
+  return li(t,'<span class="rk">'+rank(t)+'</span>'+chip(t)+'<span class="tm">'+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.cumulative_time))+'<span class="gap">'+(o||t.is_ranked===false?'—':t.gap_leader_sec===0?'トップ':or(t.gap_leader))+'</span></span>'+
    (l?'<span class="sub"><span class="who">'+esc(l.leg_num)+'区　'+or(l.athlete_name)+'</span>'+(bad(b)?'<span>'+esc(word(b.status))+'</span>':'<span>'+or(l.leg_time)+'</span>'+diff(l.diff_sec))+'</span>':''))}).join('')+'</ol>';
 }
 function projection(){
@@ -172,7 +174,7 @@ function projection(){
  return head(fin?'最終結果':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。行を押すと80%予測区間が見られます。')+'<ol class="list">'+a.map(function(t){
   var s='';if(!cut&&t.is_ranked!==false&&num(t.rank)&&t.rank>10){cut=true;s='<li class="seed">シード権は10位まで</li>'}
   var o=outOf(t),nr=t.is_ranked===false;
-  return s+li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)))}).join('')+'</ol>';
+  return s+li(t,'<span class="rk">'+rank(t)+'</span>'+chip(t)+'<span class="tm">'+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)))}).join('')+'</ol>';
 }
 function legs(){
  var n=done(),c='<div class="chips" role="group" aria-label="区間を選ぶ">';
@@ -183,7 +185,7 @@ function legs(){
  var a=results(S.leg).slice();
  return c+head(S.leg+'区の結果','左の数字は区間順位。累計は'+S.leg+'区までの合計タイムです。')+(a.length?'<ol class="list">'+a.map(function(r){
   var b=bad(r),u=isUnion(r),t={team_id:r.team_id,team_name:r.team_name,is_ranked:!(b||u)};
-  return li(t,'<span class="rk">'+(b||u?'—':or(r.leg_rank))+'</span><span class="tm">'+esc(r.team_name)+(b?'<span class="tag out">'+esc(word(r.status))+'</span>':u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">'+(b?'—':or(r.leg_time))+'<span class="gap">'+(b?'':diff(r.diff_sec))+'</span></span>'+
+  return li(t,'<span class="rk">'+(b||u?'—':or(r.leg_rank))+'</span>'+chip(r)+'<span class="tm">'+esc(r.team_name)+(b?'<span class="tag out">'+esc(word(r.status))+'</span>':u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">'+(b?'—':or(r.leg_time))+'<span class="gap">'+(b?'':diff(r.diff_sec))+'</span></span>'+
    '<span class="sub"><span class="who">'+or(r.athlete_name)+'</span><span>予想 '+or(r.pred_time)+'</span><span>累計 '+(b?'—':or(r.cumulative_time))+'</span></span>')}).join('')+'</ol>':'<p class="empty">この区間の結果がデータに入っていません。</p>');
 }
 function detail(){
@@ -191,7 +193,7 @@ function detail(){
  function by(a){return a.filter(function(x){return(x.team_id||x.team_name)===S.team})[0]}
  p=by(list('projection'));s=by(list('standings'));var any=p||s;for(var i=1;i<=10&&!any;i++)any=by(results(i));
  if(!any)return null;name=any.team_name;key=any;
- var o=outOf(any),nr=any.is_ranked===false||isUnion(any),h='<div class="dh"><h2 id="dlgName">'+esc(name)+'</h2><button id="dlgClose">閉じる</button></div><div class="db">';
+ var o=outOf(any),nr=any.is_ranked===false||isUnion(any),h='<div class="dh"><h2 id="dlgName">'+chip(any)+esc(name)+'</h2><button id="dlgClose">閉じる</button></div><div class="db">';
  h+='<h3>'+(fin?'最終結果':'独自モデルの予想')+'</h3>';
  if(o)h+='<p class="small"><span class="tag out" style="margin:0">'+(o.leg?o.leg+'区で':'')+esc(o.text)+'</span>　順位と確率の対象から外れています。</p>';
  else if(p){
