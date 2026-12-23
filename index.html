@@ -149,7 +149,7 @@ function header(){
  $('src').innerHTML='<b>実況</b>　<a href="https://x.com/kobenohashiriya" target="_blank" rel="noopener" style="color:var(--gold)">神戸の走り屋 @kobenohashiriya</a><br>'+esc(m.source_note||'速報値')+'・独自モデルによる予想';
  var note=$('note'),t='',cl='';
  if(S.mode==='stale'){cl='stale';t='更新が止まっています（'+(m.sample_note?'サンプル、':'')+(c?c.d+' '+c.t+'の':'直前の')+'データ）'}
- else if(S.mode==='sample'||m.sample_note){cl='sample';t='サンプルデータ表示中（タイムは架空です）'}
+ else if(S.mode==='sample'||m.sample_note){cl='sample';t=m.sample_note||'サンプルデータ表示中（タイムは架空です）'}
  note.className='note '+cl;if($('noteText').textContent!==t)$('noteText').textContent=t;
  $('t-projection').textContent=n===10?'最終結果':'予想最終順位';
  course();
