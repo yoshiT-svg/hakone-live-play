@@ -367,7 +367,7 @@ function render(){
  if(S.leg==null||S.follow||S.leg>n)S.leg=n||null;
  header();
  ['standings','projection','legs','roster'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
- $('panel').setAttribute('aria-labelledby','t-'+S.tab);if(window.rpUpdate)rpUpdate();
+ $('panel').setAttribute('aria-labelledby','t-'+S.tab);rpUpdate();
  $('panel').innerHTML={standings:standings,projection:projection,legs:legs,roster:roster}[S.tab]();
  share();
  $('foot').innerHTML='<p>予想との差は「実績−予想」です。<span class="fast">マイナスの青は予想より速く</span>、<span class="slow">プラスの赤は予想より遅い</span>ことを示します。</p>'+(n===10?'':'<p>予想順位・予想タイム・確率は独自モデルによる予想です。公式の結果ではありません。</p>');
