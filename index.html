@@ -23,6 +23,7 @@ h1{font-size:15px;font-weight:600;margin:0}
 .upd{font-size:13px;text-align:right}
 .course{display:block;width:100%;height:34px;margin-top:2px}
 .src{font-size:12px;line-height:1.45;color:var(--pine-soft);padding:5px 0 4px;overflow-wrap:anywhere}
+.beta{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#B7791F;color:#fff;font-size:12px;font-weight:700;vertical-align:middle;letter-spacing:.06em}
 .src b{color:#fff;font-weight:600}
 .note{display:none;font-size:13px;font-weight:600;padding:7px 0}
 .note.sample{display:block;background:#fff;color:#15221d}.note.stale{display:block;background:var(--gold);color:#241a00}
@@ -79,7 +80,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 10px}dt{c
 <body>
 <header class="top">
  <div class="wrap">
-  <div class="r1"><h1 id="title">箱根駅伝 実況ライブ</h1><button class="reload" id="reload">更新する</button></div>
+  <div class="r1"><h1 id="title">箱根駅伝 実況ライブ<span class="beta">β版</span></h1><button class="reload" id="reload">更新する</button></div>
   <div class="r2"><div class="now" id="now"></div><div class="upd" id="upd"></div></div>
   <svg class="course" id="course" viewBox="0 0 1000 60" preserveAspectRatio="none" role="img"></svg>
   <div class="src" id="src"></div>
@@ -269,7 +270,7 @@ function exportSVG(){
  var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+total+'" viewBox="0 0 '+W+' '+total+'">'
  +'<rect width="'+W+'" height="'+total+'" fill="#ffffff"/>'
  +'<rect width="'+W+'" height="'+headH+'" fill="'+P.pine+'"/>'
- +'<text x="30" y="52" font-size="34" font-weight="700" fill="#ffffff">第103回 箱根駅伝 予想グラフ</text>'
+ +'<text x="30" y="52" font-size="34" font-weight="700" fill="#ffffff">第103回 箱根駅伝 予想グラフ（β版）</text>'
  +'<text x="30" y="90" font-size="24" fill="'+P.gold+'">'+esc(stage)+'　'+esc(m.updated_at||'')+' 更新</text>'
  +'<text x="'+(W-30)+'" y="52" font-size="22" text-anchor="end" fill="#ffffff">独自モデルによる予想</text>'
  +'<g transform="translate(30,'+headH+')">'+svgs[0].outerHTML.replace('<svg ','<svg width="1140" height="'+H1+'" ')+'</g>'
