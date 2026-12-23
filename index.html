@@ -171,34 +171,102 @@ function standings(){
 
 function psec(t,k){var v=t[k+'_sec'];if(num(v))return v;var s2=t[k+'_time'];if(!s2)return null;var p=(''+s2).split(':');return (+p[0])*3600+(+p[1])*60+(+p[2])}
 function tlab(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+':'+('0'+m).slice(-2)}
-function projGraph(){
- var a=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});
- if(!a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
- var W=1000,LB=238,RB=30,top=44,rh=37;
- var lo=Math.min.apply(null,a.map(function(t){return psec(t,'p10')})),hi=Math.max.apply(null,a.map(function(t){return psec(t,'p90')}));
+function pal(){var cs=getComputedStyle(document.documentElement);function g(n,d){var v=(cs.getPropertyValue(n)||'').trim();return v||d}return{ink:g('--ink','#15221d'),sub:g('--sub','#55645d'),line:g('--line','#d5ded8'),sheet:g('--sheet','#ffffff'),pine:g('--pine','#1d3b34'),gold:g('--gold','#e9b83f')}}
+function chartPos(){var a=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});var pos={};a.forEach(function(t){pos[t.team_id]={p10:psec(t,'p10'),p90:psec(t,'p90'),exp:t.expected_total_sec,rk:num(t.exp_rank)?t.exp_rank:t.rank}});return{a:a,pos:pos}}
+function lerpPos(from,to,e){if(!from)return to;var o={};for(var k in to){var f=from[k],t=to[k];o[k]=f?{p10:f.p10+(t.p10-f.p10)*e,p90:f.p90+(t.p90-f.p90)*e,exp:f.exp+(t.exp-f.exp)*e,rk:f.rk+(t.rk-f.rk)*e}:t}return o}
+function buildCharts(W,P,pos){
+ var cp=chartPos(),a=cp.a;if(!a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
+ var LB=238,RB=30,top=44,rh=37,H=top+a.length*rh+34;
+ var lo=Math.min.apply(null,a.map(function(t){return pos[t.team_id].p10})),hi=Math.max.apply(null,a.map(function(t){return pos[t.team_id].p90}));
  var pad=(hi-lo)*0.04+30;lo-=pad;hi+=pad;
  function X(v){return LB+(v-lo)/(hi-lo)*(W-LB-RB)}
- var h1=top+a.length*rh+34,g='';
- var steps=[120,240,300,600,900,1800],step=1800;for(var si=0;si<steps.length;si++){if((steps[si]/(hi-lo))*(W-LB-RB)>=105){step=steps[si];break}}for(var tv=Math.ceil(lo/step)*step;tv<hi;tv+=step){g+='<line class="grid" x1="'+X(tv)+'" y1="'+(top-14)+'" x2="'+X(tv)+'" y2="'+(top+a.length*rh+4)+'"/><text class="muted" x="'+X(tv)+'" y="'+(h1-8)+'" font-size="21" text-anchor="middle">'+tlab(tv)+'</text>'}
- var bars=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b';
-  return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700">'+t.rank+'</text>'
+ var steps=[120,240,300,600,900,1800],step=1800;for(var si=0;si<steps.length;si++){if((steps[si]/(hi-lo))*(W-LB-RB)>=105){step=steps[si];break}}
+ var g='';for(var tv=Math.ceil(lo/step)*step;tv<hi;tv+=step){g+='<line x1="'+X(tv)+'" y1="'+(top-14)+'" x2="'+X(tv)+'" y2="'+(top+a.length*rh+4)+'" stroke="'+P.line+'"/><text x="'+X(tv)+'" y="'+(H-8)+'" font-size="21" text-anchor="middle" fill="'+P.sub+'">'+tlab(tv)+'</text>'}
+ var bars=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b',p=pos[t.team_id];
+  return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700" fill="'+P.ink+'">'+t.rank+'</text>'
   +'<rect x="52" y="'+(y-11)+'" width="12" height="22" rx="3" fill="'+c+'" stroke="rgba(127,127,127,.45)"/>'
-  +'<text x="74" y="'+(y+8)+'" font-size="23">'+esc(t.team_name)+'</text>'
-  +'<rect x="'+X(psec(t,'p10'))+'" y="'+(y-6)+'" width="'+Math.max(3,X(psec(t,'p90'))-X(psec(t,'p10')))+'" height="12" rx="6" fill="'+c+'" opacity="0.45"/>'
-  +'<circle cx="'+X(t.expected_total_sec)+'" cy="'+y+'" r="7" fill="'+c+'" stroke="var(--sheet)" stroke-width="2"/>'}).join('');
- var chartA='<h3>予想タイムと80%予測区間</h3><p class="lead">丸が予想タイム、帯が80%予測区間（p10〜p90）です。</p><svg class="chart" viewBox="0 0 '+W+' '+h1+'" role="img" aria-label="予想タイムの範囲グラフ">'+g+bars+'</svg>';
- var lo2=1,hi2=20;
- function X2(v){return LB+(v-lo2)/(hi2-lo2)*(W-LB-RB)}
- var g2='';for(var rv=1;rv<=20;rv+=1){if(rv===1||rv===5||rv===10||rv===15||rv===20)g2+='<line class="grid" x1="'+X2(rv)+'" y1="'+(top-14)+'" x2="'+X2(rv)+'" y2="'+(top+a.length*rh+4)+'"/><text class="muted" x="'+X2(rv)+'" y="'+(h1-8)+'" font-size="21" text-anchor="middle">'+rv+'位</text>'}
+  +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
+  +'<rect x="'+X(p.p10)+'" y="'+(y-6)+'" width="'+Math.max(3,X(p.p90)-X(p.p10))+'" height="12" rx="6" fill="'+c+'" opacity="0.45"/>'
+  +'<circle cx="'+X(p.exp)+'" cy="'+y+'" r="7" fill="'+c+'" stroke="'+P.sheet+'" stroke-width="2"/>'}).join('');
+ var chartA='<h3>予想タイムと80%予測区間</h3><p class="lead">丸が予想タイム、帯が80%予測区間（p10〜p90）です。</p><svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予想タイムの範囲グラフ">'+g+bars+'</svg>';
+ function X2(v){return LB+(v-1)/19*(W-LB-RB)}
+ var g2='';[1,5,10,15,20].forEach(function(rv){g2+='<line x1="'+X2(rv)+'" y1="'+(top-14)+'" x2="'+X2(rv)+'" y2="'+(top+a.length*rh+4)+'" stroke="'+P.line+'"/><text x="'+X2(rv)+'" y="'+(H-8)+'" font-size="21" text-anchor="middle" fill="'+P.sub+'">'+rv+'位</text>'});
  g2+='<line x1="'+X2(10.5)+'" y1="'+(top-14)+'" x2="'+X2(10.5)+'" y2="'+(top+a.length*rh+4)+'" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 5"/>';
- var dots=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b';
-  return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700">'+t.rank+'</text>'
+ var dots=a.map(function(t,i){var y=top+i*rh+rh/2,c=t.color||'#2f6b5b',p=pos[t.team_id],rx=Math.min(20,Math.max(1,p.rk));
+  return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700" fill="'+P.ink+'">'+t.rank+'</text>'
   +'<rect x="52" y="'+(y-11)+'" width="12" height="22" rx="3" fill="'+c+'" stroke="rgba(127,127,127,.45)"/>'
-  +'<text x="74" y="'+(y+8)+'" font-size="23">'+esc(t.team_name)+'</text>'
-  +'<circle cx="'+X2(Math.min(20,Math.max(1,t.exp_rank||t.rank)))+'" cy="'+y+'" r="8" fill="'+c+'" stroke="var(--sheet)" stroke-width="2"/>'
-  +'<text class="muted" x="'+(X2(Math.min(20,Math.max(1,t.exp_rank||t.rank)))+14)+'" y="'+(y+7)+'" font-size="21">'+(num(t.exp_rank)?t.exp_rank.toFixed(1)+'位':'')+'</text>'}).join('');
- var chartB='<h3>予測順位（期待値）</h3><p class="lead">丸の位置が予測順位の期待値です。赤い破線がシード権の境界（10位）です。</p><svg class="chart" viewBox="0 0 '+W+' '+h1+'" role="img" aria-label="予測順位のグラフ">'+g2+dots+'</svg>';
+  +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
+  +'<circle cx="'+X2(rx)+'" cy="'+y+'" r="8" fill="'+c+'" stroke="'+P.sheet+'" stroke-width="2"/>'
+  +'<text x="'+(X2(rx)+14)+'" y="'+(y+7)+'" font-size="21" fill="'+P.sub+'">'+p.rk.toFixed(1)+'位</text>'}).join('');
+ var chartB='<h3>予測順位（期待値）</h3><p class="lead">丸の位置が予測順位の期待値です。赤い破線がシード権の境界（10位）です。</p><svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予測順位のグラフ">'+g2+dots+'</svg>';
  return chartA+chartB+'<p class="small">関東学生連合は順位の対象外のため、グラフに入れていません。</p>';
+}
+var chartAnim={id:0,prev:null,prevKey:''};
+function animateCharts(){
+ var cp=chartPos();if(!cp.a.length)return;
+ var key=JSON.stringify(cp.pos);if(key===chartAnim.prevKey)return;
+ var from=chartAnim.prev,my=++chartAnim.id,start=performance.now(),dur=700;
+ function frame(now){
+  if(chartAnim.id!==my)return;
+  var wrap=document.getElementById('graphWrap');if(!wrap){chartAnim.id++;return}
+  var t=Math.min(1,(now-start)/dur),e=1-Math.pow(1-t,3);
+  wrap.innerHTML=buildCharts(1000,pal(),lerpPos(from,cp.pos,e));
+  if(t<1)requestAnimationFrame(frame);else{chartAnim.prev=cp.pos;chartAnim.prevKey=key}
+ }
+ requestAnimationFrame(frame);
+}
+function projGraph(){
+ var html='<div id="graphWrap">'+buildCharts(1000,pal(),chartPos().pos)+'</div>'
+ +'<div class="share"><button id="shareGraphBtn" type="button">グラフを画像で共有</button><span class="small" id="shareGraphMsg">画像を作って、SNS投稿や保存ができます。</span></div>';
+ setTimeout(function(){animateCharts();var b=document.getElementById('shareGraphBtn');if(b)b.addEventListener('click',shareGraphImage)},0);
+ return html;
+}
+function exportSVG(){
+ var P={ink:'#15221d',sub:'#55645d',line:'#d5ded8',sheet:'#ffffff',pine:'#1d3b34',gold:'#e9b83f'};
+ var inner=buildCharts(1140,P,chartPos().pos);
+ var tmp=document.createElement('div');tmp.innerHTML=inner;
+ var svgs=tmp.querySelectorAll('svg');if(svgs.length<2)return null;
+ var H1=+svgs[0].getAttribute('viewBox').split(' ')[3],H2=+svgs[1].getAttribute('viewBox').split(' ')[3];
+ var W=1200,headH=120,footH=70,total=headH+H1+H2+footH+30;
+ var m=S.data.meta||{},stage=m.legs_done===10?'最終結果':(m.legs_done===0?'レース前予想':(m.legs_done+'区終了時点'));
+ var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+total+'" viewBox="0 0 '+W+' '+total+'">'
+ +'<rect width="'+W+'" height="'+total+'" fill="#ffffff"/>'
+ +'<rect width="'+W+'" height="'+headH+'" fill="'+P.pine+'"/>'
+ +'<text x="30" y="52" font-size="34" font-weight="700" fill="#ffffff">第103回 箱根駅伝 予想グラフ</text>'
+ +'<text x="30" y="90" font-size="24" fill="'+P.gold+'">'+esc(stage)+'　'+esc(m.updated_at||'')+' 更新</text>'
+ +'<text x="'+(W-30)+'" y="52" font-size="22" text-anchor="end" fill="#ffffff">独自モデルによる予想</text>'
+ +'<g transform="translate(30,'+headH+')">'+svgs[0].outerHTML.replace('<svg ','<svg width="1140" height="'+H1+'" ')+'</g>'
+ +'<g transform="translate(30,'+(headH+H1+10)+')">'+svgs[1].outerHTML.replace('<svg ','<svg width="1140" height="'+H2+'" ')+'</g>'
+ +'<text x="30" y="'+(total-26)+'" font-size="22" fill="'+P.sub+'">実況 神戸の走り屋 @kobenohashiriya</text>'
+ +'<text x="'+(W-30)+'" y="'+(total-26)+'" font-size="22" text-anchor="end" fill="'+P.sub+'">yoshit-svg.github.io/hakone-live-play/</text>'
+ +'</svg>';
+ return s;
+}
+function shareGraphImage(){
+ var msg=document.getElementById('shareGraphMsg');
+ var svg=exportSVG();if(!svg){if(msg)msg.textContent='グラフがまだありません。';return}
+ if(msg)msg.textContent='画像を作成しています…';
+ var url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+ var img=new Image();
+ img.onload=function(){
+  var scale=2,cv=document.createElement('canvas');cv.width=1200*scale;cv.height=img.height*scale;
+  var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
+  URL.revokeObjectURL(url);
+  cv.toBlob(function(blob){
+   if(!blob){if(msg)msg.textContent='画像の作成に失敗しました。';return}
+   var file=new File([blob],'hakone-graph.png',{type:'image/png'});
+   var top3=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank}).slice(0,3).map(function(t){return t.rank+'位 '+t.team_name}).join(' / ');
+   var text='【箱根駅伝 予想】'+top3+'\n独自モデルによる予想です。\nhttps://yoshit-svg.github.io/hakone-live-play/\n#箱根駅伝';
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],text:text}).then(function(){if(msg)msg.textContent='共有しました。'}).catch(function(){if(msg)msg.textContent='共有をキャンセルしました。'});
+   }else{
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hakone-graph.png';document.body.appendChild(a);a.click();a.remove();
+    if(msg)msg.textContent='画像を保存しました。そのままSNSに投稿できます。';
+   }
+  },'image/png');
+ };
+ img.onerror=function(){if(msg)msg.textContent='画像の作成に失敗しました。'};
+ img.src=url;
 }
 function projection(){
  var a=list('projection'),fin=done()===10,cut=false;
