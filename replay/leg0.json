@@ -4858,7 +4858,7 @@
     "team_name": "國學院大",
     "grade": "4",
     "high_school": "健大高崎",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:45",
@@ -4915,7 +4915,7 @@
     "team_name": "國學院大",
     "grade": "4",
     "high_school": "北山",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:30",
@@ -4972,7 +4972,7 @@
     "team_name": "國學院大",
     "grade": "3",
     "high_school": "浜松工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:51",
@@ -5017,7 +5017,7 @@
     "team_name": "國學院大",
     "grade": "3",
     "high_school": "藤沢翔陵",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:33",
@@ -5068,7 +5068,7 @@
     "team_name": "國學院大",
     "grade": "1",
     "high_school": "高知工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:53",
@@ -5107,7 +5107,7 @@
     "team_name": "國學院大",
     "grade": "3",
     "high_school": "仙台育英",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:16",
@@ -5127,8 +5127,7 @@
     },
     "features": [
      "山下りの6区経験者",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -5152,7 +5151,7 @@
     "team_name": "國學院大",
     "grade": "4",
     "high_school": "高川学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:42",
@@ -5209,7 +5208,7 @@
     "team_name": "國學院大",
     "grade": "2",
     "high_school": "國學院久我山",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:51",
@@ -5229,8 +5228,7 @@
     },
     "features": [
      "第102回大会 8区 区間2位",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -5248,7 +5246,7 @@
     "team_name": "國學院大",
     "grade": "1",
     "high_school": "大牟田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:29",
@@ -5268,8 +5266,7 @@
     },
     "features": [
      "第102回大会 9区 区間3位",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -5287,7 +5284,7 @@
     "team_name": "國學院大",
     "grade": "2",
     "high_school": "東京実業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:46",
@@ -5306,8 +5303,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -5325,7 +5321,7 @@
     "team_name": "中央大",
     "grade": "3",
     "high_school": "西脇工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:01",
@@ -5370,7 +5366,7 @@
     "team_name": "中央大",
     "grade": "4",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:18",
@@ -5390,8 +5386,7 @@
     },
     "features": [
      "10000m 27分台のスピード",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -5427,7 +5422,7 @@
     "team_name": "中央大",
     "grade": "3",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:45",
@@ -5472,7 +5467,7 @@
     "team_name": "中央大",
     "grade": "2",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:11",
@@ -5517,7 +5512,7 @@
     "team_name": "中央大",
     "grade": "3",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:00",
@@ -5562,7 +5557,7 @@
     "team_name": "中央大",
     "grade": "2",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:38",
@@ -5601,7 +5596,7 @@
     "team_name": "中央大",
     "grade": "2",
     "high_school": "関西大北陽",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:17",
@@ -5621,8 +5616,7 @@
     },
     "features": [
      "10000m 28分台前半",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -5640,7 +5634,7 @@
     "team_name": "中央大",
     "grade": "2",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:40",
@@ -5685,7 +5679,7 @@
     "team_name": "中央大",
     "grade": "4",
     "high_school": "仙台育英",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:45",
@@ -5742,7 +5736,7 @@
     "team_name": "中央大",
     "grade": "4",
     "high_school": "豊浦",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:45",
@@ -5762,8 +5756,7 @@
     },
     "features": [
      "ハーフマラソン60分台",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -5787,7 +5780,7 @@
     "team_name": "東洋大",
     "grade": "2",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:44",
@@ -5826,7 +5819,7 @@
     "team_name": "東洋大",
     "grade": "4",
     "high_school": "自由ケ丘",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:18",
@@ -5846,8 +5839,7 @@
     },
     "features": [
      "山下りの6区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -5883,7 +5875,7 @@
     "team_name": "東洋大",
     "grade": "2",
     "high_school": "拓大一",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:48",
@@ -5901,9 +5893,7 @@
       "date": "2024-05-19"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -5926,7 +5916,7 @@
     "team_name": "東洋大",
     "grade": "4",
     "high_school": "市立船橋",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:42",
@@ -5946,8 +5936,7 @@
     },
     "features": [
      "山登りの5区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -5977,7 +5966,7 @@
     "team_name": "東洋大",
     "grade": "2",
     "high_school": "東洋大牛久",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:05",
@@ -5997,8 +5986,7 @@
     },
     "features": [
      "山登りの5区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -6022,7 +6010,7 @@
     "team_name": "東洋大",
     "grade": "2",
     "high_school": "巨摩",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:46",
@@ -6041,8 +6029,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -6066,7 +6053,7 @@
     "team_name": "東洋大",
     "grade": "3",
     "high_school": "西武台千葉",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:42",
@@ -6085,8 +6072,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -6104,7 +6090,7 @@
     "team_name": "東洋大",
     "grade": "4",
     "high_school": "松浦",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:54",
@@ -6123,8 +6109,7 @@
      }
     },
     "features": [
-     "第101回大会 8区 区間2位",
-     "留学生ランナー"
+     "第101回大会 8区 区間2位"
     ],
     "history": [
      {
@@ -6148,7 +6133,7 @@
     "team_name": "東洋大",
     "grade": "3",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:27",
@@ -6166,9 +6151,7 @@
       "date": "2024-05-18"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -6185,7 +6168,7 @@
     "team_name": "東洋大",
     "grade": "3",
     "high_school": "学法石川",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:31",
@@ -6203,9 +6186,7 @@
       "date": "2023-04-30"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -6228,7 +6209,7 @@
     "team_name": "中央学院大",
     "grade": "4",
     "high_school": "豊川",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:45",
@@ -6247,8 +6228,7 @@
      }
     },
     "features": [
-     "ハーフマラソン60分台",
-     "留学生ランナー"
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -6278,7 +6258,7 @@
     "team_name": "中央学院大",
     "grade": "3",
     "high_school": "巨摩",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:43",
@@ -6297,8 +6277,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -6322,7 +6301,7 @@
     "team_name": "中央学院大",
     "grade": "4",
     "high_school": "鹿島学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:50",
@@ -6340,9 +6319,7 @@
       "date": "2024-04-13"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -6365,7 +6342,7 @@
     "team_name": "中央学院大",
     "grade": "2",
     "high_school": "鹿児島商業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:26",
@@ -6383,9 +6360,7 @@
       "date": "2026-06-28"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -6402,7 +6377,7 @@
     "team_name": "中央学院大",
     "grade": "2",
     "high_school": "我孫子",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:13",
@@ -6421,8 +6396,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -6440,7 +6414,7 @@
     "team_name": "中央学院大",
     "grade": "4",
     "high_school": "水城",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:46",
@@ -6459,8 +6433,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -6490,7 +6463,7 @@
     "team_name": "中央学院大",
     "grade": "4",
     "high_school": "鹿児島城西",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:04",
@@ -6508,9 +6481,7 @@
       "date": "2024-10-13"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -6527,7 +6498,7 @@
     "team_name": "中央学院大",
     "grade": "4",
     "high_school": "中越",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:11",
@@ -6545,9 +6516,7 @@
       "date": "2024-07-06"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -6576,7 +6545,7 @@
     "team_name": "中央学院大",
     "grade": "2",
     "high_school": "伊賀白鳳",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:39",
@@ -6595,8 +6564,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -6614,7 +6582,7 @@
     "team_name": "中央学院大",
     "grade": "4",
     "high_school": "市立船橋",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:09",
@@ -6632,9 +6600,7 @@
       "date": "2025-03-30"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -6651,7 +6617,7 @@
     "team_name": "駒澤大",
     "grade": "3",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:38",
@@ -6671,8 +6637,7 @@
     },
     "features": [
      "第101回大会 10区 区間2位",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -6696,7 +6661,7 @@
     "team_name": "駒澤大",
     "grade": "2",
     "high_school": "倉敷",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:13",
@@ -6741,7 +6706,7 @@
     "team_name": "駒澤大",
     "grade": "4",
     "high_school": "樹徳",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:32",
@@ -6792,7 +6757,7 @@
     "team_name": "駒澤大",
     "grade": "3",
     "high_school": "世羅",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:46",
@@ -6811,8 +6776,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -6836,7 +6800,7 @@
     "team_name": "駒澤大",
     "grade": "3",
     "high_school": "滋賀学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:45",
@@ -6856,8 +6820,7 @@
     },
     "features": [
      "山登りの5区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -6881,7 +6844,7 @@
     "team_name": "駒澤大",
     "grade": "4",
     "high_school": "出雲工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:16",
@@ -6932,7 +6895,7 @@
     "team_name": "駒澤大",
     "grade": "2",
     "high_school": "帝京安積",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:57",
@@ -6952,8 +6915,7 @@
     },
     "features": [
      "ハーフマラソン60分台",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -6977,7 +6939,7 @@
     "team_name": "駒澤大",
     "grade": "4",
     "high_school": "上伊那農業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:25",
@@ -6997,8 +6959,7 @@
     },
     "features": [
      "山登りの5区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -7034,7 +6995,7 @@
     "team_name": "駒澤大",
     "grade": "2",
     "high_school": "駒澤大学",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:55",
@@ -7053,8 +7014,7 @@
      }
     },
     "features": [
-     "ハーフマラソン60分台",
-     "留学生ランナー"
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -7072,7 +7032,7 @@
     "team_name": "駒澤大",
     "grade": "4",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": null,
      "m10000": {
@@ -7119,7 +7079,7 @@
     "team_name": "城西大",
     "grade": "3",
     "high_school": "滋賀学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:06:14",
@@ -7139,8 +7099,7 @@
     },
     "features": [
      "10000m 28分台前半",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -7178,8 +7137,8 @@
     },
     "features": [
      "第102回大会 2区 区間賞",
-     "10000m 27分台のスピード",
-     "5000m 13分台のスピード"
+     "留学生ランナー",
+     "10000m 27分台のスピード"
     ],
     "history": [
      {
@@ -7215,7 +7174,7 @@
     "team_name": "城西大",
     "grade": "2",
     "high_school": "鹿島学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:04",
@@ -7235,8 +7194,7 @@
     },
     "features": [
      "第101回大会 6区 区間3位",
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -7260,7 +7218,7 @@
     "team_name": "城西大",
     "grade": "4",
     "high_school": "福岡一",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:59",
@@ -7279,8 +7237,7 @@
      }
     },
     "features": [
-     "第101回大会 9区 区間賞",
-     "留学生ランナー"
+     "第101回大会 9区 区間賞"
     ],
     "history": [
      {
@@ -7310,7 +7267,7 @@
     "team_name": "城西大",
     "grade": "4",
     "high_school": "敦賀気比",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:18",
@@ -7367,7 +7324,7 @@
     "team_name": "城西大",
     "grade": "4",
     "high_school": "鹿島学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:08",
@@ -7386,8 +7343,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -7411,7 +7367,7 @@
     "team_name": "城西大",
     "grade": "4",
     "high_school": "西脇工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:52",
@@ -7429,9 +7385,7 @@
       "date": "2024-06-02"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -7448,7 +7402,7 @@
     "team_name": "城西大",
     "grade": "3",
     "high_school": "西脇工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:36",
@@ -7466,9 +7420,7 @@
       "date": "2026-07-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -7491,7 +7443,7 @@
     "team_name": "城西大",
     "grade": "3",
     "high_school": "藤蔭",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:24",
@@ -7510,8 +7462,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -7535,7 +7486,7 @@
     "team_name": "城西大",
     "grade": "4",
     "high_school": "鳥取城北",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:14",
@@ -7553,9 +7504,7 @@
       "date": "2024-05-19"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -7578,7 +7527,7 @@
     "team_name": "早稲田大",
     "grade": "2",
     "high_school": "早稲田実業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:26",
@@ -7598,8 +7547,7 @@
     },
     "features": [
      "10000m 28分台前半",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -7617,7 +7565,7 @@
     "team_name": "早稲田大",
     "grade": "4",
     "high_school": "学法石川",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:16",
@@ -7668,7 +7616,7 @@
     "team_name": "早稲田大",
     "grade": "2",
     "high_school": "佐久長聖",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": null,
      "m10000": {
@@ -7709,7 +7657,7 @@
     "team_name": "早稲田大",
     "grade": "1",
     "high_school": "八千代松陰",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": null,
      "m10000": {
@@ -7725,8 +7673,7 @@
     },
     "features": [
      "第102回大会 4区 区間賞",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -7744,7 +7691,7 @@
     "team_name": "早稲田大",
     "grade": "3",
     "high_school": "八千代松陰",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:06",
@@ -7795,7 +7742,7 @@
     "team_name": "早稲田大",
     "grade": "3",
     "high_school": "学法石川",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:22",
@@ -7814,8 +7761,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -7839,7 +7785,7 @@
     "team_name": "早稲田大",
     "grade": "4",
     "high_school": "鳥栖工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:31",
@@ -7857,9 +7803,7 @@
       "date": "2024-04-06"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -7894,7 +7838,7 @@
     "team_name": "早稲田大",
     "grade": "1",
     "high_school": "須磨学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:28",
@@ -7912,9 +7856,7 @@
       "date": null
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -7931,7 +7873,7 @@
     "team_name": "早稲田大",
     "grade": "3",
     "high_school": "早稲田実業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:54",
@@ -7951,8 +7893,7 @@
     },
     "features": [
      "第102回大会 9区 区間2位",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -7970,7 +7911,7 @@
     "team_name": "早稲田大",
     "grade": "2",
     "high_school": "東農大二",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:57",
@@ -7989,8 +7930,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -8008,7 +7948,7 @@
     "team_name": "日本体育大",
     "grade": "4",
     "high_school": "相洋",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:02",
@@ -8059,7 +7999,7 @@
     "team_name": "日本体育大",
     "grade": "4",
     "high_school": "旭野",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:04",
@@ -8079,8 +8019,7 @@
     },
     "features": [
      "10000m 28分台前半",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -8110,7 +8049,7 @@
     "team_name": "日本体育大",
     "grade": "2",
     "high_school": "白鷗大足利",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:49",
@@ -8128,9 +8067,7 @@
       "date": "2025-04-26"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -8147,7 +8084,7 @@
     "team_name": "日本体育大",
     "grade": "4",
     "high_school": "中越",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:06",
@@ -8166,8 +8103,7 @@
      }
     },
     "features": [
-     "10000m 28分台前半",
-     "留学生ランナー"
+     "10000m 28分台前半"
     ],
     "history": [
      {
@@ -8197,7 +8133,7 @@
     "team_name": "日本体育大",
     "grade": "4",
     "high_school": "九州学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:21",
@@ -8216,8 +8152,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -8241,7 +8176,7 @@
     "team_name": "日本体育大",
     "grade": "2",
     "high_school": "大牟田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:53",
@@ -8260,8 +8195,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -8279,7 +8213,7 @@
     "team_name": "日本体育大",
     "grade": "4",
     "high_school": "仙台育英",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:58",
@@ -8297,9 +8231,7 @@
       "date": "2025-06-01"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -8322,7 +8254,7 @@
     "team_name": "日本体育大",
     "grade": "3",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:41",
@@ -8340,9 +8272,7 @@
       "date": "2024-04-28"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -8359,7 +8289,7 @@
     "team_name": "日本体育大",
     "grade": "2",
     "high_school": "十日町",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:12",
@@ -8377,9 +8307,7 @@
       "date": "2025-04-26"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -8396,7 +8324,7 @@
     "team_name": "日本体育大",
     "grade": "1",
     "high_school": "小豆島中央",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:52",
@@ -8414,9 +8342,7 @@
       "date": "2026-05-30"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -8433,7 +8359,7 @@
     "team_name": "順天堂大",
     "grade": "2",
     "high_school": "小林",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:48",
@@ -8452,8 +8378,7 @@
      }
     },
     "features": [
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -8471,7 +8396,7 @@
     "team_name": "順天堂大",
     "grade": "3",
     "high_school": "佐久長聖",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:25",
@@ -8522,7 +8447,7 @@
     "team_name": "順天堂大",
     "grade": "1",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:50",
@@ -8541,8 +8466,7 @@
      }
     },
     "features": [
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -8560,7 +8484,7 @@
     "team_name": "順天堂大",
     "grade": "2",
     "high_school": "五島南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:45",
@@ -8579,8 +8503,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -8604,7 +8527,7 @@
     "team_name": "順天堂大",
     "grade": "3",
     "high_school": "春日部東",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:17",
@@ -8623,8 +8546,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -8642,7 +8564,7 @@
     "team_name": "順天堂大",
     "grade": "2",
     "high_school": "大牟田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:08:54",
@@ -8661,8 +8583,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -8680,7 +8601,7 @@
     "team_name": "順天堂大",
     "grade": "2",
     "high_school": "出水中央",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:56",
@@ -8725,7 +8646,7 @@
     "team_name": "順天堂大",
     "grade": "2",
     "high_school": "佐久長聖",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:25",
@@ -8745,8 +8666,7 @@
     },
     "features": [
      "第102回大会 8区 区間3位",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -8764,7 +8684,7 @@
     "team_name": "順天堂大",
     "grade": "4",
     "high_school": "出水中央",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:10",
@@ -8782,9 +8702,7 @@
       "date": "2023-11-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -8807,7 +8725,7 @@
     "team_name": "順天堂大",
     "grade": "2",
     "high_school": "八千代松陰",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:46",
@@ -8846,7 +8764,7 @@
     "team_name": "東京農業大",
     "grade": "3",
     "high_school": "県立岐阜商業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:47",
@@ -8865,8 +8783,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -8890,7 +8807,7 @@
     "team_name": "東京農業大",
     "grade": "3",
     "high_school": "報徳学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:42",
@@ -8935,7 +8852,7 @@
     "team_name": "東京農業大",
     "grade": "4",
     "high_school": "鎌倉学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:49",
@@ -8954,8 +8871,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -8979,7 +8895,7 @@
     "team_name": "東京農業大",
     "grade": "4",
     "high_school": "鳥栖工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:38",
@@ -8997,9 +8913,7 @@
       "date": "2025-11-16"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9022,7 +8936,7 @@
     "team_name": "東京農業大",
     "grade": "4",
     "high_school": "武蔵越生",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:12",
@@ -9041,8 +8955,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -9060,7 +8973,7 @@
     "team_name": "東京農業大",
     "grade": "2",
     "high_school": "上田西",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": null,
      "m10000": null,
@@ -9071,8 +8984,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -9090,7 +9002,7 @@
     "team_name": "東京農業大",
     "grade": "1",
     "high_school": "西武台千葉",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:13",
@@ -9108,9 +9020,7 @@
       "date": "2026-05-30"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9127,7 +9037,7 @@
     "team_name": "東京農業大",
     "grade": "2",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:03",
@@ -9145,9 +9055,7 @@
       "date": "2023-07-01"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9164,7 +9072,7 @@
     "team_name": "東京農業大",
     "grade": "2",
     "high_school": "学法石川",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:13",
@@ -9182,9 +9090,7 @@
       "date": "2023-11-11"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9201,7 +9107,7 @@
     "team_name": "東京農業大",
     "grade": "1",
     "high_school": "水戸葵陵",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:45",
@@ -9219,9 +9125,7 @@
       "date": "2025-04-26"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9238,7 +9142,7 @@
     "team_name": "神奈川大",
     "grade": "4",
     "high_school": "私立愛知",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:18",
@@ -9257,8 +9161,7 @@
      }
     },
     "features": [
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -9288,7 +9191,7 @@
     "team_name": "神奈川大",
     "grade": "4",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:09",
@@ -9307,8 +9210,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -9338,7 +9240,7 @@
     "team_name": "神奈川大",
     "grade": "3",
     "high_school": "西脇工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:16",
@@ -9356,9 +9258,7 @@
       "date": "2025-03-30"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9387,7 +9287,7 @@
     "team_name": "神奈川大",
     "grade": "3",
     "high_school": "県立西京",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:52",
@@ -9405,9 +9305,7 @@
       "date": "2026-06-14"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9424,7 +9322,7 @@
     "team_name": "神奈川大",
     "grade": "3",
     "high_school": "日高(和歌山)",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:40",
@@ -9443,8 +9341,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -9468,7 +9365,7 @@
     "team_name": "神奈川大",
     "grade": "3",
     "high_school": "私立愛知",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:35",
@@ -9487,8 +9384,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -9512,7 +9408,7 @@
     "team_name": "神奈川大",
     "grade": "3",
     "high_school": "智辯奈良カレッジ",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:34",
@@ -9530,9 +9426,7 @@
       "date": "2026-04-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9555,7 +9449,7 @@
     "team_name": "神奈川大",
     "grade": "2",
     "high_school": "佐久長聖",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:18",
@@ -9573,9 +9467,7 @@
       "date": "2024-11-09"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9592,7 +9484,7 @@
     "team_name": "神奈川大",
     "grade": "3",
     "high_school": "豊川工科",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:41",
@@ -9611,8 +9503,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -9630,7 +9521,7 @@
     "team_name": "神奈川大",
     "grade": "4",
     "high_school": "平田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:53",
@@ -9648,9 +9539,7 @@
       "date": "2023-11-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9673,7 +9562,7 @@
     "team_name": "山梨学院大",
     "grade": "4",
     "high_school": "鹿児島実業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:01",
@@ -9691,9 +9580,7 @@
       "date": "2024-06-02"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9742,8 +9629,8 @@
     },
     "features": [
      "第102回大会 2区 区間3位",
-     "ハーフマラソン60分台",
-     "10000m 27分台のスピード"
+     "留学生ランナー",
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -9767,7 +9654,7 @@
     "team_name": "山梨学院大",
     "grade": "3",
     "high_school": "九産大九州",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:10",
@@ -9785,9 +9672,7 @@
       "date": "2026-05-24"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9810,7 +9695,7 @@
     "team_name": "山梨学院大",
     "grade": "2",
     "high_school": "中部大一",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:09",
@@ -9829,8 +9714,7 @@
      }
     },
     "features": [
-     "第101回大会 8区 区間3位",
-     "留学生ランナー"
+     "第101回大会 8区 区間3位"
     ],
     "history": [
      {
@@ -9854,7 +9738,7 @@
     "team_name": "山梨学院大",
     "grade": "4",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:47",
@@ -9873,8 +9757,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -9904,7 +9787,7 @@
     "team_name": "山梨学院大",
     "grade": "3",
     "high_school": "玉野光南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:05:09",
@@ -9923,8 +9806,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -9942,7 +9824,7 @@
     "team_name": "山梨学院大",
     "grade": "2",
     "high_school": "札幌山の手",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:55",
@@ -9960,9 +9842,7 @@
       "date": "2023-11-25"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -9985,7 +9865,7 @@
     "team_name": "山梨学院大",
     "grade": "2",
     "high_school": "九里学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:52",
@@ -10003,9 +9883,7 @@
       "date": "2026-07-04"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -10022,7 +9900,7 @@
     "team_name": "山梨学院大",
     "grade": "3",
     "high_school": "山梨学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:35",
@@ -10041,8 +9919,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -10072,7 +9949,7 @@
     "team_name": "山梨学院大",
     "grade": "3",
     "high_school": "平田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:50",
@@ -10090,9 +9967,7 @@
       "date": "2024-10-20"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -10109,7 +9984,7 @@
     "team_name": "東海大",
     "grade": "4",
     "high_school": "東海大静岡翔洋",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:34",
@@ -10129,8 +10004,7 @@
     },
     "features": [
      "10000m 28分台前半",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -10154,7 +10028,7 @@
     "team_name": "東海大",
     "grade": "4",
     "high_school": "上田西",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:09",
@@ -10205,7 +10079,7 @@
     "team_name": "東海大",
     "grade": "4",
     "high_school": "東海大相模",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:49",
@@ -10223,9 +10097,7 @@
       "date": "2024-06-02"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -10242,7 +10114,7 @@
     "team_name": "東海大",
     "grade": "3",
     "high_school": "倉敷",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:45",
@@ -10262,8 +10134,7 @@
     },
     "features": [
      "ハーフマラソン61分台の実力",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -10287,7 +10158,7 @@
     "team_name": "東海大",
     "grade": "3",
     "high_school": "九州学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:19",
@@ -10326,7 +10197,7 @@
     "team_name": "東海大",
     "grade": "2",
     "high_school": "九州学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:11",
@@ -10345,8 +10216,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -10364,7 +10234,7 @@
     "team_name": "東海大",
     "grade": "4",
     "high_school": "一関学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:40",
@@ -10383,8 +10253,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -10408,7 +10277,7 @@
     "team_name": "東海大",
     "grade": "4",
     "high_school": "市立橘",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:40",
@@ -10426,9 +10295,7 @@
       "date": null
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -10451,7 +10318,7 @@
     "team_name": "東海大",
     "grade": "2",
     "high_school": "清峰",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:25",
@@ -10471,8 +10338,7 @@
     },
     "features": [
      "10000m 28分台前半",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -10490,7 +10356,7 @@
     "team_name": "東海大",
     "grade": "4",
     "high_school": "九州学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:54",
@@ -10508,9 +10374,7 @@
       "date": "2025-04-27"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -10539,7 +10403,7 @@
     "team_name": "創価大",
     "grade": "4",
     "high_school": "九州学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:36",
@@ -10558,8 +10422,7 @@
      }
     },
     "features": [
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -10597,8 +10460,8 @@
     },
     "features": [
      "第101回大会 3区 区間2位",
-     "ハーフマラソン60分台",
-     "10000m 27分台のスピード"
+     "留学生ランナー",
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -10628,7 +10491,7 @@
     "team_name": "創価大",
     "grade": "3",
     "high_school": "中京",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:16",
@@ -10648,8 +10511,7 @@
     },
     "features": [
      "ハーフマラソン61分台の実力",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -10673,7 +10535,7 @@
     "team_name": "創価大",
     "grade": "2",
     "high_school": "大牟田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:29",
@@ -10693,8 +10555,7 @@
     },
     "features": [
      "山登りの5区経験者",
-     "ハーフマラソン60分台",
-     "留学生ランナー"
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -10718,7 +10579,7 @@
     "team_name": "創価大",
     "grade": "4",
     "high_school": "利府",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:46",
@@ -10738,8 +10599,7 @@
     },
     "features": [
      "山登りの5区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -10775,7 +10635,7 @@
     "team_name": "創価大",
     "grade": "3",
     "high_school": "佐久長聖",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:21",
@@ -10826,7 +10686,7 @@
     "team_name": "創価大",
     "grade": "4",
     "high_school": "出水中央",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:31",
@@ -10845,8 +10705,7 @@
      }
     },
     "features": [
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -10876,7 +10735,7 @@
     "team_name": "創価大",
     "grade": "1",
     "high_school": "西脇工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:54",
@@ -10894,9 +10753,7 @@
       "date": "2023-09-23"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -10913,7 +10770,7 @@
     "team_name": "創価大",
     "grade": "2",
     "high_school": "小林",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:43",
@@ -10932,8 +10789,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -10951,7 +10807,7 @@
     "team_name": "創価大",
     "grade": "3",
     "high_school": "利府",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:35",
@@ -10970,8 +10826,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -10995,7 +10850,7 @@
     "team_name": "大東文化大",
     "grade": "2",
     "high_school": "仙台育英",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:48",
@@ -11015,8 +10870,7 @@
     },
     "features": [
      "ハーフマラソン60分台",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -11040,7 +10894,7 @@
     "team_name": "大東文化大",
     "grade": "3",
     "high_school": "弘前実業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:53",
@@ -11060,8 +10914,7 @@
     },
     "features": [
      "ハーフマラソン60分台",
-     "10000m 28分台前半",
-     "留学生ランナー"
+     "10000m 28分台前半"
     ],
     "history": [
      {
@@ -11085,7 +10938,7 @@
     "team_name": "大東文化大",
     "grade": "1",
     "high_school": "科技高豊田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:17",
@@ -11103,9 +10956,7 @@
       "date": "2026-04-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -11122,7 +10973,7 @@
     "team_name": "大東文化大",
     "grade": "2",
     "high_school": "坂戸西",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:42",
@@ -11141,8 +10992,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -11160,7 +11010,7 @@
     "team_name": "大東文化大",
     "grade": "1",
     "high_school": "西脇工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:36",
@@ -11179,8 +11029,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -11198,7 +11047,7 @@
     "team_name": "大東文化大",
     "grade": "4",
     "high_school": "学法石川",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:09:45",
@@ -11217,8 +11066,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -11236,7 +11084,7 @@
     "team_name": "大東文化大",
     "grade": "2",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:24",
@@ -11255,8 +11103,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -11280,7 +11127,7 @@
     "team_name": "大東文化大",
     "grade": "4",
     "high_school": "一関学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:23",
@@ -11298,9 +11145,7 @@
       "date": "2023-11-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -11317,7 +11162,7 @@
     "team_name": "大東文化大",
     "grade": "4",
     "high_school": "瓊浦",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:39",
@@ -11337,8 +11182,7 @@
     },
     "features": [
      "ハーフマラソン61分台の実力",
-     "10000m 28分台前半",
-     "留学生ランナー"
+     "10000m 28分台前半"
     ],
     "history": [
      {
@@ -11374,7 +11218,7 @@
     "team_name": "大東文化大",
     "grade": "4",
     "high_school": "埼玉栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:05",
@@ -11392,9 +11236,7 @@
       "date": "2024-11-09"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -11411,7 +11253,7 @@
     "team_name": "青山学院大",
     "grade": "2",
     "high_school": "八千代松陰",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:30",
@@ -11456,7 +11298,7 @@
     "team_name": "青山学院大",
     "grade": "2",
     "high_school": "出水中央",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:18",
@@ -11476,8 +11318,7 @@
     },
     "features": [
      "10000m 27分台のスピード",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -11495,7 +11336,7 @@
     "team_name": "青山学院大",
     "grade": "4",
     "high_school": "東農大三",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:20",
@@ -11546,7 +11387,7 @@
     "team_name": "青山学院大",
     "grade": "3",
     "high_school": "中部大一",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:04",
@@ -11566,8 +11407,7 @@
     },
     "features": [
      "第102回大会 4区 区間3位",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -11585,7 +11425,7 @@
     "team_name": "青山学院大",
     "grade": "4",
     "high_school": "玉野光南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:39",
@@ -11636,7 +11476,7 @@
     "team_name": "青山学院大",
     "grade": "1",
     "high_school": "佐久長聖",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:15",
@@ -11671,7 +11511,7 @@
     "team_name": "青山学院大",
     "grade": "2",
     "high_school": "小林",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:57",
@@ -11710,7 +11550,7 @@
     "team_name": "青山学院大",
     "grade": "4",
     "high_school": "世羅",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:54",
@@ -11761,7 +11601,7 @@
     "team_name": "青山学院大",
     "grade": "4",
     "high_school": "拓大一",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:04",
@@ -11781,8 +11621,7 @@
     },
     "features": [
      "第102回大会 9区 区間賞",
-     "10000m 28分台前半",
-     "留学生ランナー"
+     "10000m 28分台前半"
     ],
     "history": [
      {
@@ -11800,7 +11639,7 @@
     "team_name": "青山学院大",
     "grade": "2",
     "high_school": "須磨学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:51",
@@ -11839,7 +11678,7 @@
     "team_name": "日本大",
     "grade": "3",
     "high_school": "佐野日大",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:54",
@@ -11858,8 +11697,7 @@
      }
     },
     "features": [
-     "ハーフマラソン60分台",
-     "留学生ランナー"
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -11903,8 +11741,8 @@
     },
     "features": [
      "第102回大会 2区 区間2位",
-     "ハーフマラソン60分台",
-     "10000m 27分台のスピード"
+     "留学生ランナー",
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -11934,7 +11772,7 @@
     "team_name": "日本大",
     "grade": "4",
     "high_school": "草津東",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:18",
@@ -11952,9 +11790,7 @@
       "date": "2022-04-24"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -11977,7 +11813,7 @@
     "team_name": "日本大",
     "grade": "3",
     "high_school": "中越",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:13",
@@ -11995,9 +11831,7 @@
       "date": "2022-12-03"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12014,7 +11848,7 @@
     "team_name": "日本大",
     "grade": "4",
     "high_school": "中越",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:52",
@@ -12033,8 +11867,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -12064,7 +11897,7 @@
     "team_name": "日本大",
     "grade": "3",
     "high_school": "佐野日大",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:17",
@@ -12083,8 +11916,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -12102,7 +11934,7 @@
     "team_name": "日本大",
     "grade": "3",
     "high_school": "岡崎城西",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:41",
@@ -12120,9 +11952,7 @@
       "date": "2026-09-27"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12139,7 +11969,7 @@
     "team_name": "日本大",
     "grade": "4",
     "high_school": "鳥取城北",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:02",
@@ -12158,8 +11988,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -12189,7 +12018,7 @@
     "team_name": "日本大",
     "grade": "4",
     "high_school": "一関学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:06",
@@ -12207,9 +12036,7 @@
       "date": null
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12232,7 +12059,7 @@
     "team_name": "日本大",
     "grade": "4",
     "high_school": "北山",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:55",
@@ -12250,9 +12077,7 @@
       "date": "2021-12-05"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12281,7 +12106,7 @@
     "team_name": "東京国際大",
     "grade": "2",
     "high_school": "水城",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:08",
@@ -12301,8 +12126,7 @@
     },
     "features": [
      "10000m 28分台前半",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -12340,8 +12164,8 @@
     },
     "features": [
      "第101回大会 2区 区間賞",
-     "ハーフマラソン60分台",
-     "10000m 27分台のスピード"
+     "留学生ランナー",
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -12365,7 +12189,7 @@
     "team_name": "東京国際大",
     "grade": "4",
     "high_school": "学法石川",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:41",
@@ -12385,8 +12209,7 @@
     },
     "features": [
      "第101回大会 9区 区間3位",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -12410,7 +12233,7 @@
     "team_name": "東京国際大",
     "grade": "3",
     "high_school": "大牟田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:40",
@@ -12429,8 +12252,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -12448,7 +12270,7 @@
     "team_name": "東京国際大",
     "grade": "1",
     "high_school": "藤沢翔陵",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:51",
@@ -12467,8 +12289,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -12486,7 +12307,7 @@
     "team_name": "東京国際大",
     "grade": "4",
     "high_school": "青森山田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:41",
@@ -12505,8 +12326,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -12530,7 +12350,7 @@
     "team_name": "東京国際大",
     "grade": "4",
     "high_school": "浜松商業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:51",
@@ -12548,9 +12368,7 @@
       "date": "2022-10-02"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12573,7 +12391,7 @@
     "team_name": "東京国際大",
     "grade": "4",
     "high_school": "土浦日大",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:08",
@@ -12591,9 +12409,7 @@
       "date": "2025-09-24"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12610,7 +12426,7 @@
     "team_name": "東京国際大",
     "grade": "4",
     "high_school": "鎮西学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:02",
@@ -12628,9 +12444,7 @@
       "date": "2021-12-04"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12647,7 +12461,7 @@
     "team_name": "東京国際大",
     "grade": "1",
     "high_school": "大牟田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:05:20",
@@ -12665,9 +12479,7 @@
       "date": "2026-07-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12684,7 +12496,7 @@
     "team_name": "帝京大",
     "grade": "3",
     "high_school": "大阪",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:21",
@@ -12703,8 +12515,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -12722,7 +12533,7 @@
     "team_name": "帝京大",
     "grade": "3",
     "high_school": "慶誠",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:43",
@@ -12767,7 +12578,7 @@
     "team_name": "帝京大",
     "grade": "4",
     "high_school": "高田(三重)",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:56",
@@ -12786,8 +12597,7 @@
      }
     },
     "features": [
-     "ハーフマラソン60分台",
-     "留学生ランナー"
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -12817,7 +12627,7 @@
     "team_name": "帝京大",
     "grade": "3",
     "high_school": "鳥栖工業",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:18",
@@ -12835,9 +12645,7 @@
       "date": "2025-07-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12854,7 +12662,7 @@
     "team_name": "帝京大",
     "grade": "3",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:54",
@@ -12874,8 +12682,7 @@
     },
     "features": [
      "山登りの5区経験者",
-     "ハーフマラソン60分台",
-     "留学生ランナー"
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -12893,7 +12700,7 @@
     "team_name": "帝京大",
     "grade": "3",
     "high_school": "北海道栄",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:48",
@@ -12913,8 +12720,7 @@
     },
     "features": [
      "山下りの6区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -12938,7 +12744,7 @@
     "team_name": "帝京大",
     "grade": "4",
     "high_school": "大分東明",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:10",
@@ -12956,9 +12762,7 @@
       "date": "2022-06-04"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -12993,7 +12797,7 @@
     "team_name": "帝京大",
     "grade": "2",
     "high_school": "大分東明",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:33",
@@ -13011,9 +12815,7 @@
       "date": "2026-06-28"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13030,7 +12832,7 @@
     "team_name": "帝京大",
     "grade": "4",
     "high_school": "東海大福岡",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:24",
@@ -13050,8 +12852,7 @@
     },
     "features": [
      "山登りの5区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -13081,7 +12882,7 @@
     "team_name": "帝京大",
     "grade": "4",
     "high_school": "市立船橋",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:05:43",
@@ -13099,9 +12900,7 @@
       "date": "2025-07-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13118,7 +12917,7 @@
     "team_name": "立教大",
     "grade": "4",
     "high_school": "広島国際学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:16",
@@ -13136,9 +12935,7 @@
       "date": "2023-04-23"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13167,7 +12964,7 @@
     "team_name": "立教大",
     "grade": "4",
     "high_school": "大牟田",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:26",
@@ -13186,8 +12983,7 @@
      }
     },
     "features": [
-     "ハーフマラソン60分台",
-     "留学生ランナー"
+     "ハーフマラソン60分台"
     ],
     "history": [
      {
@@ -13223,7 +13019,7 @@
     "team_name": "立教大",
     "grade": "3",
     "high_school": "洛南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:39",
@@ -13243,8 +13039,7 @@
     },
     "features": [
      "山下りの6区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -13274,7 +13069,7 @@
     "team_name": "立教大",
     "grade": "4",
     "high_school": "須磨学園",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:30",
@@ -13294,8 +13089,7 @@
     },
     "features": [
      "ハーフマラソン61分台の実力",
-     "10000m 28分台前半",
-     "留学生ランナー"
+     "10000m 28分台前半"
     ],
     "history": [
      {
@@ -13325,7 +13119,7 @@
     "team_name": "立教大",
     "grade": "3",
     "high_school": "相洋",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:24",
@@ -13344,8 +13138,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -13363,7 +13156,7 @@
     "team_name": "立教大",
     "grade": "3",
     "high_school": "学法石川",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:22",
@@ -13382,8 +13175,7 @@
      }
     },
     "features": [
-     "山下りの6区経験者",
-     "留学生ランナー"
+     "山下りの6区経験者"
     ],
     "history": [
      {
@@ -13401,7 +13193,7 @@
     "team_name": "立教大",
     "grade": "4",
     "high_school": "伊賀白鳳",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:42",
@@ -13419,9 +13211,7 @@
       "date": "2024-07-14"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13444,7 +13234,7 @@
     "team_name": "立教大",
     "grade": "2",
     "high_school": "國學院久我山",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:44",
@@ -13462,9 +13252,7 @@
       "date": "2024-07-14"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13481,7 +13269,7 @@
     "team_name": "立教大",
     "grade": "4",
     "high_school": "九州学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:10",
@@ -13499,9 +13287,7 @@
       "date": "2022-11-12"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13524,7 +13310,7 @@
     "team_name": "立教大",
     "grade": "2",
     "high_school": "城西大城西",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:20",
@@ -13542,9 +13328,7 @@
       "date": "2026-12-13"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13561,7 +13345,7 @@
     "team_name": "関東学生連合",
     "grade": "3",
     "high_school": "東海大大阪仰星",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:00:53",
@@ -13600,7 +13384,7 @@
     "team_name": "関東学生連合",
     "grade": "3",
     "high_school": "伊賀白鳳",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:13",
@@ -13619,8 +13403,7 @@
      }
     },
     "features": [
-     "10000m 28分台前半",
-     "留学生ランナー"
+     "10000m 28分台前半"
     ],
     "history": [
      {
@@ -13644,7 +13427,7 @@
     "team_name": "関東学生連合",
     "grade": "4",
     "high_school": "専大松戸",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:49",
@@ -13664,8 +13447,7 @@
     },
     "features": [
      "10000m 28分台前半",
-     "5000m 13分台のスピード",
-     "留学生ランナー"
+     "5000m 13分台のスピード"
     ],
     "history": [
      {
@@ -13683,7 +13465,7 @@
     "team_name": "関東学生連合",
     "grade": "M2",
     "high_school": "麻布",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:03",
@@ -13701,9 +13483,7 @@
       "date": "2026-04-26"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13720,7 +13500,7 @@
     "team_name": "関東学生連合",
     "grade": "3",
     "high_school": "松山(埼玉)",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:03:13",
@@ -13739,8 +13519,7 @@
      }
     },
     "features": [
-     "山登りの5区経験者",
-     "留学生ランナー"
+     "山登りの5区経験者"
     ],
     "history": [
      {
@@ -13758,7 +13537,7 @@
     "team_name": "関東学生連合",
     "grade": "3",
     "high_school": "宮崎日大",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:44",
@@ -13778,8 +13557,7 @@
     },
     "features": [
      "山下りの6区経験者",
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -13797,7 +13575,7 @@
     "team_name": "関東学生連合",
     "grade": "4",
     "high_school": "六甲学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:01",
@@ -13816,8 +13594,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
@@ -13841,7 +13618,7 @@
     "team_name": "関東学生連合",
     "grade": "4",
     "high_school": "九州学院",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:04:16",
@@ -13859,9 +13636,7 @@
       "date": "2025-11-16"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13878,7 +13653,7 @@
     "team_name": "関東学生連合",
     "grade": "4",
     "high_school": "流山南",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:02:54",
@@ -13896,9 +13671,7 @@
       "date": "2023-11-25"
      }
     },
-    "features": [
-     "留学生ランナー"
-    ],
+    "features": [],
     "history": [
      {
       "edition": 102,
@@ -13915,7 +13688,7 @@
     "team_name": "関東学生連合",
     "grade": "3",
     "high_school": "興國",
-    "is_foreign": true,
+    "is_foreign": false,
     "pb": {
      "half": {
       "time": "1:01:46",
@@ -13934,8 +13707,7 @@
      }
     },
     "features": [
-     "ハーフマラソン61分台の実力",
-     "留学生ランナー"
+     "ハーフマラソン61分台の実力"
     ],
     "history": [
      {
