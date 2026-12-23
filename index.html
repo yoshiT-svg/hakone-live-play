@@ -217,8 +217,8 @@ function animateCharts(){
 }
 function projGraph(){
  var html='<div id="graphWrap">'+buildCharts(1000,pal(),chartPos().pos)+'</div>'
- +'<div class="share"><button id="shareGraphBtn" type="button">グラフを画像で共有</button><span class="small" id="shareGraphMsg">画像を作って、SNS投稿や保存ができます。</span></div>';
- setTimeout(function(){animateCharts();var b=document.getElementById('shareGraphBtn');if(b)b.addEventListener('click',shareGraphImage)},0);
+ +'<div class="share"><button id="shareGraphBtn" type="button">グラフを画像で共有</button><button id="replayGraphBtn" type="button">アニメーション再生</button><span class="small" id="shareGraphMsg">画像を作って、SNS投稿や保存ができます。</span></div>';
+ setTimeout(function(){animateCharts();var b=document.getElementById('shareGraphBtn');if(b)b.addEventListener('click',shareGraphImage);var r=document.getElementById('replayGraphBtn');if(r)r.addEventListener('click',function(){var cp=chartPos(),col={};cp.a.forEach(function(t){col[t.team_id]={p10:cp.pos[t.team_id].exp,p90:cp.pos[t.team_id].exp,exp:cp.pos[t.team_id].exp,rk:t.rank}});chartAnim.prev=col;chartAnim.prevKey='';animateCharts()})},0);
  return html;
 }
 function exportSVG(){
