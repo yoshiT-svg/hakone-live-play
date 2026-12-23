@@ -188,8 +188,7 @@
     "pred_time": "72:05",
     "diff_sec": 41
    },
-   "color": "#C8102E",
-   "color2": "#FFFFFF"
+   "color": "#453B66"
   },
   {
    "rank": 9,
@@ -617,8 +616,7 @@
    "exp_rank": 7.53,
    "actual_so_far_sec": 19446,
    "carry_shift_sec": 2.4,
-   "color": "#C8102E",
-   "color2": "#FFFFFF"
+   "color": "#453B66"
   },
   {
    "rank": 9,
@@ -992,8 +990,7 @@
      "pred_time": "61:35",
      "diff_sec": -3,
      "status": "OK",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_KOKUGAKUIN",
@@ -1225,8 +1222,7 @@
      "pred_time": "66:51",
      "diff_sec": -117,
      "status": "OK",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_YAMANASHIGAKUIN",
@@ -1637,8 +1633,7 @@
      "pred_time": "61:56",
      "diff_sec": -26,
      "status": "OK",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_WASEDA",
@@ -2126,8 +2121,7 @@
      "pred_time": "62:06",
      "diff_sec": 78,
      "status": "OK",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_TOYO",
@@ -2472,8 +2466,7 @@
      "pred_time": "72:05",
      "diff_sec": 41,
      "status": "OK",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_SELECT_KANTO",
@@ -2706,8 +2699,7 @@
      "pred_time": "59:09",
      "diff_sec": null,
      "status": "PRED",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -3052,8 +3044,7 @@
      "pred_time": "63:01",
      "diff_sec": null,
      "status": "PRED",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -3398,8 +3389,7 @@
      "pred_time": "64:47",
      "diff_sec": null,
      "status": "PRED",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -3744,8 +3734,7 @@
      "pred_time": "69:20",
      "diff_sec": null,
      "status": "PRED",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
@@ -4090,8 +4079,7 @@
      "pred_time": "68:58",
      "diff_sec": null,
      "status": "PRED",
-     "color": "#C8102E",
-     "color2": "#FFFFFF"
+     "color": "#453B66"
     },
     {
      "team_id": "HK_UNIV_KANAGAWA",
