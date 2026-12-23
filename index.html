@@ -60,7 +60,7 @@ h2{font-size:18px;margin:0;line-height:1.4}
 .chips [aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine);box-shadow:inset 0 -4px var(--gold)}
 .chips :disabled{background:none;color:var(--sub);opacity:.6;font-weight:400;border-style:dashed;cursor:default}
 .empty{background:var(--sheet);border:1px solid var(--line);padding:20px 16px;margin:0}
-.foot{font-size:12px;color:var(--sub);margin-top:16px}.pvt{display:flex;gap:8px;margin:0 0 12px}.pvt button{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:14px;font-weight:600;min-height:40px}.pvt button[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 2px}.chead .ctitle{font-size:17px;font-weight:700}.rbtn{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--sub);background:var(--sheet);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}..gbtns{display:flex;flex-direction:column;gap:10px;margin-top:16px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;font-size:16px;font-weight:700;border:1px solid var(--pine);background:var(--pine);color:#fff}.gbtn.sub{background:var(--sheet);color:var(--ink);border-color:var(--sub)}.gbtn svg{flex:0 0 auto}.chart{width:100%;height:auto;display:block;background:var(--sheet);border:1px solid var(--line);border-radius:10px;margin:0 0 18px}.chart text{fill:var(--ink)}.chart .muted{fill:var(--sub)}.chart .grid{stroke:var(--line);stroke-width:1}..chip{display:inline-block;width:11px;height:24px;border-radius:3px;margin-right:8px;vertical-align:-6px;border:1px solid rgba(127,127,127,.45)}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
+.foot{font-size:12px;color:var(--sub);margin-top:16px}.pvt{display:flex;gap:8px;margin:0 0 12px}.pvt button{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:14px;font-weight:600;min-height:40px}.pvt button[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}.replaybar{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--pine);color:#fff;padding:8px 10px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:96vw}.replaybar[hidden]{display:none}.replaybar button{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}.replaybar button:disabled{opacity:.35}.replaybar span{font-size:13px;font-weight:700;white-space:nowrap}..chead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 2px}.chead .ctitle{font-size:17px;font-weight:700}.rbtn{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--sub);background:var(--sheet);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}..gbtns{display:flex;flex-direction:column;gap:10px;margin-top:16px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;font-size:16px;font-weight:700;border:1px solid var(--pine);background:var(--pine);color:#fff}.gbtn.sub{background:var(--sheet);color:var(--ink);border-color:var(--sub)}.gbtn svg{flex:0 0 auto}.chart{width:100%;height:auto;display:block;background:var(--sheet);border:1px solid var(--line);border-radius:10px;margin:0 0 18px}.chart text{fill:var(--ink)}.chart .muted{fill:var(--sub)}.chart .grid{stroke:var(--line);stroke-width:1}..chip{display:inline-block;width:11px;height:24px;border-radius:3px;margin-right:8px;vertical-align:-6px;border:1px solid rgba(127,127,127,.45)}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
 dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:720px;max-height:92vh;max-height:92dvh;background:var(--sheet);color:var(--ink);overflow:auto;overscroll-behavior:contain}
 dialog::backdrop{background:rgba(8,20,16,.6)}
 @media(min-width:760px){dialog{margin:auto}}
@@ -90,7 +90,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 10px}dt{c
   <button role="tab" id="t-projection" data-tab="projection" aria-controls="panel">予想最終順位</button>
   <button role="tab" id="t-legs" data-tab="legs" aria-controls="panel">区間</button>
  </div>
-</header>
+</header><div id="replayBar" class="replaybar" hidden><button id="rpPrev" type="button">◀ 前の区間</button><span id="rpLabel"></span><button id="rpNext" type="button">次の区間 ▶</button><button id="rpPlay" type="button">▶ 自動再生</button></div>
 <main class="wrap"><div id="panel" role="tabpanel"></div><div class="share" id="share"></div><div class="foot" id="foot"></div></main>
 <dialog id="dlg" aria-labelledby="dlgName"></dialog>
 <div class="vh" id="live" aria-live="polite"></div>
@@ -387,10 +387,10 @@ document.querySelector('.tabs').addEventListener('keydown',function(e){var d=e.k
 function parse(txt){var d=JSON.parse(txt);if(!d||!d.meta||!Array.isArray(d.projection)||!Array.isArray(d.standings)||!Array.isArray(d.legs))throw new Error('data.jsonの形式が違います');return d}
 function use(d,raw,mode){
  var swap=S.mode==='sample'&&mode!=='sample';if(swap){S.tab=null;S.leg=null;S.follow=true}
- var ch=raw!==S.raw||swap;S.data=d;S.raw=raw;S.mode=mode;if(ch)render();else header();return ch}
+ var ch=raw!==S.raw||swap;S.data=d;S.raw=raw;S.mode=mode;if(ch)render();else header();rpUpdate();return ch}
 var btnTimer;
 function say(t){$('reload').textContent=t;$('live').textContent=t;clearTimeout(btnTimer);btnTimer=setTimeout(function(){$('reload').textContent='更新する'},2500)}
-function load(manual){
+function load(manual){if(S.data&&S.data.meta&&S.data.meta.replay)return Promise.resolve();
  if(S.busy)return;S.busy=true;if(manual){clearTimeout(btnTimer);$('reload').textContent='確認中…'}
  var ac=new AbortController(),to=setTimeout(function(){ac.abort()},TIMEOUT);
  fetch(URL_+'?t='+Date.now(),{cache:'no-store',signal:ac.signal}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){
@@ -410,6 +410,32 @@ setInterval(function(){load(false)},EVERY);
 setInterval(function(){if(S.data)header()},20000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)load(false)});
 window.addEventListener('online',function(){load(false)});
+
+var RP={idx:0,playing:false,timer:null};
+function rpStop(){RP.playing=false;if(RP.timer)clearTimeout(RP.timer);RP.timer=null;rpUpdate()}
+function rpUpdate(){
+ var bar=document.getElementById('replayBar');if(!bar)return;
+ var on=S.data&&S.data.meta&&S.data.meta.replay;
+ bar.hidden=!on;if(!on)return;
+ document.getElementById('rpLabel').textContent=S.data.meta.legs_done===0?'レース前':(S.data.meta.legs_done+'区終了時点');
+ document.getElementById('rpPrev').disabled=RP.idx<=0;
+ document.getElementById('rpNext').disabled=RP.idx>=10;
+ document.getElementById('rpPlay').textContent=RP.playing?'⏸ 停止':'▶ 自動再生';
+}
+function rpLoad(i){
+ RP.idx=Math.max(0,Math.min(10,i));
+ fetch('replay/leg'+RP.idx+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  S.data=d;S.err=false;render();rpUpdate();
+  if(RP.playing){if(RP.idx>=10)rpStop();else RP.timer=setTimeout(function(){rpLoad(RP.idx+1)},6000)}
+ }).catch(function(){});
+}
+document.getElementById('rpPrev').addEventListener('click',function(){rpStop();rpLoad(RP.idx-1)});
+document.getElementById('rpNext').addEventListener('click',function(){rpStop();rpLoad(RP.idx+1)});
+document.getElementById('rpPlay').addEventListener('click',function(){
+ if(RP.playing){rpStop();return}
+ RP.playing=true;rpUpdate();
+ if(RP.idx>=10){rpLoad(0)}else{RP.timer=setTimeout(function(){rpLoad(RP.idx+1)},1500)}
+});
 load(false);
 })();
 </script>
