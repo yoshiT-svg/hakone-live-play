@@ -26,7 +26,7 @@ h1{font-size:15px;font-weight:600;margin:0}
 .src b{color:#fff;font-weight:600}
 .note{display:none;font-size:13px;font-weight:600;padding:7px 0}
 .note.sample{display:block;background:#fff;color:#15221d}.note.stale{display:block;background:var(--gold);color:#241a00}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs button{min-height:44px;text-align:center;font-size:14px;font-weight:600;color:var(--pine-soft);border-bottom:4px solid transparent}
 .tabs [aria-selected=true]{color:#fff;border-color:var(--gold)}
 @media(max-height:480px){.top{position:static}}
@@ -89,6 +89,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 10px}dt{c
   <button role="tab" id="t-standings" data-tab="standings" aria-controls="panel">現在順位</button>
   <button role="tab" id="t-projection" data-tab="projection" aria-controls="panel">予想最終順位</button>
   <button role="tab" id="t-legs" data-tab="legs" aria-controls="panel">区間</button>
+  <button role="tab" id="t-roster" data-tab="roster" aria-controls="panel">区間・選手</button>
  </div>
 </header><div id="replayBar" class="replaybar" hidden><button id="rpPrev" type="button">◀ 前の区間</button><span id="rpLabel"></span><button id="rpNext" type="button">次の区間 ▶</button><button id="rpPlay" type="button">▶ 自動再生</button></div>
 <main class="wrap"><div id="panel" role="tabpanel"></div><div class="share" id="share"></div><div class="foot" id="foot"></div></main>
@@ -365,14 +366,54 @@ function render(){
  if(!S.tab)S.tab=n===0||n===10?'projection':'standings';
  if(S.leg==null||S.follow||S.leg>n)S.leg=n||null;
  header();
- ['standings','projection','legs'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
+ ['standings','projection','legs','roster'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
  $('panel').setAttribute('aria-labelledby','t-'+S.tab);
- $('panel').innerHTML={standings:standings,projection:projection,legs:legs}[S.tab]();
+ $('panel').innerHTML={standings:standings,projection:projection,legs:legs,roster:roster}[S.tab]();
  share();
  $('foot').innerHTML='<p>予想との差は「実績−予想」です。<span class="fast">マイナスの青は予想より速く</span>、<span class="slow">プラスの赤は予想より遅い</span>ことを示します。</p>'+(n===10?'':'<p>予想順位・予想タイム・確率は独自モデルによる予想です。公式の結果ではありません。</p>');
  if(S.team&&$('dlg').open){var y=$('dlg').scrollTop,h=detail();if(h){$('dlg').innerHTML=h;$('dlg').scrollTop=y}}
 }
 
+function roster(){
+ var R=S.data.roster;
+ if(!R||!R.legs||!R.legs.length)return head('区間・選手一覧','区間ごとの出走選手と自己ベスト（PB）です。選手名を押すと特徴が見られます。')+'<p class="empty">選手データはまだ届いていません。区間エントリー発表後に表示されます。</p>';
+ var ath=R.athletes||{};
+ var cmap={};list('standings').concat(list('projection')).forEach(function(t){if(t.color)cmap[t.team_id]={color:t.color,color2:t.color2}});
+ function short(p){return (p||'').split('（')[0]}
+ function prow(e,idx){
+  var a=ath[e.athlete_id]||{},c=cmap[e.team_id]||{};
+  var pb=a.pb||{},parts=[];
+  if(pb.half)parts.push('ハーフ '+pb.half.time);
+  if(pb.m10000)parts.push('10000m '+pb.m10000.time);
+  if(pb.m5000)parts.push('5000m '+pb.m5000.time);
+  var feat=(a.features&&a.features[0])?esc(a.features[0]):'';
+  return '<li><button class="row" data-athlete="'+esc(e.athlete_id)+'"><span class="rk">'+(idx+1)+'</span><span class="tm">'+chip(c)+esc(a.team_name||'')+'</span><span class="tt">'+esc(a.name||e.athlete_id)+'</span><span class="sub"><span class="who">'+(parts.length?esc(parts.join(' ・ ')):'PB記録なし')+'</span>'+(feat?'<span>'+feat+'</span>':'')+'</span></button></li>';
+ }
+ var html=head('区間・選手一覧','区間ごとの出走選手と自己ベスト（PB）です。選手名を押すと特徴が見られます。');
+ ['往路','復路'].forEach(function(day){
+  var legs=R.legs.filter(function(L){return L.day_label===day});
+  if(!legs.length)return;
+  html+='<h3>'+day+'</h3>'+legs.map(function(L){
+   return '<p class="lead" style="margin-top:14px"><strong>'+L.leg_num+'区</strong>　'+L.distance_km+'km　'+esc(short(L.from))+' → '+esc(short(L.to))+'</p><ol class="list">'+L.entries.map(prow).join('')+'</ol>';
+  }).join('');
+ });
+ return html;
+}
+function openAthlete(aid){
+ var R=S.data.roster,a=R&&R.athletes?R.athletes[aid]:null;if(!a)return;
+ var pb=a.pb||{};
+ function pbrow(label,v){return '<div class="kv"><span>'+label+'</span><strong>'+(v?esc(v.time)+(v.date?' <span class="small">（'+esc(v.date)+'）</span>':''):'記録なし')+'</strong></div>'}
+ var feats=(a.features&&a.features.length)?'<ul style="margin:6px 0 0;padding-left:20px">'+a.features.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':'<p class="small">特徴データなし</p>';
+ var hist=(a.history&&a.history.length)?a.history.map(function(h){return '<div class="kv"><span>第'+h.edition+'回 '+h.leg+'区</span><strong>'+(h.leg_rank?'区間'+h.leg_rank+'位　':'')+esc(h.time||'')+'</strong></div>'}).join(''):'<p class="small">箱根駅伝の出場記録なし</p>';
+ var prof=[a.team_name||'',a.grade?a.grade+'年':'',a.high_school||''].filter(Boolean).join(' ・ ');
+ var d=$('dlg');
+ d.innerHTML='<div class="dhead"><h2 id="dlgName">'+esc(a.name)+'</h2><button class="x" data-close aria-label="閉じる">×</button></div>'
+ +'<p class="small">'+esc(prof)+'</p>'
+ +'<h3>自己ベスト（PB）</h3>'+pbrow('ハーフマラソン',pb.half)+pbrow('10000m',pb.m10000)+pbrow('5000m',pb.m5000)
+ +'<h3>特徴</h3>'+feats
+ +'<h3>箱根駅伝の実績</h3>'+hist;
+ d.showModal();d.scrollTop=0;document.body.style.overflow='hidden';
+}
 function openTeam(id){S.team=id;var h=detail();if(!h)return;var d=$('dlg');d.innerHTML=h;d.showModal();d.scrollTop=0;document.body.style.overflow='hidden';
  try{history.pushState({team:1},'');S.pushed=true}catch(e){S.pushed=false}}
 function closeTeam(){if(S.pushed){S.pushed=false;history.back()}var d=$('dlg');if(d.open)d.close()}
@@ -382,6 +423,7 @@ $('dlg').addEventListener('click',function(e){if(e.target===this||e.target.id===
 $('panel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
  if(b.dataset.pview){S.pview=b.dataset.pview;render();return}
  if(b.dataset.replay){replayChart(b.dataset.replay);return}
+ if(b.dataset.athlete){openAthlete(b.dataset.athlete);return}
  if(b.dataset.team)openTeam(b.dataset.team);
  else if(b.dataset.leg){S.leg=Number(b.dataset.leg);S.follow=S.leg===done();render();var f=document.querySelector('[data-leg="'+S.leg+'"]');if(f)f.focus({preventScroll:true})}});
 document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;render();window.scrollTo(0,0)});
