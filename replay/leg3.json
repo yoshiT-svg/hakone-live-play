@@ -5,6 +5,7 @@
   "day": 1,
   "generated_at": "2026-01-02T08:00:00+09:00",
   "legs_done": 3,
+  "total_legs": 10,
   "model_id": "replay102-demo",
   "stage": "REPLAY_102",
   "carry": false,
