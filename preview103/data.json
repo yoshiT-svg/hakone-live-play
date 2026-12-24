@@ -3,13 +3,13 @@
   "title": "箱根駅伝 実況ライブ",
   "race": "第103回箱根駅伝",
   "day": 1,
-  "generated_at": "2026-12-24T18:49:30.736348+09:00",
+  "generated_at": "2026-12-24T18:51:50.319312+09:00",
   "legs_done": 0,
   "model_id": "Hakone_Hybrid_v3.2",
   "stage": "PRE_16_ENTRY",
   "carry": true,
-  "source_note": "日テレ記録速報と独自モデルによる実況",
-  "updated_at": "12/24 18:49"
+  "source_note": "第103回箱根駅伝・日テレ記録速報ベース",
+  "updated_at": "12/24 18:51"
  },
  "standings": [],
  "projection": [
