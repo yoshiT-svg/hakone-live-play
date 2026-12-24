@@ -322,9 +322,19 @@ function projection(){
 function legs(){
  var n=done(),c='<div class="chips" role="group" aria-label="区間を選ぶ">';
  for(var i=1;i<=10;i++){if(i===1||i===6)c+='<span>'+(i===1?'往路':'復路')+'</span>';
-  c+='<button data-leg="'+i+'" aria-pressed="'+(i===S.leg)+'"'+(i>n?' disabled':'')+'>'+i+'区</button>'}
+  c+='<button data-leg="'+i+'" aria-pressed="'+(i===S.leg)+'">'+i+'区</button>'}
  c+='</div>';
- if(!n)return head('区間','')+c+'<p class="empty">まだ確定した区間がありません。区間が確定すると選べるようになります。</p>';
+ if(S.leg==null)return head('区間','区間を選ぶと、その区間の結果や情報が見られます。')+c+'<p class="empty">区間を選んでください。</p>';
+ if(S.leg>n){
+  var pr=results(S.leg).filter(function(r){return r.status==='PRED'});
+  var meta='',R=S.data.roster;
+  if(R&&R.legs){var L=R.legs.filter(function(x){return x.leg_num===S.leg})[0];
+   if(L)meta='<p class="lead">'+L.distance_km+'km　'+esc(String(L.from).split('（')[0])+' → '+esc(String(L.to).split('（')[0])+'</p>'}
+  if(!pr.length)return c+head(S.leg+'区の区間情報','')+'<p class="empty">この区間の情報はまだ届いていません。</p>';
+  return c+head(S.leg+'区の区間情報','まだ始まっていない区間です。出走予定の選手と予想タイムを、現在の総合順位の順に表示します。')+meta+'<ol class="list">'+pr.map(function(r){
+   var u=isUnion(r),t={team_id:r.team_id,team_name:r.team_name,is_ranked:!u};
+   return li(t,'<span class="rk">—</span><span class="tm">'+chip(r)+esc(r.team_name)+(u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">予想 '+or(r.pred_time)+'</span><span class="sub"><span class="who">'+or(r.athlete_name)+'</span></span>')}).join('')+'</ol>';
+ }
  var a=results(S.leg).slice();
  return c+head(S.leg+'区の結果','左の数字は区間順位。累計は'+S.leg+'区までの合計タイムです。')+(a.length?'<ol class="list">'+a.map(function(r){
   var b=bad(r),u=isUnion(r),t={team_id:r.team_id,team_name:r.team_name,is_ranked:!(b||u)};
@@ -368,7 +378,7 @@ function share(){
 function render(){
  if(!S.data)return;var n=done();
  if(!S.tab)S.tab=n===0||n===10?'projection':'standings';
- if(S.leg==null||S.follow||S.leg>n)S.leg=n||null;
+ if(S.leg==null||S.follow)S.leg=n||null;
  header();
  ['standings','projection','legs','roster'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
  $('panel').setAttribute('aria-labelledby','t-'+S.tab);rpUpdate();
