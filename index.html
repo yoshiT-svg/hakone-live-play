@@ -115,6 +115,7 @@ function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){retur
 function or(v){return v==null||v===''?'—':esc(v)}
 function num(v){return typeof v==='number'&&isFinite(v)}
 function done(){return Math.max(0,Math.min(10,Number(S.data.meta.legs_done)||0))}
+function totLegs(){return (S.data&&S.data.legs&&S.data.legs.length)||10}
 function list(k){return Array.isArray(S.data[k])?S.data[k]:[]}
 function results(n){var l=list('legs').filter(function(x){return x.leg_num===n})[0];return l&&Array.isArray(l.results)?l.results:[]}
 function rfResults(n){if(!S.rf)return[];var l=(S.rf.legs||[]).filter(function(x){return x.leg_num===n})[0];return l&&Array.isArray(l.results)?l.results:[]}
