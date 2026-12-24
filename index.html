@@ -309,15 +309,77 @@ function shareGraphImage(){
  img.onerror=function(){if(msg)msg.textContent='画像の作成に失敗しました。'};
  img.src=url;
 }
+function shareProjImage(){
+ var msg=document.getElementById('shareProjMsg');
+ var rows=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});
+ if(!rows.length){if(msg)msg.textContent='予想データがまだありません。';return}
+ if(msg)msg.textContent='画像を作成しています…';
+ var P={ink:'#15221d',sub:'#55645d',line:'#d5ded8',pine:'#1d3b34',gold:'#e9b83f'};
+ var W=1200,headH=120,colH=36,rowH=62,footH=76,H=headH+colH+rows.length*rowH+footH;
+ var m=S.data.meta||{},fin=m.legs_done===10,stage=fin?'最終結果':(m.legs_done===0?'レース前予想':(m.legs_done+'区終了時点'));
+ function chipSvg(t,y){var c1=t.color||'#888888',c2=t.color2;
+  if(c2)return '<path d="M110 '+(y-24)+' h16 v30 z" fill="'+c1+'"/><path d="M126 '+(y+6)+' h-16 z" fill="'+c2+'"/>';
+  return '<rect x="110" y="'+(y-24)+'" width="16" height="30" rx="3" fill="'+c1+'"/>'}
+ var s='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'
+ +'<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>'
+ +'<rect width="'+W+'" height="'+headH+'" fill="'+P.pine+'"/>'
+ +'<text x="30" y="52" font-size="34" font-weight="700" fill="#ffffff">'+(fin?'第103回 箱根駅伝 最終結果（β版）':'第103回 箱根駅伝 最終予想順位（β版）')+'</text>'
+ +'<text x="30" y="90" font-size="24" fill="'+P.gold+'">'+esc(stage)+'　'+esc(m.updated_at||'')+' 更新</text>'
+ +(fin?'':'<text x="'+(W-30)+'" y="52" font-size="22" text-anchor="end" fill="#ffffff">独自モデルによる予想</text>')
+ +'<text x="45" y="'+(headH+26)+'" font-size="20" fill="'+P.sub+'">順位</text>'
+ +'<text x="140" y="'+(headH+26)+'" font-size="20" fill="'+P.sub+'">大学</text>'
+ +'<text x="660" y="'+(headH+26)+'" font-size="20" text-anchor="end" fill="'+P.sub+'">'+(fin?'総合タイム':'予想タイム')+'</text>'
+ +'<text x="845" y="'+(headH+26)+'" font-size="20" text-anchor="end" fill="'+P.sub+'">優勝</text>'
+ +'<text x="1015" y="'+(headH+26)+'" font-size="20" text-anchor="end" fill="'+P.sub+'">3位以内</text>'
+ +'<text x="1170" y="'+(headH+26)+'" font-size="20" text-anchor="end" fill="'+P.sub+'">シード</text>';
+ rows.forEach(function(t,i){
+  var y=headH+colH+i*rowH+40;
+  if(i%2===0)s+='<rect x="0" y="'+(y-40)+'" width="'+W+'" height="'+rowH+'" fill="#f4f7f5"/>';
+  s+='<text x="45" y="'+y+'" font-size="30" font-weight="700" fill="'+P.ink+'">'+t.rank+'</text>'
+   +chipSvg(t,y)
+   +'<text x="140" y="'+y+'" font-size="30" font-weight="700" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
+   +'<text x="660" y="'+y+'" font-size="30" fill="'+P.ink+'" text-anchor="end">'+esc(t.expected_total_time||'—')+'</text>'
+   +'<text x="845" y="'+y+'" font-size="26" fill="'+P.ink+'" text-anchor="end">'+esc(pct(t.win_prob_pct))+'</text>'
+   +'<text x="1015" y="'+y+'" font-size="26" fill="'+P.ink+'" text-anchor="end">'+esc(pct(t.top3_prob_pct))+'</text>'
+   +'<text x="1170" y="'+y+'" font-size="26" fill="'+P.ink+'" text-anchor="end">'+esc(pct(t.seed_prob_pct))+'</text>';
+  if(t.rank===10)s+='<line x1="0" y1="'+(y+22)+'" x2="'+W+'" y2="'+(y+22)+'" stroke="#c0392b" stroke-width="2" stroke-dasharray="8 6"/>';
+ });
+ s+='<text x="30" y="'+(H-28)+'" font-size="22" fill="'+P.sub+'">実況 神戸の走り屋 @kobenohashiriya</text>'
+ +'<text x="'+(W-30)+'" y="'+(H-28)+'" font-size="22" text-anchor="end" fill="'+P.sub+'">https://yoshit-svg.github.io/hakone-live-play/</text></svg>';
+ var url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'}));
+ var img=new Image();
+ img.onload=function(){
+  var scale=2,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+  var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
+  URL.revokeObjectURL(url);
+  cv.toBlob(function(blob){
+   if(!blob){if(msg)msg.textContent='画像の作成に失敗しました。';return}
+   var file=new File([blob],'hakone-projection.png',{type:'image/png'});
+   var top3=rows.slice(0,3).map(function(t){return t.rank+'位 '+t.team_name}).join(' / ');
+   var text='【箱根駅伝 '+(fin?'最終結果':'最終予想順位')+'】'+top3+'\n独自モデルによる予想です。\nhttps://yoshit-svg.github.io/hakone-live-play/\n#箱根駅伝';
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],text:text}).then(function(){if(msg)msg.textContent='共有しました。'}).catch(function(){if(msg)msg.textContent='共有をキャンセルしました。'});
+   }else{
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hakone-projection.png';document.body.appendChild(a);a.click();a.remove();
+    if(msg)msg.textContent='画像を保存しました。そのままSNSに投稿できます。';
+   }
+  },'image/png');
+ };
+ img.onerror=function(){if(msg)msg.textContent='画像の作成に失敗しました。'};
+ img.src=url;
+}
 function projection(){
  var a=list('projection'),fin=done()===10,cut=false;
  if(!a.length)return head(fin?'最終結果':'予想最終順位','')+'<p class="empty">予想データがまだ届いていません。</p>';
  var tog='<div class="pvt" role="group" aria-label="表示方法"><button data-pview="list" aria-pressed="'+(S.pview!=='graph')+'">一覧</button><button data-pview="graph" aria-pressed="'+(S.pview==='graph')+'">グラフ</button></div>';
  if(S.pview==='graph')return head(fin?'最終結果':'予想最終順位','独自モデルによる予想です。')+tog+projGraph();
- return head(fin?'最終結果':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。行を押すと80%予測区間が見られます。')+tog+'<ol class="list">'+a.map(function(t){
+ var html=head(fin?'最終結果':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。行を押すと80%予測区間が見られます。')+tog+'<ol class="list">'+a.map(function(t){
   var s='';if(!cut&&t.is_ranked!==false&&num(t.rank)&&t.rank>10){cut=true;s='<li class="seed">シード権は10位まで</li>'}
   var o=outOf(t),nr=t.is_ranked===false;
-  return s+li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)))}).join('')+'</ol>';
+  return s+li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)))}).join('')+'</ol>'
+  +'<div class="gbtns"><button class="gbtn" id="shareProjBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>最終予想順位を画像で共有・投稿</button><span class="small" id="shareProjMsg">予想順位の一覧を画像にして、SNS投稿や保存ができます。</span></div>';
+ setTimeout(function(){var b=document.getElementById('shareProjBtn');if(b)b.addEventListener('click',shareProjImage)},0);
+ return html;
 }
 function legs(){
  var n=done(),c='<div class="chips" role="group" aria-label="区間を選ぶ">';
