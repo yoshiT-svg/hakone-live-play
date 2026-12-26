@@ -33,6 +33,13 @@ h1{font-size:14px;font-weight:600;margin:0}
 .note{display:none;font-size:13px;font-weight:600;padding:7px 0}
 .note.sample{display:block;background:#fff;color:#15221d}.note.stale{display:block;background:var(--gold);color:#241a00}
 .note.info{display:block;background:#e9f2ec;color:#15221d}
+.subh{font-size:15px;margin:16px 0 6px;color:var(--ink)}
+.cap{font-size:12px;color:var(--mut);margin:6px 0 2px;line-height:1.5}
+.tblwrap{overflow-x:auto}
+.tbl{border-collapse:collapse;width:100%;font-size:13px}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.tbl th{color:var(--mut);font-weight:600}
+.tbl td:nth-child(2),.tbl td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs button{min-height:44px;text-align:center;font-size:14px;font-weight:600;color:var(--pine-soft);border-bottom:4px solid transparent}
 .tabs [aria-selected=true]{color:#fff;border-color:var(--gold)}
@@ -109,6 +116,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 10px}dt{c
  <div class="wrap tabs" role="tablist" aria-label="表示の切り替え">
   <button role="tab" id="t-standings" data-tab="standings" aria-controls="panel">現在順位</button>
   <button role="tab" id="t-projection" data-tab="projection" aria-controls="panel">予想最終順位</button>
+  <button role="tab" id="t-dist" data-tab="dist" aria-controls="panel">確率分布</button>
   <button role="tab" id="t-legs" data-tab="legs" aria-controls="panel">区間</button>
   <button role="tab" id="t-roster" data-tab="roster" aria-controls="panel">区間・選手</button>
  </div>
@@ -445,6 +453,77 @@ function finalSection(){
 function rpFKey(){return S.race||'hk'}
 function rpFPath(){var mx=((S.data.meta.replay||{}).count||11)-1;return S.race?('replay/'+S.race+'/leg'+mx+'.json'):('replay/leg'+mx+'.json')}
 function ensureRf(){if(S.rfBusy||(S.rf&&S.rfKey===rpFKey()))return;S.rfBusy=true;fetch(rpFPath(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.rf=d;S.rfKey=rpFKey();S.rfBusy=false;if(S.tab==='legs'||S.tab==='projection')render();var dg=$('dlg');if(dg&&dg.open&&S.team)openTeam(S.team)}).catch(function(){S.rfBusy=false})}
+
+function dSmooth(pts){
+ if(pts.length<3)return 'M'+pts.map(function(p){return p[0]+' '+p[1]}).join(' L');
+ var d='M'+pts[0][0].toFixed(1)+' '+pts[0][1].toFixed(1);
+ for(var i=0;i<pts.length-1;i++){var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
+  d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}
+ return d}
+function distView(){
+ var D=S.data.dist,st=(D&&D.stages)||[];
+ if(!st.length)return head('確率分布','各校の最終順位の確率分布です。')+'<p class="empty">確率分布のデータはまだありません。</p>';
+ if(!S.distStage||!st.some(function(x){return x.id===S.distStage}))S.distStage=st[st.length-1].id;
+ var cur=null;st.forEach(function(x){if(x.id===S.distStage)cur=x});
+ var names={};(S.data.projection||[]).forEach(function(r){names[r.team_id]=r.team_name});
+ var n=done();
+ function stageLab(x){return x.label+(x.id==='live'?('（'+n+'区終了時点）'):'')}
+ var h=head('確率分布','段階を切り替えると、その時点の分布が見られます。過去の段階は、その時点の予想の保存です。');
+ h+='<div class="chips" role="group" aria-label="段階を選ぶ">';
+ st.forEach(function(x){h+='<button data-dstage="'+x.id+'" aria-pressed="'+(x.id===S.distStage)+'">'+esc(stageLab(x))+'</button>'});
+ h+='</div>';
+ function rowsOf(stage){return Object.keys(stage.teams).map(function(tid){var t=stage.teams[tid],mr=0;for(var i=0;i<t.pmf.length;i++)mr+=(i+1)*t.pmf[i];return{tid:tid,name:names[tid]||tid,pmf:t.pmf,mr:mr,win:t.win,seed:t.seed}}).sort(function(a,b){return a.mr-b.mr})}
+ function chart(series,W,Hh){
+  var mx=0;series.forEach(function(s){s.pmf.forEach(function(v){if(v*100>mx)mx=v*100})});
+  var top=Math.max(10,Math.ceil(mx/10)*10),X0=30,X1=W-6,Y0=8,Y1=Hh-24;
+  function X(r){return X0+(r-1)/19*(X1-X0)}function Y(v){return Y1-(v/top)*(Y1-Y0)}
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="順位確率分布のグラフ">';
+  s+='<rect x="'+X(1)+'" y="'+Y0+'" width="'+(X(10.5)-X(1)).toFixed(1)+'" height="'+(Y1-Y0)+'" fill="#fdf3c4"/>';
+  for(var g=0;g<=top;g+=10)s+='<line x1="'+X0+'" y1="'+Y(g)+'" x2="'+X1+'" y2="'+Y(g)+'" stroke="#ccc" stroke-width="0.5"/><text x="'+(X0-4)+'" y="'+(Y(g)+3)+'" font-size="9" text-anchor="end" fill="var(--mut)">'+g+'</text>';
+  [1,5,10,15,20].forEach(function(r){s+='<text x="'+X(r)+'" y="'+(Y1+14)+'" font-size="9" text-anchor="middle" fill="var(--mut)">'+r+'</text>'});
+  series.forEach(function(sr){var pts=sr.pmf.map(function(v,i){return[X(i+1),Y(v*100)]});var d=dSmooth(pts);
+   if(sr.fill)s+='<path d="'+d+' L'+X(20).toFixed(1)+' '+Y1+' L'+X(1).toFixed(1)+' '+Y1+' Z" fill="'+sr.color+'" opacity="0.4" stroke="none"/>';
+   s+='<path d="'+d+'" fill="none" stroke="'+sr.color+'" stroke-width="1.8"'+(sr.dash?' stroke-dasharray="5 3"':'')+'/>'});
+  return s+'</svg>'}
+ var rows=rowsOf(cur),top8=rows.slice(0,8);
+ h+='<h3 class="subh">各校の順位確率分布（'+esc(stageLab(cur))+'）</h3>';
+ h+=chart(top8.map(function(r){return{pmf:r.pmf,color:(r.mr<=5.5?'#e07b1f':r.mr<=7.5?'#3f6fd8':'#d84040'),fill:true}}),560,250);
+ h+='<p class="cap">薄黄色はシード圏（10位以内）。橙は優勝争い、青・赤はシード当落線の学校です。上位8校を表示しています。</p>';
+ h+='<div class="tblwrap"><table class="tbl"><thead><tr><th>大学</th><th>優勝</th><th>シード</th></tr></thead><tbody>';
+ top8.forEach(function(r){h+='<tr><td>'+esc(r.name)+'</td><td>'+r.win.toFixed(1)+'%</td><td>'+r.seed.toFixed(1)+'%</td></tr>'});
+ h+='</tbody></table></div>';
+ if(!S.distTeam||!cur.teams[S.distTeam])S.distTeam=rows[0].tid;
+ h+='<h3 class="subh">1校を選ぶ</h3><div class="chips" role="group" aria-label="大学を選ぶ">';
+ rows.forEach(function(r){h+='<button data-dteam="'+r.tid+'" aria-pressed="'+(r.tid===S.distTeam)+'">'+esc(r.name)+'</button>'});
+ h+='</div>';
+ var scol={entry:'#9db8dd',legentry:'#3f6fd8',day1am:'#7a4fa3',day2am:'#2e8b6e',live:'#e07b1f'};
+ var series=st.filter(function(x){return x.teams[S.distTeam]}).map(function(x){return{pmf:x.teams[S.distTeam].pmf,color:scol[x.id]||'#888',dash:x.id!=='live'&&x.id!==st[st.length-1].id,fill:x.id===st[st.length-1].id}});
+ h+='<h3 class="subh">'+esc(names[S.distTeam]||S.distTeam)+'：段階ごとの分布の変化</h3>';
+ h+=chart(series,560,230);
+ h+='<div class="tblwrap"><table class="tbl"><thead><tr><th>段階</th><th>優勝</th><th>シード</th></tr></thead><tbody>';
+ st.forEach(function(x){var t=x.teams[S.distTeam];if(!t)return;h+='<tr><td><span style="color:'+(scol[x.id]||'#888')+'">●</span> '+esc(stageLab(x))+'</td><td>'+t.win.toFixed(1)+'%</td><td>'+t.seed.toFixed(1)+'%</td></tr>'});
+ h+='</tbody></table></div>';
+ var last=st[st.length-1],allT={};
+ st.forEach(function(x){Object.keys(x.official||{}).forEach(function(tid){allT[tid]=1})});
+ var top5=Object.keys(allT).filter(function(tid){return last.official&&last.official[tid]&&num(last.official[tid].win)}).sort(function(a,b){return last.official[b].win-last.official[a].win}).slice(0,5);
+ if(top5.length&&st.length>1){
+  var W=560,Hh=230,X0=30,X1=W-6,Y0=10,Y1=Hh-28,mx2=0;
+  top5.forEach(function(tid){st.forEach(function(x){var o=x.official&&x.official[tid];if(o&&num(o.win)&&o.win>mx2)mx2=o.win})});
+  var top2=Math.max(10,Math.ceil(mx2/10)*10);
+  function TX(i){return X0+i/(st.length-1)*(X1-X0)}function TY(v){return Y1-(v/top2)*(Y1-Y0)}
+  var cols=['#e07b1f','#3f6fd8','#8a5a12','#d84040','#2e8b6e'];
+  var s='<svg class="chart" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="優勝確率の推移グラフ">';
+  for(var g2=0;g2<=top2;g2+=10)s+='<line x1="'+X0+'" y1="'+TY(g2)+'" x2="'+X1+'" y2="'+TY(g2)+'" stroke="#ccc" stroke-width="0.5"/><text x="'+(X0-4)+'" y="'+(TY(g2)+3)+'" font-size="9" text-anchor="end" fill="var(--mut)">'+g2+'</text>';
+  st.forEach(function(x,i){s+='<text x="'+TX(i)+'" y="'+(Y1+14)+'" font-size="9" text-anchor="middle" fill="var(--mut)">'+esc(x.short||x.label)+'</text>'});
+  top5.forEach(function(tid,ci){var pts=[];st.forEach(function(x,i){var o=x.official&&x.official[tid];if(o&&num(o.win))pts.push([TX(i),TY(o.win),o.win])});
+   if(pts.length>1)s+='<path d="M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L')+'" fill="none" stroke="'+cols[ci]+'" stroke-width="1.8"/>';
+   pts.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="'+cols[ci]+'"/>'});
+   if(pts.length)s+='<text x="'+(pts[pts.length-1][0]+6)+'" y="'+(pts[pts.length-1][1]+3)+'" font-size="10" fill="'+cols[ci]+'">'+esc(names[tid]||tid)+' '+pts[pts.length-1][2].toFixed(1)+'%</text>'});
+  s+='</svg>';
+  h+='<h3 class="subh">優勝確率の推移（上位5校）</h3>'+s;
+ }
+ h+='<p class="cap">この分布は、予想タイムと優勝・シード確率に合うよう誤差幅を調整した試算です。推移グラフは、各段階の予想確率そのものです。</p>';
+ return h}
 function legs(){
  var n=done(),c='<div class="chips" role="group" aria-label="区間を選ぶ">';
  for(var i=1;i<=10;i++){if(i===1||i===6)c+='<span>'+(i===1?'往路':'復路')+'</span>';
@@ -624,9 +703,9 @@ function render(){
  if(!S.tab)S.tab=n===0||n===10?'projection':'standings';
  if(S.leg==null||S.follow)S.leg=n||null;
  header();
- ['standings','projection','legs','roster'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
+ ['standings','projection','dist','legs','roster'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
  $('panel').setAttribute('aria-labelledby','t-'+S.tab);rpUpdate();
- $('panel').innerHTML={standings:standings,projection:projection,legs:legs,roster:roster}[S.tab]();
+ $('panel').innerHTML={standings:standings,projection:projection,dist:distView,legs:legs,roster:roster}[S.tab]();
  share();
  $('foot').innerHTML='<p>予想との差は「実績−予想」です。<span class="fast">マイナスの青は予想より速く</span>、<span class="slow">プラスの赤は予想より遅い</span>ことを示します。</p>'+(n===10?'':'<p>予想順位・予想タイム・確率は独自モデルによる予想です。公式の結果ではありません。</p>');
  if(S.team&&$('dlg').open){var y=$('dlg').scrollTop,h=detail();if(h){$('dlg').innerHTML=h;$('dlg').scrollTop=y}}
@@ -700,6 +779,8 @@ $('panel').addEventListener('click',function(e){var b=e.target.closest('button')
  if(b.dataset.lview){S.lview=b.dataset.lview;render();return}
  if(b.dataset.rview){S.rview=b.dataset.rview;S.ropen=null;render();return}
  if(b.dataset.acc){var y0=b.getBoundingClientRect().top,key=b.dataset.acc;S.ropen=(S.ropen===key)?'':key;render();var nb=document.querySelector('[data-acc="'+key+'"]');if(nb)window.scrollBy(0,Math.round(nb.getBoundingClientRect().top-y0));return}
+ if(b.dataset.dstage){S.distStage=b.dataset.dstage;render();return}
+ if(b.dataset.dteam){S.distTeam=b.dataset.dteam;render();return}
  if(b.dataset.athlete){openAthlete(b.dataset.athlete);return}
  if(b.dataset.team)openTeam(b.dataset.team);
  else if(b.dataset.leg){S.leg=Number(b.dataset.leg);S.follow=S.leg===done();render();var f=document.querySelector('[data-leg="'+S.leg+'"]');if(f)f.focus({preventScroll:true})}});
@@ -812,7 +893,7 @@ document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e
  var u='https://yoshit-svg.github.io/hakone-live-play/?tab=legs&leg='+S.legPost.leg;
  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(u),'_blank','noopener')});
 try{var QP=new URLSearchParams(location.search);
- if(['standings','projection','legs','roster'].indexOf(QP.get('tab'))>=0)S.tab=QP.get('tab');
+ if(['standings','projection','dist','legs','roster'].indexOf(QP.get('tab'))>=0)S.tab=QP.get('tab');
  if(QP.get('tab')==='legs'&&/^\d+$/.test(QP.get('leg')||'')){var lg=parseInt(QP.get('leg'),10);if(lg>=1&&lg<=10){S.leg=lg;S.follow=false}}
  if(QP.get('tab')==='projection'&&QP.get('view')==='graph')S.pview='graph'}catch(e){}
 load(false);
