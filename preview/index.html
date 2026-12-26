@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d3b34">
+<meta name="format-detection" content="telephone=no">
+<title>箱根駅伝実況</title>
+<style>
+:root{--pine:#1d3b34;--pine-soft:#b9cdc4;--gold:#e9b83f;--ground:#eef2ef;--sheet:#fff;--ink:#15221d;--sub:#55645d;--line:#d5ded8;--fast:#1457ad;--slow:#b3261e;--bar:#2f6b5b;--track:#dde6e0;--open:#e6ebe8;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--pine:#16302a;--ground:#0f1916;--sheet:#17231f;--ink:#e8efeb;--sub:#a3b3ab;--line:#2c3b35;--fast:#8dbaff;--slow:#ff9d93;--bar:#6bb39e;--track:#2b3a34;--open:#202d28}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.top{position:sticky;top:0;z-index:5;background:var(--pine);color:#fff;padding-top:env(safe-area-inset-top)}
+.r1{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:14px;font-weight:600;margin:0}
+.reload{min-height:36px;min-width:64px;text-align:right;font-size:14px;font-weight:600;color:var(--gold)}
+.r2{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:-4px}
+.now{font-size:19px;font-weight:700;line-height:1.25}
+.upd{font-size:13px;text-align:right}
+.course{display:block;width:100%;height:22px;margin-top:2px}
+.src{font-size:11px;line-height:1.35;color:var(--pine-soft);padding:3px 0 2px;overflow-wrap:anywhere}
+.acc{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:11px 12px;margin:8px 0 0;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer}
+.acc .chev{margin-left:auto;color:var(--sub);font-weight:400}
+.dayh{font-size:13px;color:var(--sub);margin:16px 2px 2px;font-weight:700}
+.r1 h1{flex:1}
+.logo{width:28px;height:28px;border-radius:9px;flex:none;margin-right:8px}
+.beta{display:inline-block;margin-left:8px;padding:1px 9px;border-radius:999px;background:#B7791F;color:#fff;font-size:12px;font-weight:700;vertical-align:middle;letter-spacing:.06em}
+.src b{color:#fff;font-weight:600}
+.note{display:none;font-size:13px;font-weight:600;padding:7px 0}
+.note.sample{display:block;background:#fff;color:#15221d}.note.stale{display:block;background:var(--gold);color:#241a00}
+.note.info{display:block;background:#e9f2ec;color:#15221d}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{min-height:44px;text-align:center;font-size:14px;font-weight:600;color:var(--pine-soft);border-bottom:4px solid transparent}
+.tabs [aria-selected=true]{color:#fff;border-color:var(--gold)}
+@media(max-height:480px){.top{position:static}}
+main{padding-top:8px;padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+h2{font-size:18px;margin:0;line-height:1.4}
+.lead{font-size:13px;color:var(--sub);margin:2px 0 10px}
+.list{list-style:none;margin:0 -16px;padding:0;background:var(--sheet);border-top:1px solid var(--line)}
+.list>li{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:10px;width:100%;padding:10px 16px;align-items:baseline}
+.row:active{background:var(--ground)}
+.rk{font-size:20px;font-weight:700;text-align:right;line-height:1.2}
+.tm{font-size:16px;font-weight:700}
+.tt{font-size:16px;font-weight:600;text-align:right}
+.gap{display:inline-block;min-width:58px;text-align:right;font-size:14px;font-weight:400;color:var(--sub);margin-left:6px}
+.sub{grid-column:2/4;display:flex;flex-wrap:wrap;gap:0 10px;font-size:14px;color:var(--sub);margin-top:2px}
+.sub .who{flex:1 1 auto;color:var(--ink)}
+.diff{min-width:52px;text-align:right;font-weight:600}
+.fast{color:var(--fast)}
+.cmpgrp{padding:10px 0 12px;border-top:1px solid rgba(127,127,127,.25)}
+.cmpname{font-weight:700;font-size:15px;margin-bottom:6px}
+.cmprow{display:flex;gap:8px}
+.cmpcell{flex:1;background:rgba(127,127,127,.10);border-radius:8px;padding:6px 10px}
+.cmpcell span{display:block;font-size:11px;opacity:.65;margin-bottom:2px}
+.cmpcell strong{font-size:17px;font-weight:700;white-space:nowrap}
+.slow{color:var(--slow)}
+.open .row{background:var(--open)}.open .rk,.open .tm,.open .tt{color:var(--sub);font-weight:500}
+.tag{font-size:12px;font-weight:500;color:var(--sub);margin-left:8px;white-space:nowrap}
+.tag.out{color:var(--slow);font-weight:700}
+.probs{grid-column:2/4;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.p{font-size:12px;color:var(--sub);display:grid;grid-template-columns:minmax(0,auto) auto;justify-content:space-between;align-items:baseline;column-gap:6px;white-space:nowrap}
+.p b{font-size:14px;color:var(--ink);font-weight:600;white-space:nowrap}
+.trk{grid-column:1/-1;height:5px;background:var(--track);margin-top:3px}.trk i{display:block;height:100%;background:var(--bar)}
+.list>.seed{display:flex;align-items:center;gap:10px;background:var(--ground);padding:6px 16px;font-size:13px;font-weight:700;border-bottom:1px solid var(--line)}
+.seed:before,.seed:after{content:"";flex:1;height:3px;background:var(--gold)}
+.chips{display:grid;grid-template-columns:auto repeat(5,1fr);gap:6px;align-items:center;margin-bottom:14px}
+.chips span{font-size:13px;color:var(--sub);padding-right:4px}
+.chips button{min-height:44px;text-align:center;font-weight:600;background:var(--sheet);border:1px solid var(--line)}
+.chips [aria-pressed=true]{background:var(--pine);color:#fff;border-color:var(--pine);box-shadow:inset 0 -4px var(--gold)}
+.chips :disabled{background:none;color:var(--sub);opacity:.6;font-weight:400;border-style:dashed;cursor:default}
+.empty{background:var(--sheet);border:1px solid var(--line);padding:20px 16px;margin:0}
+.foot{font-size:12px;color:var(--sub);margin-top:16px}.pvt{display:flex;gap:8px;margin:0 0 12px}.pvt button{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:14px;font-weight:600;min-height:40px}.pvt button[aria-pressed="true"]{background:var(--pine);color:#fff;border-color:var(--pine)}.replaybar{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--pine);color:#fff;padding:8px 10px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.35);max-width:96vw}.replaybar[hidden]{display:none}.replaybar button{min-height:40px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}.replaybar button:disabled{opacity:.35}.replaybar span{font-size:13px;font-weight:700;white-space:nowrap}.stagebig{display:inline-block;background:var(--pine);color:#fff;border-radius:8px;padding:6px 12px;font-size:16px;font-weight:800;margin:2px 0 4px}.chead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 2px}.chead .ctitle{font-size:17px;font-weight:700}.rbtn{min-height:40px;padding:8px 14px;border-radius:999px;border:1px solid var(--sub);background:var(--sheet);color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap}.gbtns{display:flex;flex-direction:column;gap:10px;margin-top:16px}.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;font-size:16px;font-weight:700;border:1px solid var(--pine);background:var(--pine);color:#fff}.gbtn.sub{background:var(--sheet);color:var(--ink);border-color:var(--sub)}.gbtn svg{flex:0 0 auto}.chart{width:100%;height:auto;display:block;background:#ffffff;border:1px solid var(--line);border-radius:10px;margin:0 0 18px}.chart .muted{fill:var(--sub)}.chart .grid{stroke:var(--line);stroke-width:1}.chip{display:inline-block;width:11px;height:24px;border-radius:3px;margin-right:8px;vertical-align:-6px;border:1px solid rgba(127,127,127,.45)}.kv{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.kv span{color:var(--sub);flex:0 0 auto}.kv strong{text-align:right;font-weight:600}.share{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.shb{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:var(--sheet);color:var(--ink);font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;min-height:40px;line-height:20px}.foot p{margin:0 0 6px}
+.reload{min-height:44px}
+.legsum{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 14px;background:var(--card)}
+.legsum h3{margin:2px 0 6px;font-size:15px}.legsum p{margin:4px 0;font-size:14px}
+@media (max-width:360px){.p{font-size:12px}.p .v{font-size:13px}.probs{gap:5px}}
+.help{border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:0 0 14px;background:var(--card)}
+.help summary{font-weight:700;cursor:pointer;min-height:44px;display:flex;align-items:center}
+.help p{margin:6px 0;font-size:14px}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:720px;max-height:92vh;max-height:92dvh;background:var(--sheet);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(8,20,16,.6)}
+@media(min-width:760px){dialog{margin:auto}}
+.dh{position:sticky;top:0;background:var(--pine);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 16px;z-index:1}
+.dh h2{font-size:20px}.dh button{min-height:44px;min-width:60px;text-align:right;font-weight:600;color:var(--gold)}
+.db{padding:14px 16px calc(24px + env(safe-area-inset-bottom))}
+.db h3{font-size:15px;margin:20px 0 6px}.db h3:first-child{margin-top:0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 10px}dt{color:var(--sub);font-size:14px}dd{margin:0;text-align:right;font-weight:600}
+.db .probs{margin:10px 0}.small{font-size:13px;color:var(--sub);margin:4px 0}
+.lg{display:grid;grid-template-columns:38px minmax(0,1fr) 52px 52px 54px;gap:0 6px;border-top:1px solid var(--line);padding:8px 0;font-size:14px;align-items:baseline}
+.lg>:nth-child(n+3){text-align:right}.lg.hd{font-size:12px;color:var(--sub);border:0;padding:0 0 4px}
+.lg.yet{color:var(--sub)}.lg b{font-weight:600}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#092036"><meta property="og:title" content="箱根駅伝実況｜神戸の走り屋"><meta property="og:description" content="第103回箱根駅伝の順位と独自モデルの予想を、区間ごとに実況します。"><meta property="og:type" content="website"><meta property="og:url" content="https://yoshit-svg.github.io/hakone-live-play/"><meta property="og:image" content="https://yoshit-svg.github.io/hakone-live-play/icon-512.png"><meta name="twitter:card" content="summary"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="箱根実況"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"></head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="r1"><img class="logo" src="logo.png" alt="箱根駅伝アプリのロゴ"><h1 id="title">箱根駅伝実況</h1><button class="reload" id="reload">更新する</button></div>
+  <div class="r2"><div class="now" id="now"></div><div class="upd" id="upd"></div></div>
+  <svg class="course" id="course" viewBox="0 0 1000 60" preserveAspectRatio="none" role="img"></svg>
+  <div class="src" id="src"></div>
+ </div>
+ <div class="note" id="note" role="status"><div class="wrap" id="noteText"></div></div>
+ <div class="wrap tabs" role="tablist" aria-label="表示の切り替え">
+  <button role="tab" id="t-standings" data-tab="standings" aria-controls="panel">現在順位</button>
+  <button role="tab" id="t-projection" data-tab="projection" aria-controls="panel">予想最終順位</button>
+  <button role="tab" id="t-legs" data-tab="legs" aria-controls="panel">区間</button>
+  <button role="tab" id="t-roster" data-tab="roster" aria-controls="panel">区間・選手</button>
+ </div>
+</header><div id="replayBar" class="replaybar" hidden><button id="rpPrev" type="button">◀ 前の区間</button><span id="rpLabel"></span><button id="rpNext" type="button">次の区間 ▶</button><button id="rpPlay" type="button">▶ 自動再生</button></div>
+<main class="wrap"><div id="panel" role="tabpanel"></div><div class="share" id="share"></div><div class="foot" id="foot"></div></main>
+<dialog id="dlg" aria-labelledby="dlgName"></dialog>
+<div class="vh" id="live" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+var URL_='data.json',EVERY=60000,TIMEOUT=15000,KEY='hakone-live-last-103';
+var REPLAY_OK=/[?&]replay=1/.test(location.search);
+var $=function(i){return document.getElementById(i)};
+var S={data:null,raw:'',mode:'',tab:null,leg:null,follow:true,team:null,busy:false,pushed:false,lastOk:0,failN:0,prep:false,dataIssue:false,lview:'ind',rf:null,rfKey:'',rfBusy:false};
+var STAGE={PRE_16_ENTRY:'16名エントリー時点',PRE_16_ENTRY_1210:'16名エントリー時点',LEG_ENTRY_1229:'区間エントリー反映',DAY1_MORNING_0102:'1/2朝の変更反映',DAY2_MORNING_0103:'1/3朝の変更反映'};
+var KM=[21.3,23.1,21.4,20.9,20.8,20.8,21.3,21.4,23.1,23.0];
+
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function or(v){return v==null||v===''?'—':esc(v)}
+function num(v){return typeof v==='number'&&isFinite(v)}
+function done(){return Math.max(0,Math.min(10,Number(S.data.meta.legs_done)||0))}
+function totLegs(){var m=S.data&&S.data.meta;return (m&&m.total_legs)||10}
+function list(k){return Array.isArray(S.data[k])?S.data[k]:[]}
+function results(n){var l=list('legs').filter(function(x){return x.leg_num===n})[0];return l&&Array.isArray(l.results)?l.results:[]}
+function rfResults(n){if(!S.rf)return[];var l=(S.rf.legs||[]).filter(function(x){return x.leg_num===n})[0];return l&&Array.isArray(l.results)?l.results:[]}
+function same(a,b){return a.team_id&&b.team_id?a.team_id===b.team_id:a.team_name===b.team_name}
+function find(arr,t){return arr.filter(function(x){return same(x,t)})[0]}
+function bad(r){return !!(r&&r.status&&r.status!=='OK'&&r.status!=='PRED')}
+function word(s){return{DNF:'途中棄権',DSQ:'失格',DNS:'欠場'}[s]||s}
+function outOf(t){for(var n=1;n<=10;n++){var r=find(results(n),t);if(bad(r))return{leg:n,text:word(r.status)}}return bad(t)?{leg:null,text:word(t.status)}:null}
+function isUnion(t){return t.team_id==='HK_SELECT_KANTO'||/学生連合/.test(t.team_name||'')}
+function tag(t){var o=outOf(t);if(o)return '<span class="tag out">'+(o.leg?o.leg+'区で':'')+esc(o.text)+'</span>';
+ return isUnion(t)?'<span class="tag">オープン参加</span>':t.is_ranked===false?'<span class="tag">順位対象外</span>':''}
+function rank(t){return t.is_ranked===false||t.rank==null?'—':esc(t.rank)}
+function diff(d){if(!num(d))return '<span class="diff">—</span>';var r=Math.round(d);
+ return '<span class="diff '+(r<0?'fast':r>0?'slow':'')+'">'+(r<0?'−':r>0?'+':'±')+Math.abs(r)+'秒</span>'}
+function pct(p){if(!num(p))return '—';var r=Math.round(p);if(done()<10){if(r<=0)return '1%未満';if(r>=100)return '99%以上'}return r+'%'}
+function gapStr(sec){if(sec===0)return 'トップ';sec=Math.round(sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s2=sec%60;return '+'+(h>0?h+':'+('0'+m).slice(-2)+':'+('0'+s2).slice(-2):m+':'+('0'+s2).slice(-2))}
+function probs(t){return '<span class="probs">'+[['優勝','win_prob_pct'],['3位以内','top3_prob_pct'],['シード','seed_prob_pct']].map(function(x){var v=t[x[1]];
+ return '<span class="p">'+x[0]+'<b>'+pct(v)+'</b><span class="trk"><i style="width:'+(num(v)?Math.max(0,Math.min(100,v)):0)+'%"></i></span></span>'}).join('')+'</span>'}
+function li(t,inner){return '<li class="'+(t.is_ranked===false?'open':'')+'"><button class="row" data-team="'+esc(t.team_id||t.team_name)+'">'+inner+'</button></li>'}
+
+function clock(iso){var d=new Date(iso);if(isNaN(d))return null;
+ var f={};new Intl.DateTimeFormat('ja-JP',{timeZone:'Asia/Tokyo',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(d).forEach(function(p){f[p.type]=p.value});
+ return{t:f.hour+':'+f.minute,d:f.month+'/'+f.day,ms:d.getTime()}}
+function age(c){var m=Math.floor((Date.now()-c.ms)/60000);return m<0?'':m<1?'1分以内':m<60?m+'分前':m<1440?Math.floor(m/60)+'時間'+(m%60)+'分前':Math.floor(m/1440)+'日前'}
+
+function course(){
+ // 標高の略図（往路の実際の地形をもとに簡略化し、復路は左右対称に描く）
+ var go=[[0,4],[16,9],[21.3,4],[30,6],[36,52],[40,26],[44.4,46],[52,24],[58,6],[65.8,6],[78,22],[86.7,38],[91,95],[96,430],[98.4,610],[102.9,874],[105.2,735],[107.5,725]],T=215;
+ var pts=go.concat(go.slice(0,-1).reverse().map(function(p){return[T-p[0],p[1]]}));
+ var path='M0 60'+pts.map(function(p){return'L'+(p[0]/T*1000).toFixed(1)+' '+(54-p[1]/874*50).toFixed(1)}).join('')+'L1000 60Z';
+ var all=KM.reduce(function(a,b){return a+b},0),x=0,n=done(),px=0,ticks='';
+ KM.forEach(function(k,i){x+=k/all*1000;if(i<n)px=x;if(i<9)ticks+='<path d="M'+x.toFixed(1)+' 44V60" stroke="var(--pine)" stroke-width="3" vector-effect="non-scaling-stroke"/>'});
+ $('course').innerHTML='<defs><clipPath id="c"><rect width="'+px.toFixed(1)+'" height="60"/></clipPath></defs><path d="'+path+'" fill="#55776c"/><path d="'+path+'" fill="#e9b83f" clip-path="url(#c)"/>'+ticks;
+ $('course').setAttribute('aria-label','コースの略図。10区間のうち'+n+'区まで終了');
+}
+function header(){
+ if(S.prep)return;
+ var m=S.data.meta,n=done(),c=clock(m.generated_at);
+ $('title').textContent=m.title||'箱根駅伝実況';
+ $('now').textContent=n===0?'レース前':n===10?'全区間終了':n+'区終了時点';
+ $('upd').textContent=(c?c.d+' '+c.t+' 更新'+(S.mode==='sample'||m.sample_note||!age(c)?'':'（'+age(c)+'）'):'更新時刻なし')+(S.lastOk?'・'+hm(S.lastOk)+'確認':'');
+ $('src').innerHTML='<b>実況</b>　<a href="https://x.com/kobenohashiriya" target="_blank" rel="noopener" style="color:var(--gold)">神戸の走り屋 @kobenohashiriya</a><br>'+esc(m.source_note||'速報値')+'・独自モデルによる予想';
+ var note=$('note'),t='',cl='',info='';
+ if(S.mode==='stale'){cl='stale';t='更新が止まっています（'+(m.sample_note?'サンプル、':'')+(c?c.d+' '+c.t+'の':'直前の')+'データ）'}
+ else if(S.mode==='sample'||m.sample_note){cl='sample';t=m.sample_note||'サンプルデータ表示中（タイムは架空です）'}
+ if(!t&&S.dataIssue){cl='stale';t='新しいデータを確認中です（表示は直前の正常なデータです）'}
+ if(m.notice)info=String(m.notice);
+ if(S.mode==='live'&&!m.replay&&c){if(n===5){var d2s=Date.parse('2027-01-03T08:00:00+09:00');
+  if(Date.now()<d2s){if(!info)info='往路終了。復路は1/3 8:00スタートです。繰り上げ・一斉スタートがあるため、見た目の着順と合計タイムの順位が異なる場合があります'}
+  else{var e5=etaNext();if(e5&&Date.now()>e5+30*60000){if(!t){cl='stale';t='新しい区間の結果を待っています（6区の目安の時刻を過ぎています）'}}else if(!info)info='復路のレース中です。6区の結果を待っています'}}
+ else if(n===0){var e0=etaNext();if(e0&&Date.now()>e0+30*60000&&!t){cl='stale';t='1区の結果を待っています（目安の時刻を過ぎています）'}}
+ else if(n>0&&n<10){var eN=etaNext();if(eN&&Date.now()>eN+30*60000&&!t){cl='stale';t='新しい区間の結果を待っています（目安の時刻を過ぎています）'}}}
+ var nkey=t+'\n'+info+'\n'+cl;
+ if(S.noteKey!==nkey){S.noteKey=nkey;var nt=$('noteText');
+  if(t&&info){note.className='note '+cl;nt.innerHTML='<div>'+esc(t)+'</div><div>'+esc(info)+'</div>'}
+  else if(info){note.className='note info';nt.textContent=info}
+  else{note.className='note '+cl;nt.textContent=t}}
+ $('t-projection').textContent=n===10?'結果（速報）':'予想最終順位';
+ course();
+}
+function head(h,p){return p?'<p class="lead">'+p+'</p>':''}
+
+
+function raceName(){var m=(S.data&&S.data.meta)||{};return m.race||'箱根駅伝'}
+function hm(ms){var d=new Date(ms);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)}
+function gs(s){var a=Math.abs(Math.round(s));return (s>0?'+':s<0?'\u2212':'\u00b1')+Math.floor(a/60)+':'+('0'+(a%60)).slice(-2)}
+function chip(t){if(!t||!t.color)return '';var bg=t.color2?('linear-gradient(135deg,'+t.color+' 0 50%,'+t.color2+' 50% 100%)'):t.color;return '<span class="chip" style="background:'+bg+'"></span>'}
+var S10=null;
+function seedGap(t){if(S10==null||t.rank==null||t.rank===10||t.rank<8||t.rank>13||!num(t.cumulative_sec))return '';var d=t.cumulative_sec-S10,a2=Math.abs(Math.round(d)),tx=Math.floor(a2/60)+':'+('0'+(a2%60)).slice(-2);return '<span>'+(t.rank<10?'10位に '+tx+' リード':'10位まで '+tx)+'</span>'}
+function nextHi(){
+ var n=done();if(n<1||n>=totLegs())return '';
+ var rows=results(n+1).filter(function(r){return r.status==='PRED'});if(!rows.length)return '';
+ var cur={};list('standings').forEach(function(x){if(x.rank!=null)cur[x.team_id]=x.rank});
+ var pick=rows.filter(function(r){var rk=cur[r.team_id];return rk!=null&&(rk<=3||(rk>=9&&rk<=12))}).sort(function(x,y){return cur[x.team_id]-cur[y.team_id]}).slice(0,5);
+ if(!pick.length)return '';
+ return '<h3>次の区間（'+(n+1)+'区）の見どころ</h3><ol class="list">'+pick.map(function(r){var tt={team_id:r.team_id,team_name:r.team_name,is_ranked:true};return li(tt,'<span class="rk">'+cur[r.team_id]+'</span><span class="tm">'+chip(r)+esc(r.team_name)+'</span><span class="tt">予想 '+or(r.pred_time)+'</span><span class="sub"><span class="who">'+esc(r.athlete_name||'')+'</span></span>')}).join('')+'</ol>'}
+function etaNext(){
+ var m=S.data.meta;if(!m||m.replay)return null;
+ var n=done();if(n>=totLegs())return null;
+ var g=new Date(m.generated_at);if(isNaN(g))return null;
+ var rows=results(n+1).filter(function(r){return r.status==='PRED'&&num(r.pred_sec)});if(!rows.length)return null;
+ var base=Date.parse(n<5?'2027-01-02T08:00:00+09:00':'2027-01-03T08:00:00+09:00');
+ var mx=0;
+ if(n<5){var cum={};list('standings').forEach(function(x){cum[x.team_id]=num(x.cumulative_sec)?x.cumulative_sec:0});
+  rows.forEach(function(r){mx=Math.max(mx,(cum[r.team_id]||0)+r.pred_sec)})}
+ else{var d1={};results(5).forEach(function(r){if(num(r.cumulative_sec))d1[r.team_id]=r.cumulative_sec});
+  var ks=Object.keys(d1);if(!ks.length)return null;var lead=Math.min.apply(null,ks.map(function(k){return d1[k]}));
+  var cum2={};list('standings').forEach(function(x){if(num(x.cumulative_sec)&&d1[x.team_id]!=null)cum2[x.team_id]=x.cumulative_sec-d1[x.team_id]});
+  rows.forEach(function(r){if(d1[r.team_id]==null)return;mx=Math.max(mx,Math.min(d1[r.team_id]-lead,600)+(cum2[r.team_id]||0)+r.pred_sec)})}
+ return mx?base+mx*1000:null}
+function nextEta(){
+ if(S.mode!=='live'||S.prep)return '';var m=S.data.meta;if(!m||m.replay)return '';
+ var n=done();if(n<1||n>=totLegs())return '';
+ var e=etaNext();if(!e)return '';var eta=new Date(e);var g=new Date();
+ var lab=(eta.getDate()!==g.getDate()?(eta.getMonth()+1)+'/'+eta.getDate()+' ':'')+('0'+eta.getHours()).slice(-2)+':'+('0'+eta.getMinutes()).slice(-2);
+ return '<p class="small">次の区間の結果は '+lab+' ごろ出る見込みです（目安）。</p>'}
+function standings(){
+ var a=list('standings').slice(),n=done();
+ S10=null;a.forEach(function(x){if(x.rank===10&&num(x.cumulative_sec))S10=x.cumulative_sec});
+ var prv={};if(n>=2)results(n-1).forEach(function(r){if(r.cumulative_rank!=null)prv[r.team_id]=r.cumulative_rank});
+ if(!a.length)return head('現在順位','')+'<p class="empty">まだ確定した区間がありません。1区の結果が確定すると、ここに順位が出ます。</p>';
+ // 棄権などで順位表から外れたチームも、結果が残っていれば末尾に出す
+ for(var k=1;k<=n;k++)results(k).forEach(function(r){if(bad(r)&&!find(a,r))a.push({team_id:r.team_id,team_name:r.team_name,is_ranked:false,rank:null})});
+ return head((n===10?'総合順位':'現在順位'),n+'区までの合計タイム。下の段は直近の区間で、色つきの数字は予想との差です。')+'<ol class="list">'+a.map(function(t){
+  var l=t.last_leg,o=outOf(t),b=l&&find(results(l.leg_num),t);
+  var mv=(t.rank!=null&&prv[t.team_id]!=null&&prv[t.team_id]!==t.rank)?'<span class="diff '+(prv[t.team_id]>t.rank?'fast':'slow')+'">'+(prv[t.team_id]>t.rank?'\u25b2':'\u25bc')+Math.abs(prv[t.team_id]-t.rank)+'</span>':'';
+  return li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+mv+'</span><span class="tt">'+(o?'—':or(t.cumulative_time))+'<span class="gap">'+(o||t.is_ranked===false?'—':t.gap_leader_sec===0?'トップ':or(t.gap_leader))+'</span></span>'+
+   (l?'<span class="sub"><span class="who">'+esc(l.leg_num)+'区　'+or(l.athlete_name)+'</span>'+(bad(b)?'<span>'+esc(word(b.status))+'</span>':'<span>'+or(l.leg_time)+'</span>'+diff(l.diff_sec))+seedGap(t)+'</span>':''))}).join('')+'</ol>'+(a.some(function(t){return t.rank!=null&&prv[t.team_id]!=null&&prv[t.team_id]!==t.rank})?'<p class="small">▲▼は前の区間からの順位変動です。</p>':'')+nextHi()+nextEta()+((S.mode==='live'||S.mode==='stale')?'<p class="small">区間の途中経過は <a href="https://x.com/kobenohashiriya" target="_blank" rel="noopener">X（@kobenohashiriya）</a> で速報しています。</p>':'');
+}
+
+function psec(t,k){var v=t[k+'_sec'];if(num(v))return v;var s2=t[k+'_time'];if(!s2)return null;var p=(''+s2).split(':');return (+p[0])*3600+(+p[1])*60+(+p[2])}
+function tlab(sec){var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return h+':'+('0'+m).slice(-2)}
+function pal(){return{ink:'#15221d',sub:'#55645d',line:'#d5ded8',sheet:'#ffffff',pine:'#1d3b34',gold:'#e9b83f'}}
+function chartPos(){var a=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});var pos={};a.forEach(function(t,i){pos[t.team_id]={p10:psec(t,'p10'),p90:psec(t,'p90'),exp:t.expected_total_sec,rk:num(t.exp_rank)?t.exp_rank:t.rank,row:i}});return{a:a,pos:pos}}
+function rowCells(a,pos,P,y){return ''}
+function stageIn(){var m=(S.data&&S.data.meta)||{};return m.legs_done===10?'最終結果（速報）':(m.legs_done===0||m.legs_done==null?'レース前':(m.legs_done+'区終了時点'))}
+function lum01(hex){var h=(''+hex).replace('#','');if(h.length!==6)return 0.5;var r=parseInt(h.slice(0,2),16)/255,g=parseInt(h.slice(2,4),16)/255,b=parseInt(h.slice(4,6),16)/255;return 0.2126*r+0.7152*g+0.0722*b}
+function edgeFor(c,c2){if(c2)return lum01(c2)>0.85?'#5b6a63':c2;return lum01(c)>0.55?'#5b6a63':'rgba(0,0,0,0.28)'}
+function chipRect(x,y,w,h,c,c2){var e=edgeFor(c,c2);
+ if(c2)return '<path d="M'+x+' '+y+' h'+w+' v'+h+' z" fill="'+c+'"/><path d="M'+x+' '+y+' v'+h+' h'+w+' z" fill="'+c2+'"/><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="none" stroke="'+e+'" stroke-width="1.4"/>';
+ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="3" fill="'+c+'" stroke="'+e+'" stroke-width="1.4"/>'}
+function baseMap(){var b=S.data&&S.data.baseline;if(!b||!b.length)return null;var m={};b.forEach(function(r){m[r.team_id]=r});return m}
+function isFin(){return done()>=totLegs()}
+function svgA(W,P,pos){
+ var cp=chartPos(),a=cp.a;if(!a.length)return '';
+ var LB=238,RB=30,top=44,rh=37,H=top+a.length*rh+34;
+ var lo=Math.min.apply(null,a.map(function(t){return pos[t.team_id].p10})),hi=Math.max.apply(null,a.map(function(t){return pos[t.team_id].p90}));
+ var BM=isFin()?baseMap():null;
+ if(BM){a.forEach(function(t){var b=BM[t.team_id];if(b){lo=Math.min(lo,b.p10_sec);hi=Math.max(hi,b.p90_sec)}})}
+ var pad=(hi-lo)*0.04+30;lo-=pad;hi+=pad;
+ function X(v){return LB+(v-lo)/(hi-lo)*(W-LB-RB)}
+ var steps=[120,240,300,600,900,1800],step=1800;for(var si=0;si<steps.length;si++){if((steps[si]/(hi-lo))*(W-LB-RB)>=105){step=steps[si];break}}
+ var g='';for(var tv=Math.ceil(lo/step)*step;tv<hi;tv+=step){g+='<line x1="'+X(tv)+'" y1="'+(top-14)+'" x2="'+X(tv)+'" y2="'+(top+a.length*rh+4)+'" stroke="'+P.line+'"/><text x="'+X(tv)+'" y="'+(H-8)+'" font-size="21" text-anchor="middle" fill="'+P.sub+'">'+tlab(tv)+'</text>'}
+ var bars=a.map(function(t,i){var p=pos[t.team_id];var y=top+(p.row!=null?p.row:i)*rh+rh/2,c=t.color||'#2f6b5b';
+  var b=BM?BM[t.team_id]:null,ov='';if(b){ov='<rect x="'+X(b.p10_sec)+'" y="'+(y-6)+'" width="'+Math.max(3,X(b.p90_sec)-X(b.p10_sec))+'" height="12" rx="6" fill="'+c+'" opacity="0.16" stroke="'+edgeFor(c,t.color2)+'" stroke-width="1.2" stroke-dasharray="4 3"/>'
+   +'<line x1="'+X(b.expected_total_sec)+'" y1="'+y+'" x2="'+X(p.exp)+'" y2="'+y+'" stroke="'+edgeFor(c,t.color2)+'" stroke-width="2" opacity="0.85"/><circle cx="'+X(b.expected_total_sec)+'" cy="'+y+'" r="7" fill="'+P.sheet+'" stroke="'+edgeFor(c,t.color2)+'" stroke-width="2.5" stroke-dasharray="3 2"/>'}
+  return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700" fill="'+P.ink+'">'+t.rank+'</text>'
+  +chipRect(52,y-11,12,22,c,t.color2)
+  +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
+  +ov+'<rect x="'+X(p.p10)+'" y="'+(y-6)+'" width="'+Math.max(3,X(p.p90)-X(p.p10))+'" height="12" rx="6" fill="'+c+'" opacity="'+(lum01(c)>0.55?0.9:0.45)+'" stroke="'+edgeFor(c,t.color2)+'" stroke-width="1.5"/>'
+  +'<circle cx="'+X(p.exp)+'" cy="'+y+'" r="9.5" fill="'+P.ink+'"/><circle cx="'+X(p.exp)+'" cy="'+y+'" r="7" fill="'+c+'" stroke="'+edgeFor(c,t.color2)+'" stroke-width="2.5"/>'}).join('');
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予想タイムの範囲グラフ">'+g+bars+'<text x="'+(W-30)+'" y="30" font-size="26" font-weight="800" text-anchor="end" fill="'+P.ink+'">'+stageIn()+'</text></svg>';
+}
+function svgB(W,P,pos){
+ var cp=chartPos(),a=cp.a;if(!a.length)return '';
+ var LB=238,RB=30,top=44,rh=37,H=top+a.length*rh+34;
+ function X2(v){return LB+(v-1)/19*(W-LB-RB)}
+ var BM=isFin()?baseMap():null;
+ var g2='';[1,5,10,15,20].forEach(function(rv){g2+='<line x1="'+X2(rv)+'" y1="'+(top-14)+'" x2="'+X2(rv)+'" y2="'+(top+a.length*rh+4)+'" stroke="'+P.line+'"/><text x="'+X2(rv)+'" y="'+(H-8)+'" font-size="21" text-anchor="middle" fill="'+P.sub+'">'+rv+'位</text>'});
+ g2+='<line x1="'+X2(10.5)+'" y1="'+(top-14)+'" x2="'+X2(10.5)+'" y2="'+(top+a.length*rh+4)+'" stroke="#b3261e" stroke-width="2" stroke-dasharray="6 5"/>';
+ var dots=a.map(function(t,i){var p=pos[t.team_id];var y=top+(p.row!=null?p.row:i)*rh+rh/2,c=t.color||'#2f6b5b',ov='',rx=Math.min(20,Math.max(1,p.rk));
+  var bb=BM?BM[t.team_id]:null;var txv=X2(rx)+14,txa2='start';if(txv>W-76){txv=X2(rx)-14;txa2='end'}if(bb&&num(bb.exp_rank)&&X2(bb.exp_rank)>X2(rx)&&X2(bb.exp_rank)-X2(rx)<64){txv=X2(rx)-14;txa2='end'}if(bb&&num(bb.exp_rank)){ov='<line x1="'+X2(bb.exp_rank)+'" y1="'+y+'" x2="'+X2(rx)+'" y2="'+y+'" stroke="'+edgeFor(c,t.color2)+'" stroke-width="2" opacity="0.85"/><circle cx="'+X2(bb.exp_rank)+'" cy="'+y+'" r="7.5" fill="'+P.sheet+'" stroke="'+edgeFor(c,t.color2)+'" stroke-width="2.5" stroke-dasharray="3 2"/>'}
+  return '<text x="10" y="'+(y+8)+'" font-size="24" font-weight="700" fill="'+P.ink+'">'+t.rank+'</text>'
+  +chipRect(52,y-11,12,22,c,t.color2)
+  +'<text x="74" y="'+(y+8)+'" font-size="23" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
+  +ov+'<circle cx="'+X2(rx)+'" cy="'+y+'" r="10.5" fill="'+P.ink+'"/><circle cx="'+X2(rx)+'" cy="'+y+'" r="8" fill="'+c+'" stroke="'+edgeFor(c,t.color2)+'" stroke-width="2.5"/>'
+  +'<text x="'+txv+'" y="'+(y+7)+'" font-size="21" fill="'+P.sub+'" text-anchor="'+txa2+'">'+p.rk.toFixed(1)+'位</text>'}).join('');
+ return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="予測順位のグラフ">'+g2+dots+'<text x="'+(W-30)+'" y="30" font-size="26" font-weight="800" text-anchor="end" fill="'+P.ink+'">'+stageIn()+'</text></svg>';
+}
+function buildCharts(W,P,pos){
+ if(!chartPos().a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
+ return '<h3>予想タイムと80%予測区間</h3><p class="lead">'+(isFin()&&baseMap()?'帯と白抜きの丸がレース前の予想、塗りの丸が実際のゴールタイムです。':'丸が予想タイム、帯が80%予測区間（p10〜p90）です。')+'</p>'+svgA(W,P,pos)
+ +'<h3>予測順位（期待値）</h3><p class="lead">'+(isFin()&&baseMap()?'白抜きの丸がレース前の予測順位、塗りの丸が実際の順位です。':'丸の位置が予測順位の期待値です。赤い破線がシード権の境界（10位）です。')+'</p>'+svgB(W,P,pos)
+ +'<p class="small">関東学生連合は順位の対象外のため、グラフに入れていません。</p>';
+}
+function projGraph(){
+ var cp=chartPos();
+ var mm=S.data.meta||{},stageTxt=mm.legs_done===10?'最終結果（速報）':(mm.legs_done===0?'レース前':(mm.legs_done+'区終了時点'));
+ var stageHtml='<p><span class="stagebig">'+stageTxt+'</span>'+(mm.updated_at?' <span class="small">'+esc(mm.updated_at)+' 更新</span>':'')+'</p>';
+ if(!cp.a.length)return '<p class="empty">予想データがまだ届いていません。</p>';
+ var P=pal();
+ var finG=isFin()&&baseMap();
+ var leadA=finG?'帯と白抜きの丸がレース前の予想、塗りの丸が実際のゴールタイムです。':'丸が予想タイム、帯が80%予測区間（p10〜p90）です。';
+ var leadB=finG?'白抜きの丸がレース前の予測順位、塗りの丸が実際の順位です。':'丸の位置が予測順位の期待値です。赤い破線がシード権の境界（10位）です。';
+ var html=stageHtml+'<div class="chead"><span class="ctitle">予想タイムと80%予測区間</span></div>'
+ +'<p class="lead">'+leadA+'</p><div id="chartABox">'+svgA(560,P,cp.pos)+'</div>'
+ +'<div class="chead"><span class="ctitle">予測順位（期待値）</span></div>'
+ +'<p class="lead">'+leadB+'</p><div id="chartBBox">'+svgB(560,P,cp.pos)+'</div>'
+ +'<p class="small">関東学生連合は順位の対象外のため、グラフに入れていません。</p>'
+ +'<div class="gbtns"><button class="gbtn" id="shareGraphBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>グラフ画像を共有・投稿</button><span class="small" id="shareGraphMsg">画像を作って、SNS投稿や保存ができます。</span></div>';
+ setTimeout(function(){var b=document.getElementById('shareGraphBtn');if(b)b.addEventListener('click',shareGraphImage)},0);
+ return html;
+}
+function exportSVG(){
+ var P={ink:'#15221d',sub:'#55645d',line:'#d5ded8',sheet:'#ffffff',pine:'#1d3b34',gold:'#e9b83f'};
+ var inner=buildCharts(1140,P,chartPos().pos);
+ var tmp=document.createElement('div');tmp.innerHTML=inner;
+ var svgs=tmp.querySelectorAll('svg');if(svgs.length<2)return null;
+ var H1=+svgs[0].getAttribute('viewBox').split(' ')[3],H2=+svgs[1].getAttribute('viewBox').split(' ')[3];
+ var W=1200,headH=120,footH=70,total=headH+H1+H2+footH+30;
+ var m=S.data.meta||{},stage=m.legs_done===10?'最終結果':(m.legs_done===0?'レース前予想':(m.legs_done+'区終了時点'));
+ var s='<svg xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" width="'+W+'" height="'+total+'" viewBox="0 0 '+W+' '+total+'">'
+ +'<rect width="'+W+'" height="'+total+'" fill="#ffffff"/>'
+ +'<rect width="'+W+'" height="'+headH+'" fill="'+P.pine+'"/>'
+ +'<text x="30" y="52" font-size="34" font-weight="700" fill="#ffffff">'+esc(raceName())+' 予想グラフ</text>'
+ +'<text x="30" y="90" font-size="24" fill="'+P.gold+'">'+esc(stage)+'　'+esc(m.updated_at||'')+' 更新</text>'
+ +'<text x="'+(W-30)+'" y="52" font-size="22" text-anchor="end" fill="#ffffff">独自モデルによる予想</text>'
+ +'<g transform="translate(30,'+headH+')">'+svgs[0].outerHTML.replace('<svg ','<svg width="1140" height="'+H1+'" ')+'</g>'
+ +'<g transform="translate(30,'+(headH+H1+10)+')">'+svgs[1].outerHTML.replace('<svg ','<svg width="1140" height="'+H2+'" ')+'</g>'
+ +'<text x="30" y="'+(total-26)+'" font-size="22" fill="'+P.sub+'">実況 神戸の走り屋 @kobenohashiriya</text>'
+ +'<text x="'+(W-30)+'" y="'+(total-26)+'" font-size="22" text-anchor="end" fill="'+P.sub+'">yoshit-svg.github.io/hakone-live-play/</text>'
+ +'</svg>';
+ return s;
+}
+function shareGraphImage(){
+ var msg=document.getElementById('shareGraphMsg');
+ var svg=exportSVG();if(!svg){if(msg)msg.textContent='グラフがまだありません。';return}
+ if(msg)msg.textContent='画像を作成しています…';
+ var url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}));
+ var img=new Image();
+ img.onload=function(){
+  var scale=2,cv=document.createElement('canvas');cv.width=1200*scale;cv.height=img.height*scale;
+  var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
+  URL.revokeObjectURL(url);
+  cv.toBlob(function(blob){
+   if(!blob){if(msg)msg.textContent='画像の作成に失敗しました。';return}
+   var file=new File([blob],'hakone-graph.png',{type:'image/png'});
+   var top3=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank}).slice(0,3).map(function(t){return t.rank+'位 '+t.team_name}).join(' / ');
+   var finG=(S.data.meta&&S.data.meta.legs_done===10);var text='【箱根駅伝 '+(finG?'最終結果':'予想')+'】'+top3+'\n'+(finG?'':'独自モデルによる予想です。\n')+'https://yoshit-svg.github.io/hakone-live-play/\n#箱根駅伝';
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],text:text}).then(function(){if(msg)msg.textContent='共有しました。'}).catch(function(e){if(e&&e.name==='AbortError'){if(msg)msg.textContent='共有をキャンセルしました。'}else{if(msg)msg.textContent='共有できませんでした。画像を保存します。';var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}});
+   }else{
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hakone-graph.png';document.body.appendChild(a);a.click();a.remove();
+    if(msg)msg.textContent='画像を保存しました。そのままSNSに投稿できます。';
+   }
+  },'image/png');
+ };
+ img.onerror=function(){if(msg)msg.textContent='画像の作成に失敗しました。'};
+ img.src=url;
+}
+function shareProjImage(){
+ var msg=document.getElementById('shareProjMsg');
+ var rows=list('projection').filter(function(t){return t.is_ranked!==false&&num(t.rank)}).slice().sort(function(x,y){return x.rank-y.rank});
+ if(!rows.length){if(msg)msg.textContent='予想データがまだありません。';return}
+ if(msg)msg.textContent='画像を作成しています…';
+ var P={ink:'#15221d',sub:'#55645d',line:'#d5ded8',pine:'#1d3b34',gold:'#e9b83f'};
+ var W=1200,headH=120,colH=36,rowH=62,footH=76,H=headH+colH+rows.length*rowH+footH;
+ var m=S.data.meta||{},fin=m.legs_done===10,stage=fin?'最終結果（速報）':(m.legs_done===0?'レース前予想':(m.legs_done+'区終了時点'));
+ function chipSvg(t,y){return chipRect(110,y-24,16,30,t.color||'#888888',t.color2)}
+ var s='<svg xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'
+ +'<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>'
+ +'<rect width="'+W+'" height="'+headH+'" fill="'+P.pine+'"/>'
+ +'<text x="30" y="52" font-size="34" font-weight="700" fill="#ffffff">'+(fin?raceName()+' 最終結果':raceName()+' 最終予想順位')+'</text>'
+ +'<text x="30" y="90" font-size="24" fill="'+P.gold+'">'+esc(stage)+'　'+esc(m.updated_at||'')+' 更新</text>'
+ +(fin?'':'<text x="'+(W-30)+'" y="52" font-size="22" text-anchor="end" fill="#ffffff">独自モデルによる予想</text>')
+ +'<text x="45" y="'+(headH+26)+'" font-size="20" fill="'+P.sub+'">順位</text>'
+ +'<text x="140" y="'+(headH+26)+'" font-size="20" fill="'+P.sub+'">大学</text>'
+ +'<text x="660" y="'+(headH+26)+'" font-size="20" text-anchor="end" fill="'+P.sub+'">'+(fin?'総合タイム':'予想タイム')+'</text>'
+ +'<text x="845" y="'+(headH+26)+'" font-size="20" text-anchor="end" fill="'+P.sub+'">優勝</text>'
+ +'<text x="1015" y="'+(headH+26)+'" font-size="20" text-anchor="end" fill="'+P.sub+'">3位以内</text>'
+ +'<text x="1170" y="'+(headH+26)+'" font-size="20" text-anchor="end" fill="'+P.sub+'">シード</text>';
+ rows.forEach(function(t,i){
+  var y=headH+colH+i*rowH+40;
+  if(i%2===0)s+='<rect x="0" y="'+(y-40)+'" width="'+W+'" height="'+rowH+'" fill="#f4f7f5"/>';
+  s+='<text x="45" y="'+y+'" font-size="30" font-weight="700" fill="'+P.ink+'">'+t.rank+'</text>'
+   +chipSvg(t,y)
+   +'<text x="140" y="'+y+'" font-size="30" font-weight="700" fill="'+P.ink+'">'+esc(t.team_name)+'</text>'
+   +'<text x="660" y="'+y+'" font-size="30" fill="'+P.ink+'" text-anchor="end">'+esc(t.expected_total_time||'—')+'</text>'
+   +'<text x="845" y="'+y+'" font-size="26" fill="'+P.ink+'" text-anchor="end">'+esc(pct(t.win_prob_pct))+'</text>'
+   +'<text x="1015" y="'+y+'" font-size="26" fill="'+P.ink+'" text-anchor="end">'+esc(pct(t.top3_prob_pct))+'</text>'
+   +'<text x="1170" y="'+y+'" font-size="26" fill="'+P.ink+'" text-anchor="end">'+esc(pct(t.seed_prob_pct))+'</text>';
+  if(t.rank===10)s+='<line x1="0" y1="'+(y+22)+'" x2="'+W+'" y2="'+(y+22)+'" stroke="#c0392b" stroke-width="2" stroke-dasharray="8 6"/>';
+ });
+ s+='<text x="30" y="'+(H-28)+'" font-size="22" fill="'+P.sub+'">実況 神戸の走り屋 @kobenohashiriya</text>'
+ +'<text x="'+(W-30)+'" y="'+(H-28)+'" font-size="22" text-anchor="end" fill="'+P.sub+'">https://yoshit-svg.github.io/hakone-live-play/</text></svg>';
+ var url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'}));
+ var img=new Image();
+ img.onload=function(){
+  var scale=2,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+  var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
+  URL.revokeObjectURL(url);
+  cv.toBlob(function(blob){
+   if(!blob){if(msg)msg.textContent='画像の作成に失敗しました。';return}
+   var file=new File([blob],'hakone-projection.png',{type:'image/png'});
+   var top3=rows.slice(0,3).map(function(t){return t.rank+'位 '+t.team_name}).join(' / ');
+   var text='【箱根駅伝 '+(fin?'最終結果':'最終予想順位')+'】'+top3+'\n'+(fin?'':'独自モデルによる予想です。\n')+'https://yoshit-svg.github.io/hakone-live-play/\n#箱根駅伝';
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],text:text}).then(function(){if(msg)msg.textContent='共有しました。'}).catch(function(e){if(e&&e.name==='AbortError'){if(msg)msg.textContent='共有をキャンセルしました。'}else{if(msg)msg.textContent='共有できませんでした。画像を保存します。';var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}});
+   }else{
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hakone-projection.png';document.body.appendChild(a);a.click();a.remove();
+    if(msg)msg.textContent='画像を保存しました。そのままSNSに投稿できます。';
+   }
+  },'image/png');
+ };
+ img.onerror=function(){if(msg)msg.textContent='画像の作成に失敗しました。'};
+ img.src=url;
+}
+function baseChg(t){var BM=baseMap();if(!BM||done()===0||isFin())return '';var b=BM[t.team_id];if(!b||!num(b.exp_rank)||!num(t.exp_rank))return '';return '<span class="sub"><span>予想の平均順位: レース前 '+b.exp_rank.toFixed(1)+'位 → 現在 '+t.exp_rank.toFixed(1)+'位</span></span>'}
+function projection(){
+ var a=list('projection'),fin=done()===10,cut=false;
+ if(!a.length)return head(fin?'最終結果（速報）':'予想最終順位','')+'<p class="empty">予想データがまだ届いていません。</p>';
+ var tog='<div class="pvt" role="group" aria-label="表示方法"><button data-pview="list" aria-pressed="'+(S.pview!=='graph')+'">一覧</button><button data-pview="graph" aria-pressed="'+(S.pview==='graph')+'">グラフ</button></div>';
+ var HELP='<details class="help"><summary>はじめての方へ（順位と予想の見方）</summary><p>「現在順位」は、確定した区間の合計タイムの順位です。「予想最終順位」は、残りの区間をモデルが計算したゴール時点の予想です。</p><p>「優勝33%」は、同じ条件で100回走れば33回ほど優勝するという計算です。</p><p>シード権は10位までで、次の大会に予選会なしで出場できます。</p><p>関東学生連合はオープン参加のため、順位は付きません。</p></details>';
+ if(S.pview==='graph')return head(fin?'最終結果（速報）':'予想最終順位','独自モデルによる予想です。')+tog+projGraph()+finalSection();
+ var html=head(fin?'最終結果（速報）':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。左の順位は予想タイム順で、優勝確率の順とは違うことがあります。行を押すと80%予測区間が見られます。')+tog+HELP+'<ol class="list">'+a.map(function(t){
+  var s='';if(!cut&&t.is_ranked!==false&&num(t.rank)&&t.rank>10){cut=true;s='<li class="seed">シード権は10位まで</li>'}
+  var o=outOf(t),nr=t.is_ranked===false;
+  return s+li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+'</span><span class="tt">'+(o?'—':or(t.expected_total_time))+'</span>'+(nr||o?'':probs(t)+baseChg(t)))}).join('')+'</ol>'
+  +'<div class="gbtns"><button class="gbtn" id="shareProjBtn" type="button"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>'+(done()===10?'最終結果（速報）を画像で共有・投稿':'最終予想順位を画像で共有・投稿')+'</button><span class="small" id="shareProjMsg">予想順位の一覧を画像にして、SNS投稿や保存ができます。</span></div>';
+ setTimeout(function(){var b=document.getElementById('shareProjBtn');if(b)b.addEventListener('click',shareProjImage)},0);
+ return html+finalSection();
+}
+function finalSection(){
+ var m=S.data&&S.data.meta;if(!m||!m.replay)return '';
+ var mx=(m.replay.count||0)-1;if(done()>=mx)return '';
+ if(!S.rf||S.rfKey!==rpFKey()){ensureRf();return '<p class="lead" style="margin-top:18px">前回大会の最終結果を読み込んでいます…</p>'}
+ var a=(S.rf.standings||[]).slice().sort(function(x,y){return (num(x.rank)?x.rank:999)-(num(y.rank)?y.rank:999)});
+ if(!a.length)return '';
+ return '<p class="lead" style="margin-top:18px">前回大会の最終結果（確定）です。リプレイ最終時点の順位とタイムで、今の予想と見比べられます。</p><ol class="list">'+a.map(function(t){return li(t,'<span class="rk">'+rank(t)+'</span><span class="tm">'+chip(t)+esc(t.team_name)+tag(t)+'</span><span class="tt">'+or(t.cumulative_time)+'</span>')}).join('')+'</ol>';
+}
+function rpFKey(){return S.race||'hk'}
+function rpFPath(){var mx=((S.data.meta.replay||{}).count||11)-1;return S.race?('replay/'+S.race+'/leg'+mx+'.json'):('replay/leg'+mx+'.json')}
+function ensureRf(){if(S.rfBusy||(S.rf&&S.rfKey===rpFKey()))return;S.rfBusy=true;fetch(rpFPath(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){S.rf=d;S.rfKey=rpFKey();S.rfBusy=false;if(S.tab==='legs'||S.tab==='projection')render();var dg=$('dlg');if(dg&&dg.open&&S.team)openTeam(S.team)}).catch(function(){S.rfBusy=false})}
+function legs(){
+ var n=done(),c='<div class="chips" role="group" aria-label="区間を選ぶ">';
+ for(var i=1;i<=10;i++){if(i===1||i===6)c+='<span>'+(i===1?'往路':'復路')+'</span>';
+  c+='<button data-leg="'+i+'" aria-pressed="'+(i===S.leg)+'">'+i+'区</button>'}
+ c+='</div>';
+ if(S.leg==null)return head('区間','区間を選ぶと、その区間の結果や情報が見られます。')+c+'<p class="empty">区間を選んでください。</p>';
+ if(S.leg>n){
+  var mm2=S.data.meta;
+  if(mm2&&mm2.replay){
+   if(S.rf&&S.rfKey===rpFKey()){
+    var fl=S.rf.legs.filter(function(x){return x.leg_num===S.leg})[0];
+    var fr=fl?fl.results.filter(function(r){return r.status!=='PRED'}):[];
+    if(fr.length)return c+legView(fr,'この区間はリプレイがまだ到達していません。前回大会の確定結果（リプレイ最終時点のデータ）を表示しています。');
+   }else ensureRf();
+  }
+  var pr=results(S.leg).filter(function(r){return r.status==='PRED'});
+  var ord={};if(n===0){list('projection').forEach(function(x){ord[x.team_id]=num(x.exp_rank)?x.exp_rank:999})}else{list('standings').forEach(function(x){ord[x.team_id]=x.rank==null?999:x.rank})}
+  pr.sort(function(x,y){return (ord[x.team_id]||999)-(ord[y.team_id]||999)});
+  var meta='',R=S.data.roster;
+  if(R&&R.legs){var L=R.legs.filter(function(x){return x.leg_num===S.leg})[0];
+   if(L)meta='<p class="lead">'+L.distance_km+'km　'+esc(String(L.from).split('（')[0])+' → '+esc(String(L.to).split('（')[0])+'</p>'}
+  if(!pr.length)return c+head(S.leg+'区の区間情報','')+'<p class="empty">この区間の情報はまだ届いていません。</p>';
+  return c+head(S.leg+'区の区間情報',(n===0?'まだ始まっていない区間です。出走予定の選手と予想タイムを、予想順位の順に表示します。':'まだ始まっていない区間です。出走予定の選手と予想タイムを、現在の総合順位の順に表示します。'))+meta+'<ol class="list">'+pr.map(function(r){
+   var u=isUnion(r),t={team_id:r.team_id,team_name:r.team_name,is_ranked:!u};
+   return li(t,'<span class="rk">—</span><span class="tm">'+chip(r)+esc(r.team_name)+(u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">予想 '+or(r.pred_time)+'</span><span class="sub"><span class="who">'+or(r.athlete_name)+'</span></span>')}).join('')+'</ol>';
+ }
+ var a=results(S.leg).slice();
+ return c+legView(a,'');
+}
+function legSummary(a){
+ var ok=a.filter(function(r){return r.status==='OK'&&!isUnion(r)});if(!ok.length)return '';
+ var parts=[],post=[];var aws=ok.filter(function(r){return r.leg_rank===1});
+ if(aws.length){parts.push('<p><b>区間賞</b>　'+aws.map(function(r){return esc(r.athlete_name)+'（'+esc(r.team_name)+'） '+or(r.leg_time)}).join('、')+'</p>');post.push('区間賞 '+aws.map(function(r){return r.athlete_name+'（'+r.team_name+'）'+(r.leg_time||'')}).join('、'))}
+ var fast=ok.filter(function(r){return num(r.diff_sec)&&r.diff_sec<0}).slice().sort(function(x,y){return x.diff_sec-y.diff_sec}).slice(0,3);
+ if(fast.length){parts.push('<p><b>予想より速かった選手</b>　'+fast.map(function(r){return esc(r.athlete_name)+'（'+esc(r.team_name)+'）'+diff(r.diff_sec)}).join('、')+'</p>');post.push('予想より速かった '+fast.map(function(r){return r.athlete_name+'（'+r.team_name+'）'+(r.diff_sec<0?'−':'+')+Math.abs(Math.round(r.diff_sec))+'秒'}).join('、'))}
+ if(S.leg>1){var pv={};results(S.leg-1).forEach(function(r){if(r.cumulative_rank!=null)pv[r.team_id]=r.cumulative_rank});
+  var up=ok.filter(function(r){return r.cumulative_rank!=null&&pv[r.team_id]!=null&&pv[r.team_id]>r.cumulative_rank}).map(function(r){return{tm:r.team_name,g:pv[r.team_id]-r.cumulative_rank,from:pv[r.team_id],to:r.cumulative_rank}}).sort(function(x,y){return y.g-x.g}).slice(0,3);
+  if(up.length){parts.push('<p><b>順位を上げた大学</b>　'+up.map(function(u){return esc(u.tm)+'（'+u.from+'位→'+u.to+'位）'}).join('、')+'</p>');post.push('順位を上げた大学 '+up.map(function(u){return u.tm+' '+u.from+'位→'+u.to+'位'}).join('、'))}}
+ S.legPost=null;
+ if(parts.length&&S.data.meta&&!S.data.meta.replay){S.legPost={leg:S.leg,lines:post};parts.push('<p><button class="gbtn" id="legShareBtn" type="button">この区間をXで投稿</button></p>')}
+ return parts.length?'<div class="legsum"><h3>'+S.leg+'区のまとめ</h3>'+parts.join('')+'</div>':''}
+function legView(a,note){
+ var nt=(note?'<p class="lead">'+note+'</p>':'')+legSummary(a);
+ var tog='<div class="pvt" role="group" aria-label="表示方法"><button data-lview="ind" aria-pressed="'+(S.lview!=='team')+'">個人記録</button><button data-lview="team" aria-pressed="'+(S.lview==='team')+'">学校順位</button></div>';
+ if(S.lview==='team'){
+  var rk=a.filter(function(r){return !bad(r)&&!isUnion(r)&&num(r.cumulative_sec)}).slice();
+  var hasRank=rk.length>0&&rk.every(function(r){return num(r.cumulative_rank)});
+  rk.sort(function(x,y){return hasRank?(x.cumulative_rank-y.cumulative_rank||x.cumulative_sec-y.cumulative_sec):(x.cumulative_sec-y.cumulative_sec)});
+  var ot=a.filter(function(r){return bad(r)||isUnion(r)||!num(r.cumulative_sec)});
+  var lead=rk.length?rk[0].cumulative_sec:0;
+  var items=rk.map(function(r,i){var t={team_id:r.team_id,team_name:r.team_name,is_ranked:true};
+   return li(t,'<span class="rk">'+(hasRank?r.cumulative_rank:(i+1))+'</span><span class="tm">'+chip(r)+esc(r.team_name)+'</span><span class="tt">'+or(r.cumulative_time)+'<span class="gap">'+gapStr(r.cumulative_sec-lead)+'</span></span>'+
+   '<span class="sub"><span class="who">'+or(r.athlete_name)+'</span><span>'+S.leg+'区 '+or(r.leg_time)+(num(r.leg_rank)?'（区間'+r.leg_rank+'位）':'')+'</span></span>')});
+  ot.forEach(function(r){var b=bad(r),u=isUnion(r),t={team_id:r.team_id,team_name:r.team_name,is_ranked:false};
+   items.push(li(t,'<span class="rk">—</span><span class="tm">'+chip(r)+esc(r.team_name)+(b?'<span class="tag out">'+esc(word(r.status))+'</span>':u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">'+(num(r.cumulative_sec)?or(r.cumulative_time):'—')+'</span>'+
+   '<span class="sub"><span class="who">'+or(r.athlete_name)+'</span></span>'))});
+  return nt+head(S.leg+'区終了時点の学校順位',S.leg+'区までの合計タイムによる順位です。下の段はその区間の走者と区間タイムです。')+tog+(items.length?'<ol class="list">'+items.join('')+'</ol>':'<p class="empty">この区間の結果がデータに入っていません。</p>');
+ }
+ var ai=a.slice().sort(function(x,y){var kx=(bad(x)||isUnion(x)||!num(x.leg_rank))?99999:x.leg_rank,ky=(bad(y)||isUnion(y)||!num(y.leg_rank))?99999:y.leg_rank;return kx-ky});
+ return nt+head(S.leg+'区の結果','左の数字は区間順位。累計は'+S.leg+'区までの合計タイムです。')+tog+(ai.length?'<ol class="list">'+ai.map(function(r){
+  var b=bad(r),u=isUnion(r),t={team_id:r.team_id,team_name:r.team_name,is_ranked:!(b||u)};
+  return li(t,'<span class="rk">'+(b||u?'—':or(r.leg_rank))+'</span><span class="tm">'+chip(r)+esc(r.team_name)+(b?'<span class="tag out">'+esc(word(r.status))+'</span>':u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">'+(b?'—':or(r.leg_time))+'<span class="gap">'+(b?'':diff(r.diff_sec))+'</span></span>'+
+   '<span class="sub"><span class="who">'+or(r.athlete_name)+'</span><span>予想 '+or(r.pred_time)+'</span><span>累計 '+(b?'—':or(r.cumulative_time))+'</span></span>')}).join('')+'</ol>':'<p class="empty">この区間の結果がデータに入っていません。</p>');
+}
+function lt2s(s){if(s==null)return null;var p=(''+s).split(':').map(Number);if(p.some(function(x){return isNaN(x)}))return null;return p.length===3?p[0]*3600+p[1]*60+p[2]:p.length===2?p[0]*60+p[1]:null}
+function st2(sec){sec=Math.round(sec);var h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s2=sec%60;return h>0?h+':'+('0'+m).slice(-2)+':'+('0'+s2).slice(-2):m+':'+('0'+s2).slice(-2)}
+function sdif(sec){var r=Math.round(sec);return (r<0?'\u2212':r>0?'+':'\u00b1')+st2(Math.abs(r))}
+function shareCmpImage(){
+ var msg=document.getElementById('shareCmpMsg');var C=S.cmp;
+ if(!C){if(msg)msg.textContent='比較データがまだありません。';return}
+ if(msg)msg.textContent='画像を作成しています\u2026';
+ var P={ink:'#15221d',sub:'#55645d',line:'#d5ded8',pine:'#1d3b34',gold:'#e9b83f',fast:'#1e6fd9',slow:'#c0392b'};
+ var W=1200,headH=120,sumH=3*64,legH=10*54,H=headH+44+36+sumH+52+36+legH+76;
+ function dc(d){return d<0?P.fast:d>0?P.slow:P.ink}
+ var s='<svg xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'">'
+ +'<rect width="'+W+'" height="'+H+'" fill="#ffffff"/>'
+ +'<rect width="'+W+'" height="'+headH+'" fill="'+P.pine+'"/>'
+ +'<text x="30" y="54" font-size="38" font-weight="700" fill="#ffffff">'+esc(C.team)+'\u3000予測と実績の比較</text>'
+ +'<text x="30" y="94" font-size="24" fill="'+P.gold+'">第102回 箱根駅伝（前回大会）\u3000差は「実績\u2212予測」</text>';
+ var y=headH+44;
+ s+='<text x="560" y="'+y+'" font-size="20" text-anchor="end" fill="'+P.sub+'">予測</text><text x="840" y="'+y+'" font-size="20" text-anchor="end" fill="'+P.sub+'">実績</text><text x="1170" y="'+y+'" font-size="20" text-anchor="end" fill="'+P.sub+'">差</text>';
+ y+=36;
+ C.groups.forEach(function(g,i){var d=g[1][1]-g[1][0];var yy=y+i*64+42;
+  if(i%2===0)s+='<rect x="0" y="'+(yy-42)+'" width="'+W+'" height="64" fill="#f4f7f5"/>';
+  s+='<text x="30" y="'+yy+'" font-size="30" font-weight="700" fill="'+P.ink+'">'+g[0]+'</text>'
+  +'<text x="560" y="'+yy+'" font-size="30" fill="'+P.ink+'" text-anchor="end">'+st2(g[1][0])+'</text>'
+  +'<text x="840" y="'+yy+'" font-size="30" font-weight="700" fill="'+P.ink+'" text-anchor="end">'+st2(g[1][1])+'</text>'
+  +'<text x="1170" y="'+yy+'" font-size="30" font-weight="700" fill="'+dc(d)+'" text-anchor="end">'+sdif(d)+'</text>';});
+ y+=sumH+52;
+ s+='<text x="30" y="'+(y-14)+'" font-size="24" font-weight="700" fill="'+P.ink+'">区間ごと</text>'
+ +'<text x="120" y="'+y+'" font-size="20" fill="'+P.sub+'">走者</text><text x="700" y="'+y+'" font-size="20" text-anchor="end" fill="'+P.sub+'">予想</text><text x="950" y="'+y+'" font-size="20" text-anchor="end" fill="'+P.sub+'">実績</text><text x="1170" y="'+y+'" font-size="20" text-anchor="end" fill="'+P.sub+'">差</text>';
+ y+=36;
+ C.legs.forEach(function(r,i){var yy=y+i*54+38;
+  if(i%2===0)s+='<rect x="0" y="'+(yy-38)+'" width="'+W+'" height="54" fill="#f4f7f5"/>';
+  s+='<text x="30" y="'+yy+'" font-size="26" font-weight="700" fill="'+P.ink+'">'+r.leg+'区</text>'
+  +'<text x="120" y="'+yy+'" font-size="26" fill="'+P.ink+'">'+esc(r.name)+'</text>'
+  +'<text x="700" y="'+yy+'" font-size="26" fill="'+P.ink+'" text-anchor="end">'+esc(r.pred)+'</text>'
+  +'<text x="950" y="'+yy+'" font-size="26" fill="'+P.ink+'" text-anchor="end">'+esc(r.act)+'</text>'
+  +'<text x="1170" y="'+yy+'" font-size="26" font-weight="700" fill="'+dc(r.diff)+'" text-anchor="end">'+sdif(r.diff)+'</text>';});
+ s+='<text x="30" y="'+(H-28)+'" font-size="22" fill="'+P.sub+'">実況 神戸の走り屋 @kobenohashiriya</text>'
+ +'<text x="'+(W-30)+'" y="'+(H-28)+'" font-size="22" text-anchor="end" fill="'+P.sub+'">https://yoshit-svg.github.io/hakone-live-play/</text></svg>';
+ var url=URL.createObjectURL(new Blob([s],{type:'image/svg+xml;charset=utf-8'}));
+ var img=new Image();
+ img.onload=function(){
+  var scale=2,cv=document.createElement('canvas');cv.width=W*scale;cv.height=H*scale;
+  var ctx=cv.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,cv.width,cv.height);ctx.drawImage(img,0,0,cv.width,cv.height);
+  URL.revokeObjectURL(url);
+  cv.toBlob(function(blob){
+   if(!blob){if(msg)msg.textContent='画像の作成に失敗しました。';return}
+   var file=new File([blob],'hakone-comparison.png',{type:'image/png'});
+   var tot=C.groups[2],td=tot[1][1]-tot[1][0];
+   var text='【箱根駅伝 予測と実績の比較】'+C.team+'\n総合 予測 '+st2(tot[1][0])+' / 実績 '+st2(tot[1][1])+'（差 '+sdif(td)+'）\n第102回大会の記録です。\nhttps://yoshit-svg.github.io/hakone-live-play/\n#箱根駅伝 #'+C.team.replace(/\s/g,'');
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    navigator.share({files:[file],text:text}).then(function(){if(msg)msg.textContent='共有しました。'}).catch(function(e){if(e&&e.name==='AbortError'){if(msg)msg.textContent='共有をキャンセルしました。'}else{if(msg)msg.textContent='共有できませんでした。画像を保存します。';var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file.name;document.body.appendChild(a);a.click();a.remove()}});
+   }else{
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hakone-comparison.png';document.body.appendChild(a);a.click();a.remove();
+    if(msg)msg.textContent='画像を保存しました。そのままSNSに投稿できます。';
+   }
+  },'image/png');
+ };
+ img.onerror=function(){if(msg)msg.textContent='画像の作成に失敗しました。'};
+ img.src=url;
+}
+function detail(){
+ var key={team_id:S.team},n=done(),fin=n===10,p=null,s=null,name='';
+ function by(a){return a.filter(function(x){return(x.team_id||x.team_name)===S.team})[0]}
+ p=by(list('projection'));s=by(list('standings'));var any=p||s;for(var i=1;i<=10&&!any;i++)any=by(results(i));
+ if(!any)return null;name=any.team_name;key=any;
+ var o=outOf(any),nr=any.is_ranked===false||isUnion(any),h='<div class="dh"><h2 id="dlgName">'+chip(any)+esc(name)+'</h2><button id="dlgClose">閉じる</button></div><div class="db">';
+ h+='<h3>'+(fin?'最終結果':'独自モデルの予想')+'</h3>';
+ if(o)h+='<p class="small"><span class="tag out" style="margin:0">'+(o.leg?o.leg+'区で':'')+esc(o.text)+'</span>　順位と確率の対象から外れています。</p>';
+ else if(p){
+  h+='<dl><dt>'+(fin?'総合順位':'予想順位')+'</dt><dd>'+(rank(p)==='—'?'—（'+(isUnion(p)?'オープン参加':'順位対象外')+'）':rank(p)+'位')+'</dd><dt>'+(fin?'総合タイム':'予想総合タイム')+'</dt><dd>'+or(p.expected_total_time)+'</dd>';
+  if(!fin)h+='<dt>80%予測区間</dt><dd>'+or(p.p10_time)+'〜'+or(p.p90_time)+'</dd><dt>引き継ぎ補正</dt><dd>'+(S.data.meta.carry===false?'なし':num(p.carry_shift_sec)?(p.carry_shift_sec<0?'−':p.carry_shift_sec>0?'+':'±')+Math.abs(p.carry_shift_sec).toFixed(1)+'秒':'—')+'</dd>';
+  h+='</dl>'+(nr?'':probs(p));
+  if(!fin)h+='<p class="small">80%予測区間は、総合タイムが8割の確率で収まると計算された範囲です。引き継ぎ補正は、ここまでの走りを残り区間の予想に反映した秒数で、マイナスは速くなる方向です。</p>';
+ }else h+='<p class="small">このチームの予想データがありません。</p>';
+ if(s&&!o&&n&&!fin)h+='<h3>現在</h3><dl><dt>'+n+'区終了時点</dt><dd>'+(rank(s)==='—'?'—':rank(s)+'位')+'</dd><dt>合計タイム</dt><dd>'+or(s.cumulative_time)+'</dd>'+(nr?'':'<dt>トップとの差</dt><dd>'+(s.gap_leader_sec===0?'トップ':or(s.gap_leader))+'</dd>')+'</dl>';
+ var useRf=!!(S.data.meta&&S.data.meta.replay&&S.rf&&S.rfKey===rpFKey());if(S.data.meta&&S.data.meta.replay&&!useRf)ensureRf();
+ h+='<h3>区間ごとの結果'+(fin?'':'と予想')+(useRf?'（前回大会の実績）':'')+'</h3>'+(S.data.meta&&S.data.meta.replay&&!useRf?'<p class="small">前回大会の実績を読み込んでいます…</p>':'')+'<div class="lg hd"><span>区間</span><span>走者</span><span>実績</span><span>予想</span><span>差</span></div>';
+ for(var k=1;k<=totLegs();k++){var r=find(useRf?rfResults(k):results(k),key),b=bad(r);
+  if((useRf||k<=n)&&r)h+='<div class="lg"><b>'+k+'区</b><span>'+or(r.athlete_name)+'</span><b>'+(b?esc(r.status==='DNF'?'棄権':word(r.status)):or(r.leg_time))+'</b><span>'+or(r.pred_time)+'</span>'+(b?'<span>—</span>':diff(r.diff_sec))+'</div>';
+  else h+='<div class="lg yet"><span>'+k+'区</span><span>'+(r&&r.athlete_name?esc(r.athlete_name)+'（予想）':k<=n?'記録なし':'未確定')+'</span><span>—</span><span>'+(r?or(r.pred_time):'—')+'</span><span>—</span></div>'}
+ var cmp=null;
+ if(useRf){
+  var sums=[[0,0],[0,0],[0,0]],lrows=[],okc=true;
+  for(var k2=1;k2<=totLegs();k2++){var rr=find(rfResults(k2),key);if(!rr||bad(rr)){okc=false;break}
+   var as=lt2s(rr.leg_time),ps=lt2s(rr.pred_time);if(as==null||ps==null){okc=false;break}
+   var gi=k2<=5?0:1;sums[gi][0]+=ps;sums[gi][1]+=as;sums[2][0]+=ps;sums[2][1]+=as;
+   lrows.push({leg:k2,name:rr.athlete_name||'',pred:rr.pred_time,act:rr.leg_time,diff:as-ps});}
+  if(okc)cmp={team:name,groups:[['往路（1〜5区）',sums[0]],['復路（6〜10区）',sums[1]],['総合',sums[2]]],legs:lrows};
+ }
+ if(cmp){S.cmp=cmp;
+  h+='<h3>予測と実績の比較（前回大会）</h3>'+cmp.groups.map(function(g){var d=g[1][1]-g[1][0];return '<div class="cmpgrp"><div class="cmpname">'+g[0]+'</div><div class="cmprow"><div class="cmpcell"><span>予測</span><strong>'+st2(g[1][0])+'</strong></div><div class="cmpcell"><span>実績</span><strong>'+st2(g[1][1])+'</strong></div><div class="cmpcell"><span>差</span><strong class="'+(d<0?'fast':d>0?'slow':'')+'">'+sdif(d)+'</strong></div></div></div>'}).join('')
+  +'<div class="gbtns"><button class="gbtn" id="shareCmpBtn" type="button">比較を画像で共有・投稿</button><span class="small" id="shareCmpMsg">往路・復路・総合と区間ごとの比較を画像にして、SNS投稿や保存ができます。</span></div>';
+  setTimeout(function(){var b=document.getElementById('shareCmpBtn');if(b)b.addEventListener('click',shareCmpImage)},0);
+ }else S.cmp=null;
+ return h+'</div>';
+}
+
+function share(){
+ if(S.data.meta&&S.data.meta.replay){$('share').innerHTML='';return}
+ var n=done(),u='https://yoshit-svg.github.io/hakone-live-play/',txt;
+ var top=list('standings').filter(function(t){return t.is_ranked}).slice(0,3);
+ if(n===0)txt='【箱根駅伝実況】まもなくスタート。順位と予想の実況はこちら';
+ else if(n===10)txt='【箱根駅伝 最終結果（速報）】'+(top[0]?'優勝は'+top[0].team_name+'（'+top[0].cumulative_time+'）':'');
+ else txt='【箱根駅伝実況】'+n+'区終了時点 '+top.map(function(t,i){return (i+1)+'位 '+t.team_name}).join('、');
+ if(n>0&&S.data.meta.updated_at)txt+='（'+S.data.meta.updated_at+'更新・速報値）';
+ txt+=' #箱根駅伝';
+ var x='https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(u);
+ var ln='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(txt);
+ $('share').innerHTML='<a class="shb" href="'+x+'" target="_blank" rel="noopener">Xで投稿する</a><a class="shb" href="'+ln+'" target="_blank" rel="noopener">LINEで送る</a><button class="shb" id="copyUrl" type="button">URLをコピー</button>';
+ var c=$('copyUrl');if(c)c.addEventListener('click',function(){if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){say('URLをコピーしました')},function(){say('コピーできませんでした')})});
+}
+function render(){
+ if(!S.data)return;if(S.prep){renderPrep();return}var n=done();
+ if(!S.tab)S.tab=n===0||n===10?'projection':'standings';
+ if(S.leg==null||S.follow)S.leg=n||null;
+ header();
+ ['standings','projection','legs','roster'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
+ $('panel').setAttribute('aria-labelledby','t-'+S.tab);rpUpdate();
+ $('panel').innerHTML={standings:standings,projection:projection,legs:legs,roster:roster}[S.tab]();
+ share();
+ $('foot').innerHTML='<p>予想との差は「実績−予想」です。<span class="fast">マイナスの青は予想より速く</span>、<span class="slow">プラスの赤は予想より遅い</span>ことを示します。</p>'+(n===10?'':'<p>予想順位・予想タイム・確率は独自モデルによる予想です。公式の結果ではありません。</p>');
+ if(S.team&&$('dlg').open){var y=$('dlg').scrollTop,h=detail();if(h){$('dlg').innerHTML=h;$('dlg').scrollTop=y}}
+}
+
+function roster(){
+ var R=S.data.roster;
+ if(!R||!R.legs||!R.legs.length)return head('区間・選手一覧','区間ごとの出走選手と自己ベスト（PB）です。選手名を押すと特徴が見られます。')+'<p class="empty">選手データはまだ届いていません。区間エントリー発表後に表示されます。</p>';
+ var ath=R.athletes||{};
+ var cmap={};list('standings').concat(list('projection')).forEach(function(t){if(t.color)cmap[t.team_id]={color:t.color,color2:t.color2}});
+ function short(p){return (p||'').split('（')[0]}
+ function prow(e,idx){
+  var a=ath[e.athlete_id]||{},c=cmap[e.team_id]||{};
+  var pb=a.pb||{},parts=[];
+  if(pb.half)parts.push('ハーフ '+pb.half.time);
+  if(pb.m10000)parts.push('10000m '+pb.m10000.time);
+  if(pb.m5000)parts.push('5000m '+pb.m5000.time);
+  var feat=(a.features&&a.features[0])?esc(a.features[0]):'';
+  return '<li><button class="row" data-athlete="'+esc(e.athlete_id)+'"><span class="rk">'+(idx+1)+'</span><span class="tm">'+chip(c)+esc(a.team_name||'')+'</span><span class="tt">'+esc(a.name||e.athlete_id)+'</span><span class="sub"><span class="who">'+(parts.length?esc(parts.join(' ・ ')):'PB記録なし')+'</span>'+(feat?'<span>'+feat+'</span>':'')+'</span></button></li>';
+ }
+ var tog='<div class="pvt" role="group" aria-label="表示方法"><button data-rview="leg" aria-pressed="'+(S.rview!=='team')+'">区間ごと</button><button data-rview="team" aria-pressed="'+(S.rview==='team')+'">大学ごと</button></div>';
+ var html=head('区間・選手一覧','出走選手と自己ベスト（PB）です。選手名を押すと特徴が見られます。')+tog;
+ if(S.rview==='team'){
+  var order=R.legs[0].entries.map(function(e){return e.team_id});
+  if(S.ropen==null)S.ropen='team'+order[0];
+  return html+order.map(function(tid){
+   var rows=R.legs.map(function(L){var e=L.entries.filter(function(x){return x.team_id===tid})[0];return e?{L:L,e:e}:null}).filter(Boolean);
+   var a0=ath[rows[0].e.athlete_id]||{},c=cmap[tid]||{};
+   var key='team'+tid,open=S.ropen===key;
+   return '<button class="acc" data-acc="'+key+'" aria-expanded="'+open+'">'+chip(c)+esc(a0.team_name||'')+'<span class="chev">'+(open?'▾':'▸')+'</span></button>'+(open?'<ol class="list">'+rows.map(function(r){
+    var a=ath[r.e.athlete_id]||{},pb=a.pb||{};
+    return '<li><button class="row" data-athlete="'+esc(r.e.athlete_id)+'"><span class="rk">'+r.L.leg_num+'区</span><span class="tm">'+esc(a.name||'')+'</span><span class="tt">'+(pb.m10000?esc(pb.m10000.time):'')+'</span><span class="sub"><span class="who">'+(pb.half?'ハーフ '+esc(pb.half.time):'ハーフ 記録なし')+(pb.m5000?' ・ 5000m '+esc(pb.m5000.time):'')+'</span>'+((a.features&&a.features[0])?'<span>'+esc(a.features[0])+'</span>':'')+'</span></button></li>';
+   }).join('')+'</ol>':'');
+  }).join('');
+ }
+ if(S.ropen==null)S.ropen='leg1';
+ ['往路','復路'].forEach(function(day){
+  var legs=R.legs.filter(function(L){return L.day_label===day});
+  if(!legs.length)return;
+  html+='<div class="dayh">'+day+'</div>'+legs.map(function(L){
+   var key='leg'+L.leg_num,open=S.ropen===key;
+   return '<button class="acc" data-acc="'+key+'" aria-expanded="'+open+'"><span><strong>'+L.leg_num+'区</strong>　'+L.distance_km+'km　'+esc(short(L.from))+' → '+esc(short(L.to))+'</span><span class="chev">'+(open?'▾':'▸')+'</span></button>'+(open?'<ol class="list">'+L.entries.map(prow).join('')+'</ol>':'');
+  }).join('');
+ });
+ return html;
+}
+function openAthlete(aid){
+ var R=S.data.roster,a=R&&R.athletes?R.athletes[aid]:null;if(!a)return;
+ var pb=a.pb||{};
+ function pbrow(label,v){return '<div class="kv"><span>'+label+'</span><strong>'+(v?esc(v.time)+(v.date?' <span class="small">（'+esc(v.date)+'）</span>':''):'記録なし')+'</strong></div>'}
+ var feats=(a.features&&a.features.length)?'<ul style="margin:6px 0 0;padding-left:20px">'+a.features.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ul>':'<p class="small">特徴データなし</p>';
+ var hist=(a.history&&a.history.length)?a.history.map(function(h){return '<div class="kv"><span>第'+h.edition+'回 '+h.leg+'区</span><strong>'+(h.leg_rank?'区間'+h.leg_rank+'位　':'')+esc(h.time||'')+'</strong></div>'}).join(''):'<p class="small">箱根駅伝の出場記録なし</p>';
+ var prof=[a.team_name||'',a.grade?a.grade+'年':'',a.high_school||''].filter(Boolean).join(' ・ ');
+ var d=$('dlg');
+ d.innerHTML='<div class="dh"><h2 id="dlgName">'+esc(a.name)+'</h2><button id="dlgClose">閉じる</button></div><div class="db">'
+ +'<p class="small">'+esc(prof)+'</p>'
+ +'<h3>自己ベスト（PB）</h3>'+pbrow('ハーフマラソン',pb.half)+pbrow('10000m',pb.m10000)+pbrow('5000m',pb.m5000)
+ +'<h3>特徴</h3>'+feats
+ +'<h3>箱根駅伝の実績</h3>'+hist+'</div>';
+ d.showModal();d.scrollTop=0;document.body.style.overflow='hidden';
+ try{history.pushState({team:1},'');S.pushed=true}catch(e){S.pushed=false}}
+
+function openTeam(id){S.team=id;var h=detail();if(!h)return;var d=$('dlg');d.innerHTML=h;if(!d.open)d.showModal();d.scrollTop=0;document.body.style.overflow='hidden';
+ try{history.pushState({team:1},'');S.pushed=true}catch(e){S.pushed=false}}
+function closeTeam(){if(S.pushed){S.pushed=false;history.back()}var d=$('dlg');if(d.open)d.close()}
+$('dlg').addEventListener('close',function(){document.body.style.overflow='';S.team=null;if(S.pushed){S.pushed=false;history.back()}});
+window.addEventListener('popstate',function(){S.pushed=false;if($('dlg').open)$('dlg').close()});
+$('dlg').addEventListener('click',function(e){if(e.target===this||e.target.id==='dlgClose')closeTeam()});
+$('panel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pview){S.pview=b.dataset.pview;render();return}
+ if(b.dataset.lview){S.lview=b.dataset.lview;render();return}
+ if(b.dataset.rview){S.rview=b.dataset.rview;S.ropen=null;render();return}
+ if(b.dataset.acc){var y0=b.getBoundingClientRect().top,key=b.dataset.acc;S.ropen=(S.ropen===key)?'':key;render();var nb=document.querySelector('[data-acc="'+key+'"]');if(nb)window.scrollBy(0,Math.round(nb.getBoundingClientRect().top-y0));return}
+ if(b.dataset.athlete){openAthlete(b.dataset.athlete);return}
+ if(b.dataset.team)openTeam(b.dataset.team);
+ else if(b.dataset.leg){S.leg=Number(b.dataset.leg);S.follow=S.leg===done();render();var f=document.querySelector('[data-leg="'+S.leg+'"]');if(f)f.focus({preventScroll:true})}});
+document.querySelector('.tabs').addEventListener('click',function(e){var b=e.target.closest('[data-tab]');if(!b)return;S.tab=b.dataset.tab;render();window.scrollTo(0,0)});
+document.querySelector('.tabs').addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;var a=['standings','projection','legs'];S.tab=a[(a.indexOf(S.tab)+d+3)%3];render();$('t-'+S.tab).focus()});
+
+function parse(txt){var d=JSON.parse(txt);if(!d||!d.meta||!Array.isArray(d.projection)||!Array.isArray(d.standings)||!Array.isArray(d.legs))throw new Error('data.jsonの形式が違います');
+ d.projection.concat(d.standings).forEach(function(r){if(!r||typeof r!=='object'||!r.team_id)throw new Error('data.jsonの行が壊れています')});
+ d.legs.forEach(function(L){if(!L||typeof L!=='object'||!Array.isArray(L.results))throw new Error('data.jsonの区間データが壊れています');L.results.forEach(function(r){if(!r||typeof r!=='object'||!r.team_id)throw new Error('data.jsonの区間データが壊れています')})});
+ if(d.roster&&d.roster.legs)d.roster.legs.forEach(function(L){if(!L||!Array.isArray(L.entries))throw new Error('data.jsonの選手データが壊れています')});
+ return d}
+function renderPrep(){
+ var m=S.data.meta;$('title').textContent=m.title||'箱根駅伝実況';$('now').textContent='準備中';$('upd').textContent='';
+ $('src').innerHTML='<b>実況</b>　<a href="https://x.com/kobenohashiriya" target="_blank" rel="noopener" style="color:var(--gold)">神戸の走り屋 @kobenohashiriya</a>';
+ var note=$('note');note.className='note';$('noteText').textContent='';
+ $('panel').innerHTML='<p class="empty">本番データの公開前です。12/29の区間エントリー発表後に、第103回箱根駅伝の実況表示へ切り替わります。</p>';
+ $('share').innerHTML='';$('foot').innerHTML='';rpUpdate()}
+function validData(d){
+ var m=d.meta;if(!m||typeof m.legs_done!=='number'||isNaN(m.legs_done))return false;
+ var n=m.legs_done,tl=m.total_legs||10;if(n<0||n>tl)return false;
+ for(var k=1;k<=n;k++){var L=d.legs[k-1];if(!L||L.leg_num!==k||!Array.isArray(L.results)||!L.results.length)return false}
+ if(n>0&&d.standings&&d.standings.length){var f=null;for(var i=0;i<d.standings.length;i++){if(d.standings[i].last_leg){f=d.standings[i];break}}if(f&&f.last_leg.leg_num!==n)return false}
+ if(n>0&&(!d.standings||!d.standings.length))return false;
+ for(var k2=1;k2<=n;k2++){var rs=d.legs[k2-1].results,okc=0;for(var j=0;j<rs.length;j++){if(rs[j].status==='PRED')return false;if(rs[j].status==='OK')okc++}if(okc<15)return false}
+ return true}
+function use(d,raw,mode){
+ if(d&&d.meta&&d.meta.replay&&!REPLAY_OK){S.prep=true;S.data=d;S.raw=raw;S.mode='prep';renderPrep();return 'same'}
+ S.prep=false;
+ if(S.data&&S.data.meta&&d.meta&&(S.mode==='live'||S.mode==='stale')){var o=Date.parse(S.data.meta.generated_at),nw=Date.parse(d.meta.generated_at);if(!isNaN(o)&&!isNaN(nw)&&nw<o)return 'old'}
+ if(!validData(d))return 'rejected';
+ if(S.data&&S.data.meta&&typeof S.data.meta.legs_done==='number'&&typeof d.meta.legs_done==='number'&&d.meta.legs_done<S.data.meta.legs_done&&(mode==='live'||mode==='stale'))return 'rejected';
+ var swap=S.mode==='sample'&&mode!=='sample';if(swap){S.tab=null;S.leg=null;S.follow=true}
+ var ch=raw!==S.raw||swap;var old={data:S.data,raw:S.raw,mode:S.mode};
+ S.data=d;S.raw=raw;S.mode=mode;
+ try{if(ch)render();else header()}catch(e){S.data=old.data;S.raw=old.raw;S.mode=old.mode;try{render()}catch(e2){}return 'rejected'}
+ rpUpdate();return ch?'changed':'same'}
+var btnTimer;
+function say(t){$('reload').textContent=t;$('live').textContent=t;clearTimeout(btnTimer);btnTimer=setTimeout(function(){$('reload').textContent='更新する'},2500)}
+function showNoData(){
+ $('title').textContent='箱根駅伝実況';$('now').textContent='データ取得中';$('upd').textContent='';
+ var note=$('note');note.className='note stale';$('noteText').textContent='データを取得できませんでした。自動で再試行します。';
+ $('panel').innerHTML='<p class="empty">データを取得できませんでした。通信状態を確認しながら、自動で再試行します。</p>';
+ $('share').innerHTML='';$('foot').innerHTML=''}
+function trySaved(){
+ var c=null;try{c=localStorage.getItem(KEY)}catch(e){}
+ if(!c)return false;
+ try{var cd=parse(c);if((cd.meta&&cd.meta.replay)||cd.meta.sample_note)return false;var r=use(cd,c,'stale');return r==='changed'||r==='same'}catch(e){return false}}
+function showChecking(){
+ $('title').textContent='箱根駅伝実況';$('now').textContent='データ確認中';$('upd').textContent='';
+ var note=$('note');note.className='note stale';$('noteText').textContent='データを確認中です。自動で再試行します。';
+ $('panel').innerHTML='<p class="empty">データを確認中です。自動で再試行します。</p>';
+ $('share').innerHTML='';$('foot').innerHTML=''}
+function load(manual){
+ if(REPLAY_OK&&S.data&&S.data.meta&&S.data.meta.replay)return;
+ if(S.busy)return;S.busy=true;if(manual){clearTimeout(btnTimer);$('reload').textContent='確認中…'}
+ var ac=new AbortController(),to=setTimeout(function(){ac.abort()},TIMEOUT);
+ fetch(URL_+'?t='+Date.now(),{cache:'no-store',signal:ac.signal}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text()}).then(function(t){
+  var d=parse(t);var res=use(d,t,'live');
+  if(res==='changed'||res==='same'){S.lastOk=Date.now();S.failN=0;S.dataIssue=false;if(!(d.meta&&d.meta.replay)&&!d.meta.sample_note)try{localStorage.setItem(KEY,t)}catch(e){}}
+  else if(res==='rejected'){S.dataIssue=true;if(S.data)header();else if(!trySaved())showChecking()}
+  if(manual)say(res==='changed'?'更新しました':res==='rejected'?'確認中です':'変更なし');
+ }).catch(function(){
+  S.failN++;
+  if(!S.data){
+   if(!trySaved())showNoData();
+  }else if(S.mode!=='sample'&&!S.prep){S.mode='stale';header()}
+  if(manual)say('取得できません');
+  if(S.failN===1)setTimeout(function(){load(false)},5000);
+  else if(S.failN===2)setTimeout(function(){load(false)},15000);
+ }).then(function(){clearTimeout(to);S.busy=false});
+}
+$('reload').addEventListener('click',function(){load(true)});
+setInterval(function(){if(!document.hidden)load(false)},EVERY);
+setInterval(function(){if(S.data)header()},20000);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)load(false)});
+window.addEventListener('online',function(){load(false)});
+
+var RP={idx:0,playing:false,timer:null};
+function rpStop(){RP.playing=false;if(RP.timer)clearTimeout(RP.timer);RP.timer=null;rpUpdate()}
+function rpUpdate(){
+ var bar=document.getElementById('replayBar');if(!bar)return;
+ var on=REPLAY_OK&&S.data&&S.data.meta&&S.data.meta.replay&&S.tab!=='roster';
+ bar.hidden=!on;if(!on)return;
+ document.getElementById('rpLabel').textContent=S.data.meta.legs_done===0?'レース前':(S.data.meta.legs_done+'区終了時点');
+ document.getElementById('rpPrev').disabled=RP.idx<=0;
+ document.getElementById('rpNext').disabled=RP.idx>=10;
+ document.getElementById('rpPlay').textContent=RP.playing?'⏸ 停止':'▶ 自動再生';
+}
+function rpLoad(i){
+ RP.idx=Math.max(0,Math.min(10,i));
+ fetch('replay/leg'+RP.idx+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  S.data=d;S.err=false;render();rpUpdate();
+  if(RP.playing){if(RP.idx>=10)rpStop();else RP.timer=setTimeout(function(){rpLoad(RP.idx+1)},6000)}
+ }).catch(function(){});
+}
+document.getElementById('rpPrev').addEventListener('click',function(){rpStop();rpLoad(RP.idx-1)});
+document.getElementById('rpNext').addEventListener('click',function(){rpStop();rpLoad(RP.idx+1)});
+document.getElementById('rpPlay').addEventListener('click',function(){
+ if(RP.playing){rpStop();return}
+ RP.playing=true;rpUpdate();
+ if(RP.idx>=10){rpLoad(0)}else{RP.timer=setTimeout(function(){rpLoad(RP.idx+1)},1500)}
+});
+document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('#legShareBtn'):null;if(!b||!S.legPost)return;
+ var m=S.data.meta;var lines=S.legPost.lines.slice();
+ function xlen(s){var n2=0;for(var i2=0;i2<s.length;i2++)n2+=s.charCodeAt(i2)>127?2:1;return n2}
+ function totalLen(){return xlen('【'+raceName()+' '+S.legPost.leg+'区まとめ】\n'+lines.join('\n')+'\n（'+(m.updated_at||'')+'更新・速報値）\n#箱根駅伝')+23}
+ var prefs=['順位を上げた','予想より速かった','区間賞'];
+ for(var pi=0;pi<prefs.length&&totalLen()>280;pi++){for(var li2=0;li2<lines.length;li2++){if(lines[li2].indexOf(prefs[pi])===0&&lines[li2].indexOf('、')>=0){lines[li2]=lines[li2].split('、')[0];break}}}
+ var txt='【'+raceName()+' '+S.legPost.leg+'区まとめ】\n'+lines.join('\n')+'\n（'+(m.updated_at||'')+'更新・速報値）\n#箱根駅伝';
+ var u='https://yoshit-svg.github.io/hakone-live-play/?tab=legs&leg='+S.legPost.leg;
+ window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(u),'_blank','noopener')});
+try{var QP=new URLSearchParams(location.search);
+ if(['standings','projection','legs','roster'].indexOf(QP.get('tab'))>=0)S.tab=QP.get('tab');
+ if(QP.get('tab')==='legs'&&/^\d+$/.test(QP.get('leg')||'')){var lg=parseInt(QP.get('leg'),10);if(lg>=1&&lg<=10){S.leg=lg;S.follow=false}}
+ if(QP.get('tab')==='projection'&&QP.get('view')==='graph')S.pview='graph'}catch(e){}
+load(false);
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}</script><script>window.addEventListener('load',function(){if(location.hostname==='yoshit-svg.github.io'){var i=new Image();i.src='https://hits.sh/yoshit-svg.github.io/hakone-live-play.svg';}});</script>
+</body>
+</html>
