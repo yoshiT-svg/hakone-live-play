@@ -40,6 +40,8 @@ h1{font-size:14px;font-weight:600;margin:0}
 .tbl th,.tbl td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
 .tbl th{color:var(--mut);font-weight:600}
 .tbl td:nth-child(2),.tbl td:nth-child(3){text-align:right;font-variant-numeric:tabular-nums}
+.chips.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.chips.tgrid button{width:100%;text-align:center;padding-left:2px;padding-right:2px;margin:0}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr)}
 .tabs button{min-height:44px;text-align:center;font-size:14px;font-weight:600;color:var(--pine-soft);border-bottom:4px solid transparent}
 .tabs [aria-selected=true]{color:#fff;border-color:var(--gold)}
@@ -116,9 +118,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0 0 10px}dt{c
  <div class="wrap tabs" role="tablist" aria-label="表示の切り替え">
   <button role="tab" id="t-standings" data-tab="standings" aria-controls="panel">現在順位</button>
   <button role="tab" id="t-projection" data-tab="projection" aria-controls="panel">予想最終順位</button>
-  <button role="tab" id="t-dist" data-tab="dist" aria-controls="panel">確率分布</button>
   <button role="tab" id="t-legs" data-tab="legs" aria-controls="panel">区間</button>
-  <button role="tab" id="t-roster" data-tab="roster" aria-controls="panel">区間・選手</button>
  </div>
 </header><div id="replayBar" class="replaybar" hidden><button id="rpPrev" type="button">◀ 前の区間</button><span id="rpLabel"></span><button id="rpNext" type="button">次の区間 ▶</button><button id="rpPlay" type="button">▶ 自動再生</button></div>
 <main class="wrap"><div id="panel" role="tabpanel"></div><div class="share" id="share"></div><div class="foot" id="foot"></div></main>
@@ -431,8 +431,9 @@ function baseChg(t){var BM=baseMap();if(!BM||done()===0||isFin())return '';var b
 function projection(){
  var a=list('projection'),fin=done()===10,cut=false;
  if(!a.length)return head(fin?'最終結果（速報）':'予想最終順位','')+'<p class="empty">予想データがまだ届いていません。</p>';
- var tog='<div class="pvt" role="group" aria-label="表示方法"><button data-pview="list" aria-pressed="'+(S.pview!=='graph')+'">一覧</button><button data-pview="graph" aria-pressed="'+(S.pview==='graph')+'">グラフ</button></div>';
+ var tog='<div class="pvt" role="group" aria-label="表示方法"><button data-pview="list" aria-pressed="'+(S.pview!=='graph'&&S.pview!=='dist')+'">一覧</button><button data-pview="graph" aria-pressed="'+(S.pview==='graph')+'">グラフ</button><button data-pview="dist" aria-pressed="'+(S.pview==='dist')+'">確率分布</button></div>';
  var HELP='<details class="help"><summary>はじめての方へ（順位と予想の見方）</summary><p>「現在順位」は、確定した区間の合計タイムの順位です。「予想最終順位」は、残りの区間をモデルが計算したゴール時点の予想です。</p><p>「優勝33%」は、同じ条件で100回走れば33回ほど優勝するという計算です。</p><p>シード権は10位までで、次の大会に予選会なしで出場できます。</p><p>関東学生連合はオープン参加のため、順位は付きません。</p></details>';
+ if(S.pview==='dist')return head(fin?'最終結果（速報）':'予想最終順位','段階を切り替えると、その時点の分布が見られます。過去の段階は、その時点の予想の保存です。')+tog+distBody();
  if(S.pview==='graph')return head(fin?'最終結果（速報）':'予想最終順位','独自モデルによる予想です。')+tog+projGraph()+finalSection();
  var html=head(fin?'最終結果（速報）':'予想最終順位',fin?'全10区間の合計タイムです（速報値）。':'独自モデルによる予想で、確定した結果ではありません。左の順位は予想タイム順で、優勝確率の順とは違うことがあります。行を押すと80%予測区間が見られます。')+tog+HELP+'<ol class="list">'+a.map(function(t){
   var s='';if(!cut&&t.is_ranked!==false&&num(t.rank)&&t.rank>10){cut=true;s='<li class="seed">シード権は10位まで</li>'}
@@ -460,15 +461,15 @@ function dSmooth(pts){
  for(var i=0;i<pts.length-1;i++){var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
   d+=' C'+(p1[0]+(p2[0]-p0[0])/6).toFixed(1)+' '+(p1[1]+(p2[1]-p0[1])/6).toFixed(1)+' '+(p2[0]-(p3[0]-p1[0])/6).toFixed(1)+' '+(p2[1]-(p3[1]-p1[1])/6).toFixed(1)+' '+p2[0].toFixed(1)+' '+p2[1].toFixed(1)}
  return d}
-function distView(){
+function distBody(){
  var D=S.data.dist,st=(D&&D.stages)||[];
- if(!st.length)return head('確率分布','各校の最終順位の確率分布です。')+'<p class="empty">確率分布のデータはまだありません。</p>';
+ if(!st.length)return '<p class="empty">確率分布のデータはまだありません。</p>';
  if(!S.distStage||!st.some(function(x){return x.id===S.distStage}))S.distStage=st[st.length-1].id;
  var cur=null;st.forEach(function(x){if(x.id===S.distStage)cur=x});
  var names={};(S.data.projection||[]).forEach(function(r){names[r.team_id]=r.team_name});
  var n=done();
  function stageLab(x){return x.label+(x.id==='live'?('（'+n+'区終了時点）'):'')}
- var h=head('確率分布','段階を切り替えると、その時点の分布が見られます。過去の段階は、その時点の予想の保存です。');
+ var h='';
  h+='<div class="chips" role="group" aria-label="段階を選ぶ">';
  st.forEach(function(x){h+='<button data-dstage="'+x.id+'" aria-pressed="'+(x.id===S.distStage)+'">'+esc(stageLab(x))+'</button>'});
  h+='</div>';
@@ -493,8 +494,10 @@ function distView(){
  top8.forEach(function(r){h+='<tr><td>'+esc(r.name)+'</td><td>'+r.win.toFixed(1)+'%</td><td>'+r.seed.toFixed(1)+'%</td></tr>'});
  h+='</tbody></table></div>';
  if(!S.distTeam||!cur.teams[S.distTeam])S.distTeam=rows[0].tid;
- h+='<h3 class="subh">1校を選ぶ</h3><div class="chips" role="group" aria-label="大学を選ぶ">';
- rows.forEach(function(r){h+='<button data-dteam="'+r.tid+'" aria-pressed="'+(r.tid===S.distTeam)+'">'+esc(r.name)+'</button>'});
+ var bord={};(S.data.baseline||[]).forEach(function(b){bord[b.team_id]=num(b.exp_rank)?b.exp_rank:999});
+ var picker=rows.slice().sort(function(a,b){return (bord[a.tid]||999)-(bord[b.tid]||999)});
+ h+='<h3 class="subh">1校を選ぶ</h3><div class="chips tgrid" role="group" aria-label="大学を選ぶ">';
+ picker.forEach(function(r){h+='<button data-dteam="'+r.tid+'" aria-pressed="'+(r.tid===S.distTeam)+'">'+esc(r.name)+'</button>'});
  h+='</div>';
  var scol={entry:'#9db8dd',legentry:'#3f6fd8',day1am:'#7a4fa3',day2am:'#2e8b6e',live:'#e07b1f'};
  var series=st.filter(function(x){return x.teams[S.distTeam]}).map(function(x){return{pmf:x.teams[S.distTeam].pmf,color:scol[x.id]||'#888',dash:x.id!=='live'&&x.id!==st[st.length-1].id,fill:x.id===st[st.length-1].id}});
@@ -525,18 +528,20 @@ function distView(){
  h+='<p class="cap">この分布は、予想タイムと優勝・シード確率に合うよう誤差幅を調整した試算です。推移グラフは、各段階の予想確率そのものです。</p>';
  return h}
 function legs(){
+ var lmode='<div class="pvt" role="group" aria-label="区間の表示方法"><button data-lmode="result" aria-pressed="'+(S.legMode!=='roster')+'">区間の結果</button><button data-lmode="roster" aria-pressed="'+(S.legMode==='roster')+'">出走選手</button></div>';
+ if(S.legMode==='roster')return head('区間','区間ごとの出走選手と自己ベスト（PB）です。選手名を押すと特徴が見られます。')+lmode+rosterBody();
  var n=done(),c='<div class="chips" role="group" aria-label="区間を選ぶ">';
  for(var i=1;i<=10;i++){if(i===1||i===6)c+='<span>'+(i===1?'往路':'復路')+'</span>';
   c+='<button data-leg="'+i+'" aria-pressed="'+(i===S.leg)+'">'+i+'区</button>'}
  c+='</div>';
- if(S.leg==null)return head('区間','区間を選ぶと、その区間の結果や情報が見られます。')+c+'<p class="empty">区間を選んでください。</p>';
+ if(S.leg==null)return head('区間','区間を選ぶと、その区間の結果や情報が見られます。')+lmode+c+'<p class="empty">区間を選んでください。</p>';
  if(S.leg>n){
   var mm2=S.data.meta;
   if(mm2&&mm2.replay){
    if(S.rf&&S.rfKey===rpFKey()){
     var fl=S.rf.legs.filter(function(x){return x.leg_num===S.leg})[0];
     var fr=fl?fl.results.filter(function(r){return r.status!=='PRED'}):[];
-    if(fr.length)return c+legView(fr,'この区間はリプレイがまだ到達していません。前回大会の確定結果（リプレイ最終時点のデータ）を表示しています。');
+    if(fr.length)return lmode+c+legView(fr,'この区間はリプレイがまだ到達していません。前回大会の確定結果（リプレイ最終時点のデータ）を表示しています。');
    }else ensureRf();
   }
   var pr=results(S.leg).filter(function(r){return r.status==='PRED'});
@@ -545,13 +550,13 @@ function legs(){
   var meta='',R=S.data.roster;
   if(R&&R.legs){var L=R.legs.filter(function(x){return x.leg_num===S.leg})[0];
    if(L)meta='<p class="lead">'+L.distance_km+'km　'+esc(String(L.from).split('（')[0])+' → '+esc(String(L.to).split('（')[0])+'</p>'}
-  if(!pr.length)return c+head(S.leg+'区の区間情報','')+'<p class="empty">この区間の情報はまだ届いていません。</p>';
-  return c+head(S.leg+'区の区間情報',(n===0?'まだ始まっていない区間です。出走予定の選手と予想タイムを、予想順位の順に表示します。':'まだ始まっていない区間です。出走予定の選手と予想タイムを、現在の総合順位の順に表示します。'))+meta+'<ol class="list">'+pr.map(function(r){
+  if(!pr.length)return lmode+c+head(S.leg+'区の区間情報','')+'<p class="empty">この区間の情報はまだ届いていません。</p>';
+  return lmode+c+head(S.leg+'区の区間情報',(n===0?'まだ始まっていない区間です。出走予定の選手と予想タイムを、予想順位の順に表示します。':'まだ始まっていない区間です。出走予定の選手と予想タイムを、現在の総合順位の順に表示します。'))+meta+'<ol class="list">'+pr.map(function(r){
    var u=isUnion(r),t={team_id:r.team_id,team_name:r.team_name,is_ranked:!u};
    return li(t,'<span class="rk">—</span><span class="tm">'+chip(r)+esc(r.team_name)+(u?'<span class="tag">オープン参加</span>':'')+'</span><span class="tt">予想 '+or(r.pred_time)+'</span><span class="sub"><span class="who">'+or(r.athlete_name)+'</span></span>')}).join('')+'</ol>';
  }
  var a=results(S.leg).slice();
- return c+legView(a,'');
+ return lmode+c+legView(a,'');
 }
 function legSummary(a){
  var ok=a.filter(function(r){return r.status==='OK'&&!isUnion(r)});if(!ok.length)return '';
@@ -703,17 +708,17 @@ function render(){
  if(!S.tab)S.tab=n===0||n===10?'projection':'standings';
  if(S.leg==null||S.follow)S.leg=n||null;
  header();
- ['standings','projection','dist','legs','roster'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
+ ['standings','projection','legs'].forEach(function(t){$('t-'+t).setAttribute('aria-selected',t===S.tab);$('t-'+t).tabIndex=t===S.tab?0:-1});
  $('panel').setAttribute('aria-labelledby','t-'+S.tab);rpUpdate();
- $('panel').innerHTML={standings:standings,projection:projection,dist:distView,legs:legs,roster:roster}[S.tab]();
+ $('panel').innerHTML={standings:standings,projection:projection,legs:legs}[S.tab]();
  share();
  $('foot').innerHTML='<p>予想との差は「実績−予想」です。<span class="fast">マイナスの青は予想より速く</span>、<span class="slow">プラスの赤は予想より遅い</span>ことを示します。</p>'+(n===10?'':'<p>予想順位・予想タイム・確率は独自モデルによる予想です。公式の結果ではありません。</p>');
  if(S.team&&$('dlg').open){var y=$('dlg').scrollTop,h=detail();if(h){$('dlg').innerHTML=h;$('dlg').scrollTop=y}}
 }
 
-function roster(){
+function rosterBody(){
  var R=S.data.roster;
- if(!R||!R.legs||!R.legs.length)return head('区間・選手一覧','区間ごとの出走選手と自己ベスト（PB）です。選手名を押すと特徴が見られます。')+'<p class="empty">選手データはまだ届いていません。区間エントリー発表後に表示されます。</p>';
+ if(!R||!R.legs||!R.legs.length)return '<p class="empty">選手データはまだ届いていません。区間エントリー発表後に表示されます。</p>';
  var ath=R.athletes||{};
  var cmap={};list('standings').concat(list('projection')).forEach(function(t){if(t.color)cmap[t.team_id]={color:t.color,color2:t.color2}});
  function short(p){return (p||'').split('（')[0]}
@@ -727,7 +732,7 @@ function roster(){
   return '<li><button class="row" data-athlete="'+esc(e.athlete_id)+'"><span class="rk">'+(idx+1)+'</span><span class="tm">'+chip(c)+esc(a.team_name||'')+'</span><span class="tt">'+esc(a.name||e.athlete_id)+'</span><span class="sub"><span class="who">'+(parts.length?esc(parts.join(' ・ ')):'PB記録なし')+'</span>'+(feat?'<span>'+feat+'</span>':'')+'</span></button></li>';
  }
  var tog='<div class="pvt" role="group" aria-label="表示方法"><button data-rview="leg" aria-pressed="'+(S.rview!=='team')+'">区間ごと</button><button data-rview="team" aria-pressed="'+(S.rview==='team')+'">大学ごと</button></div>';
- var html=head('区間・選手一覧','出走選手と自己ベスト（PB）です。選手名を押すと特徴が見られます。')+tog;
+ var html=tog;
  if(S.rview==='team'){
   var order=R.legs[0].entries.map(function(e){return e.team_id});
   if(S.ropen==null)S.ropen='team'+order[0];
@@ -779,6 +784,7 @@ $('panel').addEventListener('click',function(e){var b=e.target.closest('button')
  if(b.dataset.lview){S.lview=b.dataset.lview;render();return}
  if(b.dataset.rview){S.rview=b.dataset.rview;S.ropen=null;render();return}
  if(b.dataset.acc){var y0=b.getBoundingClientRect().top,key=b.dataset.acc;S.ropen=(S.ropen===key)?'':key;render();var nb=document.querySelector('[data-acc="'+key+'"]');if(nb)window.scrollBy(0,Math.round(nb.getBoundingClientRect().top-y0));return}
+ if(b.dataset.lmode){S.legMode=b.dataset.lmode;render();return}
  if(b.dataset.dstage){S.distStage=b.dataset.dstage;render();return}
  if(b.dataset.dteam){S.distTeam=b.dataset.dteam;render();return}
  if(b.dataset.athlete){openAthlete(b.dataset.athlete);return}
@@ -893,9 +899,12 @@ document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e
  var u='https://yoshit-svg.github.io/hakone-live-play/?tab=legs&leg='+S.legPost.leg;
  window.open('https://twitter.com/intent/tweet?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(u),'_blank','noopener')});
 try{var QP=new URLSearchParams(location.search);
- if(['standings','projection','dist','legs','roster'].indexOf(QP.get('tab'))>=0)S.tab=QP.get('tab');
+ if(['standings','projection','legs'].indexOf(QP.get('tab'))>=0)S.tab=QP.get('tab');
+ if(QP.get('tab')==='dist'){S.tab='projection';S.pview='dist'}
+ if(QP.get('tab')==='roster'){S.tab='legs';S.legMode='roster'}
  if(QP.get('tab')==='legs'&&/^\d+$/.test(QP.get('leg')||'')){var lg=parseInt(QP.get('leg'),10);if(lg>=1&&lg<=10){S.leg=lg;S.follow=false}}
- if(QP.get('tab')==='projection'&&QP.get('view')==='graph')S.pview='graph'}catch(e){}
+ if(QP.get('tab')==='projection'&&QP.get('view')==='graph')S.pview='graph';
+ if(QP.get('tab')==='projection'&&QP.get('view')==='dist')S.pview='dist'}catch(e){}
 load(false);
 })();
 </script>
