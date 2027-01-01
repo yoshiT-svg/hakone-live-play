@@ -510,7 +510,7 @@ function distBody(){
  st.forEach(function(x){Object.keys(x.official||{}).forEach(function(tid){allT[tid]=1})});
  var top5=Object.keys(allT).filter(function(tid){return last.official&&last.official[tid]&&num(last.official[tid].win)}).sort(function(a,b){return last.official[b].win-last.official[a].win}).slice(0,5);
  if(top5.length&&st.length>1){
-  var W=560,Hh=230,X0=30,X1=W-6,Y0=10,Y1=Hh-28,mx2=0;
+  var W=560,Hh=230,X0=30,X1=W-118,Y0=10,Y1=Hh-28,mx2=0;
   top5.forEach(function(tid){st.forEach(function(x){var o=x.official&&x.official[tid];if(o&&num(o.win)&&o.win>mx2)mx2=o.win})});
   var top2=Math.max(10,Math.ceil(mx2/10)*10);
   function TX(i){return X0+i/(st.length-1)*(X1-X0)}function TY(v){return Y1-(v/top2)*(Y1-Y0)}
@@ -518,12 +518,18 @@ function distBody(){
   var s='<svg class="chart" viewBox="0 0 '+W+' '+Hh+'" role="img" aria-label="優勝確率の推移グラフ">';
   for(var g2=0;g2<=top2;g2+=10)s+='<line x1="'+X0+'" y1="'+TY(g2)+'" x2="'+X1+'" y2="'+TY(g2)+'" stroke="#ccc" stroke-width="0.5"/><text x="'+(X0-4)+'" y="'+(TY(g2)+3)+'" font-size="9" text-anchor="end" fill="var(--mut)">'+g2+'</text>';
   st.forEach(function(x,i){s+='<text x="'+TX(i)+'" y="'+(Y1+14)+'" font-size="9" text-anchor="middle" fill="var(--mut)">'+esc(x.short||x.label)+'</text>'});
+  var labs=[];
   top5.forEach(function(tid,ci){var pts=[];st.forEach(function(x,i){var o=x.official&&x.official[tid];if(o&&num(o.win))pts.push([TX(i),TY(o.win),o.win])});
    if(pts.length>1)s+='<path d="M'+pts.map(function(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' L')+'" fill="none" stroke="'+cols[ci]+'" stroke-width="1.8"/>';
    pts.forEach(function(p){s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="3" fill="'+cols[ci]+'"/>'});
-   if(pts.length)s+='<text x="'+(pts[pts.length-1][0]+6)+'" y="'+(pts[pts.length-1][1]+3)+'" font-size="10" fill="'+cols[ci]+'">'+esc(names[tid]||tid)+' '+pts[pts.length-1][2].toFixed(1)+'%</text>'});
+   if(pts.length)labs.push({x:pts[pts.length-1][0]+6,y:pts[pts.length-1][1]+3,c:cols[ci],t:(names[tid]||tid)+' '+pts[pts.length-1][2].toFixed(1)+'%'})});
+  labs.sort(function(a,b){return a.y-b.y});
+  for(var li=1;li<labs.length;li++){if(labs[li].y<labs[li-1].y+11)labs[li].y=labs[li-1].y+11}
+  for(var lj=labs.length-1;lj>=0;lj--){if(labs[lj].y>Y1)labs[lj].y=Y1;if(lj<labs.length-1&&labs[lj].y>labs[lj+1].y-11)labs[lj].y=labs[lj+1].y-11}
+  labs.forEach(function(L){s+='<text x="'+L.x.toFixed(1)+'" y="'+L.y.toFixed(1)+'" font-size="10" fill="'+L.c+'">'+esc(L.t)+'</text>'});
   s+='</svg>';
   h+='<h3 class="subh">優勝確率の推移（上位5校）</h3>'+s;
+  h+='<p class="cap">'+top5.map(function(tid,ci){var o=last.official[tid];return '<span style="color:'+cols[ci]+'">●</span> '+esc(names[tid]||tid)+' '+o.win.toFixed(1)+'%'}).join('　')+'</p>';
  }
  h+='<p class="cap">この分布は、予想タイムと優勝・シード確率に合うよう誤差幅を調整した試算です。推移グラフは、各段階の予想確率そのものです。</p>';
  return h}
