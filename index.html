@@ -502,11 +502,13 @@ function distBody(){
  picker.forEach(function(r){h+='<button data-dteam="'+r.tid+'" aria-pressed="'+(r.tid===S.distTeam)+'">'+esc(r.name)+'</button>'});
  h+='</div>';
  var scol={entry:'#9db8dd',legentry:'#3f6fd8',day1am:'#7a4fa3',day2am:'#2e8b6e',live:'#e07b1f'};
- var series=st.filter(function(x){return x.teams[S.distTeam]}).map(function(x){return{pmf:x.teams[S.distTeam].pmf,color:scol[x.id]||(x.id.indexOf('live')===0?'#e07b1f':'#888'),dash:x.id!==st[st.length-1].id,fill:x.id===st[st.length-1].id}});
+ var legCols=['#e07b1f','#d84040','#c2185b','#7b1fa2','#3949ab','#00897b','#558b2f','#a67c00','#5d4037','#455a64'];
+ function stageColor(id){if(scol[id])return scol[id];var m=/^live(\d+)$/.exec(id);if(m)return legCols[(parseInt(m[1],10)-1)%legCols.length];return '#888'}
+ var series=st.filter(function(x){return x.teams[S.distTeam]}).map(function(x){return{pmf:x.teams[S.distTeam].pmf,color:stageColor(x.id),dash:x.id!==st[st.length-1].id,fill:x.id===st[st.length-1].id}});
  h+='<h3 class="subh">'+esc(names[S.distTeam]||S.distTeam)+'：段階ごとの分布の変化</h3>';
  h+=chart(series,560,230);
  h+='<div class="tblwrap"><table class="tbl"><thead><tr><th>段階</th><th>優勝</th><th>シード</th></tr></thead><tbody>';
- st.forEach(function(x){var t=x.teams[S.distTeam];if(!t)return;h+='<tr><td><span style="color:'+(scol[x.id]||'#888')+'">●</span> '+esc(stageLab(x))+'</td><td>'+t.win.toFixed(1)+'%</td><td>'+t.seed.toFixed(1)+'%</td></tr>'});
+ st.forEach(function(x){var t=x.teams[S.distTeam];if(!t)return;h+='<tr><td><span style="color:'+stageColor(x.id)+'">●</span> '+esc(stageLab(x))+'</td><td>'+t.win.toFixed(1)+'%</td><td>'+t.seed.toFixed(1)+'%</td></tr>'});
  h+='</tbody></table></div>';
  var last=st[st.length-1];
  function lum(hex){if(!hex||hex[0]!=='#'||hex.length<7)return 1;var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);return (0.2126*r+0.7152*g+0.0722*b)/255}
