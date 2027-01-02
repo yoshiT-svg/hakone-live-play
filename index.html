@@ -509,7 +509,10 @@ function distBody(){
  st.forEach(function(x){var t=x.teams[S.distTeam];if(!t)return;h+='<tr><td><span style="color:'+(scol[x.id]||'#888')+'">●</span> '+esc(stageLab(x))+'</td><td>'+t.win.toFixed(1)+'%</td><td>'+t.seed.toFixed(1)+'%</td></tr>'});
  h+='</tbody></table></div>';
  var last=st[st.length-1];
- var tcol={};(S.data.standings||[]).forEach(function(r){tcol[r.team_id]=r.color});
+ function lum(hex){if(!hex||hex[0]!=='#'||hex.length<7)return 1;var r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);return (0.2126*r+0.7152*g+0.0722*b)/255}
+ function dark(hex,f){var r=Math.round(parseInt(hex.substr(1,2),16)*f),g=Math.round(parseInt(hex.substr(3,2),16)*f),b=Math.round(parseInt(hex.substr(5,2),16)*f);return 'rgb('+r+','+g+','+b+')'}
+ function pickCol(c,c2){if(!c)return c2||'#888';if(lum(c)<=0.72)return c;if(c2&&lum(c2)<=0.72)return c2;return dark(c,0.55)}
+ var tcol={};(S.data.standings||[]).forEach(function(r){tcol[r.team_id]=pickCol(r.color,r.color2)});
  var rankTeams=Object.keys(last.teams||{});
  if(rankTeams.length&&st.length>1){
   var stageRanks=st.map(function(x){var arr=Object.keys(x.teams||{}).map(function(tid){var t=x.teams[tid],mr=0;for(var i4=0;i4<t.pmf.length;i4++)mr+=(i4+1)*t.pmf[i4];return{tid:tid,mr:mr}}).sort(function(a,b){return a.mr-b.mr});var m={};arr.forEach(function(e,ix){m[e.tid]=ix+1});return m});
